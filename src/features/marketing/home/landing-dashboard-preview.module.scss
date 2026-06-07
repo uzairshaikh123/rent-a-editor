@@ -1,0 +1,101 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.root {
+  @apply relative;
+}
+
+.deliveryToast {
+  @apply absolute left-0 top-1/4 z-10 hidden lg:flex items-center gap-2 rounded-full border border-white/10 bg-[rgba(18,18,26,0.9)] px-4 py-2 text-sm backdrop-blur-xl shadow-xl;
+}
+
+.checkIconWrap {
+  @apply flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400;
+}
+
+.messageToast {
+  @apply absolute right-0 bottom-0 z-10 hidden lg:block w-64 rounded-xl border border-white/10 bg-[rgba(18,18,26,0.9)] p-4 backdrop-blur-xl shadow-xl;
+}
+
+.messageHeader {
+  @apply flex items-center gap-2 text-sm font-medium;
+}
+
+.messageIcon {
+  @apply flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600;
+}
+
+.messagePreview {
+  @apply mt-2 pl-9 text-sm text-zinc-500;
+}
+
+.browser {
+  @apply overflow-hidden rounded-2xl border border-white/10 bg-[rgba(14,14,22,0.9)] shadow-[0_0_0_1px_rgba(139,92,246,0.1),0_32px_100px_rgba(0,0,0,0.5),0_0_120px_rgba(139,92,246,0.12)] backdrop-blur-sm;
+}
+
+.chrome {
+  @apply flex items-center gap-3 border-b border-white/10 bg-black/30 px-4 py-3;
+}
+
+.dots {
+  @apply flex gap-1.5;
+}
+
+.dotRed {
+  @apply h-2.5 w-2.5 rounded-full bg-red-500;
+}
+
+.dotYellow {
+  @apply h-2.5 w-2.5 rounded-full bg-yellow-500;
+}
+
+.dotGreen {
+  @apply h-2.5 w-2.5 rounded-full bg-green-500;
+}
+
+.urlBar {
+  @apply mx-auto flex-1 max-w-xs rounded-md border border-white/10 bg-white/5 px-3 py-1 text-center text-xs text-zinc-500;
+}
+
+.body {
+  @apply grid gap-3 p-4 sm:grid-cols-3;
+}
+
+.editorCard {
+  @apply rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-violet-500/30;
+}
+
+.editorHeader {
+  @apply flex items-center gap-2 mb-3;
+}
+
+.editorAvatar {
+  @apply flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 text-xs font-bold;
+}
+
+.editorName {
+  @apply text-sm font-medium;
+}
+
+.editorMeta {
+  @apply text-xs text-zinc-500;
+}
+
+.thumbs {
+  @apply grid grid-cols-3 gap-1 mb-3;
+}
+
+.thumb {
+  @apply aspect-[9/16] rounded bg-gradient-to-br;
+}
+
+.cardFooter {
+  @apply flex items-center justify-between;
+}
+
+.price {
+  @apply font-bold text-violet-300;
+}
+
+.hireBtn {
+  @apply rounded bg-accent-btn px-2 py-0.5 text-xs font-semibold text-zinc-900;
+}

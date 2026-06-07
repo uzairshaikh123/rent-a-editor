@@ -1,0 +1,65 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.article {
+  @apply relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:border-violet-500/40 hover:bg-white/[0.06] hover:shadow-[0_0_40px_rgba(139,92,246,0.12)];
+}
+
+.glow {
+  @apply absolute -right-8 -top-8 h-32 w-32 rounded-full bg-violet-500/10 blur-3xl transition-opacity opacity-0;
+}
+
+.article:hover .glow {
+  @apply opacity-100;
+}
+
+.header {
+  @apply relative flex items-start justify-between gap-3;
+}
+
+.profile {
+  @apply flex items-center gap-3;
+}
+
+.avatar {
+  @apply flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 text-sm font-bold text-white;
+}
+
+.name {
+  @apply font-semibold;
+}
+
+.meta {
+  @apply flex items-center gap-1 text-sm text-zinc-500;
+}
+
+.star {
+  @apply fill-amber-400 text-amber-400;
+}
+
+.thumbs {
+  @apply relative mt-4 grid grid-cols-3 gap-2;
+}
+
+.thumb {
+  @apply aspect-[9/16] rounded-lg bg-gradient-to-br border border-white/5;
+}
+
+.footer {
+  @apply relative mt-4 flex items-center justify-between;
+}
+
+.priceLabel {
+  @apply text-xs text-zinc-500;
+}
+
+.price {
+  @apply text-xl font-bold text-violet-300;
+}
+
+.hireBtn {
+  @apply rounded-lg bg-violet-500/20 px-3 py-1.5 text-xs font-semibold text-violet-200;
+}
+
+.article:hover .hireBtn {
+  @apply bg-violet-500/30;
+}

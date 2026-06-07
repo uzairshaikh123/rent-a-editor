@@ -1,0 +1,29 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.card {
+  @apply relative overflow-hidden;
+}
+
+.glow {
+  @apply absolute -right-4 -top-4 h-24 w-24 rounded-full bg-violet-500/10 blur-2xl;
+}
+
+.inner {
+  @apply relative flex items-start justify-between;
+}
+
+.label {
+  @apply text-sm text-zinc-500;
+}
+
+.value {
+  @apply mt-1 text-2xl font-bold tracking-tight;
+}
+
+.trend {
+  @apply mt-1 text-xs text-emerald-400;
+}
+
+.iconWrap {
+  @apply flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300;
+}

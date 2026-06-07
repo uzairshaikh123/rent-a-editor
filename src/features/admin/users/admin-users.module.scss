@@ -1,0 +1,53 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.filterRow {
+  @apply mb-6 flex flex-wrap gap-2;
+}
+
+.filterBtn {
+  @apply rounded-xl px-4 py-2 text-sm font-medium capitalize;
+}
+
+.filterBtnActive {
+  @apply bg-violet-500/20 text-violet-200;
+}
+
+.filterBtnInactive {
+  @apply text-zinc-500 hover:bg-white/5;
+}
+
+.grid {
+  @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.userRow {
+  @apply flex items-start gap-3;
+}
+
+.avatar {
+  @apply flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 text-sm font-bold;
+}
+
+.userInfo {
+  @apply min-w-0 flex-1;
+}
+
+.userName {
+  @apply font-semibold truncate;
+}
+
+.userEmail {
+  @apply text-xs text-zinc-500 truncate;
+}
+
+.badges {
+  @apply mt-2 flex flex-wrap gap-1;
+}
+
+.stats {
+  @apply mt-3 text-xs text-zinc-500;
+}
+
+.suspendBtn {
+  @apply mt-3 w-full;
+}

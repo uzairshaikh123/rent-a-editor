@@ -1,0 +1,29 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.list {
+  @apply space-y-4;
+}
+
+.row {
+  @apply flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between;
+}
+
+.title {
+  @apply font-semibold text-lg;
+}
+
+.subtitle {
+  @apply text-sm text-zinc-500 mt-1;
+}
+
+.reason {
+  @apply mt-3 text-sm text-zinc-400;
+}
+
+.meta {
+  @apply mt-2 text-xs text-zinc-600;
+}
+
+.actions {
+  @apply flex flex-col items-end gap-2;
+}

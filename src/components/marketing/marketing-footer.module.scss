@@ -1,0 +1,57 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.footer {
+  @apply relative border-t border-white/10 bg-black/40 py-12 sm:py-16;
+}
+
+.container {
+  @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+.grid {
+  @apply grid grid-cols-2 gap-8 sm:gap-10 md:grid-cols-4 md:gap-12;
+}
+
+.brandCol {
+  @apply col-span-2 md:col-span-1;
+}
+
+.logoLink {
+  @apply flex items-center gap-2 font-bold;
+}
+
+.logoIcon {
+  @apply flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-white;
+}
+
+.tagline {
+  @apply mt-4 text-sm text-zinc-500 leading-relaxed;
+}
+
+.columnTitle {
+  @apply mb-4 text-sm font-semibold text-white;
+}
+
+.linkList {
+  @apply space-y-2;
+}
+
+.link {
+  @apply text-sm text-zinc-500 hover:text-violet-300 transition-colors;
+}
+
+.bottomBar {
+  @apply mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row;
+}
+
+.copyright {
+  @apply text-xs text-zinc-600;
+}
+
+.legalLinks {
+  @apply flex gap-6 text-xs text-zinc-600;
+}
+
+.legalLink {
+  @apply hover:text-zinc-400;
+}

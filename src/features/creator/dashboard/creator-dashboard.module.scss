@@ -1,0 +1,101 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.headerRow {
+  @apply mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between;
+}
+
+.greeting {
+  @apply text-xl font-bold tracking-tight sm:text-2xl md:text-3xl;
+}
+
+.subtitle {
+  @apply mt-1 text-sm text-zinc-500;
+}
+
+.postLink {
+  @apply w-full sm:w-auto;
+}
+
+.postBtn {
+  @apply w-full gap-2 sm:w-auto;
+}
+
+.statsGrid {
+  @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
+}
+
+.contentGrid {
+  @apply mt-8 grid gap-6 lg:grid-cols-3;
+}
+
+.mainCol {
+  @apply lg:col-span-2 space-y-6;
+}
+
+.sectionHeader {
+  @apply mb-4 flex items-center justify-between;
+}
+
+.sectionTitle {
+  @apply text-lg font-semibold;
+}
+
+.viewAllLink {
+  @apply text-sm text-violet-400;
+}
+
+.emptyCard {
+  @apply py-10 text-center text-sm text-zinc-500;
+}
+
+.emptyLink {
+  @apply text-violet-400;
+}
+
+.projectList {
+  @apply space-y-3;
+}
+
+.projectCard {
+  @apply flex items-center justify-between gap-4;
+}
+
+.projectInfo {
+  @apply min-w-0;
+}
+
+.projectTitle {
+  @apply font-medium truncate;
+}
+
+.projectMeta {
+  @apply text-sm text-zinc-500;
+}
+
+.favoritesGrid {
+  @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-3;
+}
+
+.notificationCard {
+  @apply cursor-pointer;
+}
+
+.notificationUnread {
+  @apply border-violet-500/30 bg-violet-500/5;
+}
+
+.notificationTitle {
+  @apply text-sm font-medium;
+}
+
+.notificationMessage {
+  @apply mt-0.5 text-xs text-zinc-500 line-clamp-2;
+}
+
+.browseEditorsLink {
+  @apply block;
+}
+
+.browseBtn {
+  @apply mt-4 w-full gap-2;
+}

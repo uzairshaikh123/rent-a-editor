@@ -1,0 +1,93 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.card {
+  @apply overflow-hidden;
+}
+
+.header {
+  @apply mb-4 flex flex-wrap items-start justify-between gap-3;
+}
+
+.title {
+  @apply text-lg font-semibold text-white;
+}
+
+.hint {
+  @apply mt-1 text-sm text-zinc-500;
+}
+
+.preview {
+  @apply mb-5 rounded-2xl border border-white/10 bg-gradient-to-br from-violet-950/40 to-indigo-950/30 p-4;
+}
+
+.previewLabel {
+  @apply mb-3 text-[11px] font-semibold uppercase tracking-wider text-violet-400/90;
+}
+
+.previewLink {
+  @apply block rounded-xl border border-violet-500/25 bg-white/[0.04] transition-colors hover:border-violet-500/40 hover:bg-white/[0.06];
+}
+
+.previewLinkInner {
+  @apply flex items-center gap-4 p-4;
+}
+
+.previewLinkIcon {
+  @apply flex-shrink-0 text-violet-400;
+}
+
+.previewLinkText {
+  @apply min-w-0;
+}
+
+.previewLinkTitle {
+  @apply block text-sm font-semibold text-white;
+}
+
+.previewLinkUrl {
+  @apply mt-0.5 block truncate text-xs text-zinc-500;
+}
+
+.previewNotes {
+  @apply mt-3 rounded-lg bg-black/20 px-3 py-2 text-sm leading-relaxed text-zinc-300;
+}
+
+.notesLabel {
+  @apply font-medium text-zinc-400;
+}
+
+.deliveredTime {
+  @apply mt-2 text-xs text-zinc-600;
+}
+
+.verifiedNote {
+  @apply mb-4 flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300;
+}
+
+.actions {
+  @apply flex flex-wrap gap-3;
+}
+
+.verifyBtn {
+  @apply gap-2;
+}
+
+.releaseBtn {
+  @apply gap-2 bg-gradient-to-r from-violet-600 to-indigo-600;
+}
+
+.revisionBtn {
+  @apply gap-2;
+}
+
+.releasedNote {
+  @apply flex items-center gap-2 text-sm text-emerald-400;
+}
+
+.spinner {
+  @apply animate-spin;
+}
+
+.loading {
+  @apply flex items-center gap-2 py-6 text-sm text-zinc-500;
+}

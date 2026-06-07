@@ -1,0 +1,41 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.description {
+  @apply mb-6 text-sm text-zinc-500;
+}
+
+.tableWrapper {
+  @apply overflow-x-auto rounded-2xl border border-white/10;
+}
+
+.table {
+  @apply w-full min-w-[640px] text-sm;
+}
+
+.theadRow {
+  @apply border-b border-white/10 bg-white/[0.03] text-left text-xs uppercase tracking-wider text-zinc-500;
+}
+
+.th {
+  @apply px-4 py-3;
+}
+
+.tbodyRow {
+  @apply border-b border-white/5 hover:bg-white/[0.02];
+}
+
+.td {
+  @apply px-4 py-3;
+}
+
+.tdMedium {
+  @apply px-4 py-3 font-medium;
+}
+
+.tdMuted {
+  @apply px-4 py-3 text-zinc-500;
+}
+
+.tdBudget {
+  @apply px-4 py-3 text-violet-300;
+}

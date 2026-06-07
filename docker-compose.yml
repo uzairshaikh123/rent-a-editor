@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rentaeditor-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rentaeditor
+      POSTGRES_PASSWORD: rentaeditor_secret
+      POSTGRES_DB: rentaeditor
+    ports:
+      - "5433:5432"
+    volumes:
+      - rentaeditor_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rentaeditor -d rentaeditor"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  rentaeditor_pg_data:

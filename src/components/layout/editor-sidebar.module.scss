@@ -1,0 +1,5 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.aside {
+  @apply fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-white/10 bg-bg-glass backdrop-blur-xl md:flex;
+}

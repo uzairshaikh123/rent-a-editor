@@ -1,0 +1,33 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.section {
+  @apply relative py-14 sm:py-20 lg:py-28;
+}
+
+.container {
+  @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+.header {
+  @apply mb-8 text-center sm:mb-12;
+}
+
+.badge {
+  @apply mb-3 inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-violet-300 sm:mb-4 sm:px-4 sm:py-1 sm:text-xs;
+}
+
+.title {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl;
+}
+
+.description {
+  @apply mx-auto mt-3 max-w-2xl px-2 text-sm text-zinc-500 sm:mt-4 sm:text-base lg:text-lg;
+}
+
+.pageGlowPrimary {
+  @apply pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(139,92,246,0.18),transparent)];
+}
+
+.pageGlowGrid {
+  @apply pointer-events-none fixed inset-0 opacity-[0.35];
+}

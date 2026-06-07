@@ -1,0 +1,161 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.page {
+  @apply relative min-h-screen bg-bg-base text-white;
+}
+
+.hero {
+  @apply relative pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-40 lg:pb-24;
+}
+
+.heroContainer {
+  @apply mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8;
+}
+
+.liveBadge {
+  @apply mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-zinc-400 backdrop-blur-sm;
+}
+
+.liveDot {
+  @apply h-2 w-2 rounded-full bg-green-live shadow-[0_0_8px_var(--color-green-live)];
+}
+
+.heroTitle {
+  @apply text-3xl font-bold tracking-tight sm:text-5xl lg:text-7xl;
+}
+
+.heroPrice {
+  @apply bg-gradient-to-r from-violet-300 via-purple-300 to-indigo-300 bg-clip-text text-transparent;
+}
+
+.heroDesc {
+  @apply mx-auto mt-4 max-w-2xl px-1 text-base text-zinc-500 sm:mt-6 sm:text-lg;
+}
+
+.heroCta {
+  @apply mt-8 flex w-full max-w-md flex-col gap-3 sm:mx-auto sm:mt-10 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4;
+}
+
+.hireLink {
+  @apply w-full sm:w-auto;
+}
+
+.hireBtn {
+  @apply w-full gap-2 sm:w-auto;
+}
+
+.viewAllBtn {
+  @apply gap-2;
+}
+
+.becomeLink {
+  @apply inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-base font-semibold text-white transition-all duration-200 hover:border-white/25 hover:bg-white/10 sm:w-auto;
+}
+
+.previewWrap {
+  @apply relative mx-auto mt-10 max-w-5xl px-2 sm:mt-16 sm:px-4 lg:mt-20;
+}
+
+.categoriesGrid {
+  @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.categoryCard {
+  @apply flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all hover:border-violet-500/30 hover:bg-violet-500/5 hover:shadow-[0_0_32px_rgba(139,92,246,0.08)];
+}
+
+.categoryCard:hover .categoryName {
+  @apply text-violet-200;
+}
+
+.categoryCard:hover .categoryArrow {
+  @apply text-violet-400;
+}
+
+.categoryIcon {
+  @apply text-3xl;
+}
+
+.categoryName {
+  @apply font-semibold;
+}
+
+.categoryCount {
+  @apply text-sm text-zinc-500;
+}
+
+.categoryArrow {
+  @apply ml-auto text-zinc-600 transition-colors;
+}
+
+.editorsGrid {
+  @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.viewAll {
+  @apply mt-10 text-center;
+}
+
+.viewAllBtn {
+  @apply gap-2;
+}
+
+.testimonialsGrid {
+  @apply grid gap-6 md:grid-cols-3;
+}
+
+.testimonial {
+  @apply rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-all hover:border-violet-500/20;
+}
+
+.stars {
+  @apply mb-4 flex gap-1;
+}
+
+.star {
+  @apply fill-amber-400 text-amber-400;
+}
+
+.quote {
+  @apply text-zinc-300 leading-relaxed;
+}
+
+.testimonialFooter {
+  @apply mt-4 flex items-center gap-3;
+}
+
+.testimonialAvatar {
+  @apply flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 text-sm font-bold;
+}
+
+.testimonialName {
+  @apply font-medium text-sm;
+}
+
+.testimonialRole {
+  @apply text-xs text-zinc-500;
+}
+
+.faqList {
+  @apply mx-auto max-w-2xl space-y-2;
+}
+
+.faqItem {
+  @apply rounded-xl border border-white/10 bg-white/[0.02] overflow-hidden;
+}
+
+.faqButton {
+  @apply flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium hover:bg-white/[0.03];
+}
+
+.faqChevron {
+  @apply text-zinc-500 transition-transform;
+}
+
+.faqChevronOpen {
+  @apply rotate-180;
+}
+
+.faqAnswer {
+  @apply px-5 pb-4 text-sm text-zinc-500 leading-relaxed;
+}

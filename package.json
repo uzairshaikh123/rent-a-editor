@@ -6,12 +6,29 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "server:install": "npm install --prefix server",
+    "server:dev": "npm run dev --prefix server",
+    "server:build": "npm run build --prefix server",
+    "server:db:push": "npm run db:push --prefix server",
+    "server:db:seed": "npm run db:seed --prefix server",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "server:setup": "npm run server:db:push && npm run server:db:seed"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.4.0",
+    "@tailwindcss/postcss": "^4.3.0",
+    "@tanstack/react-query": "^5.101.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.40.0",
+    "lucide-react": "^1.17.0",
     "next": "16.2.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-hook-form": "^7.77.0",
+    "tailwindcss": "^4.3.0",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -20,6 +37,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
+    "sass": "^1.100.0",
     "typescript": "^5"
   }
 }

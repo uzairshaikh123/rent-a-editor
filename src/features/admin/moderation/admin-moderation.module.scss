@@ -1,0 +1,29 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.list {
+  @apply space-y-4;
+}
+
+.row {
+  @apply flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between;
+}
+
+.badges {
+  @apply flex flex-wrap gap-2 mb-2;
+}
+
+.reportedUser {
+  @apply font-medium;
+}
+
+.reason {
+  @apply text-sm text-zinc-500 mt-1;
+}
+
+.date {
+  @apply text-xs text-zinc-600 mt-1;
+}
+
+.actionButtons {
+  @apply flex gap-2;
+}

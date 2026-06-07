@@ -1,0 +1,89 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.loading {
+  @apply flex items-center justify-center gap-2 py-20 text-sm text-zinc-500;
+}
+
+.spinner {
+  @apply animate-spin;
+}
+
+.notFound {
+  @apply text-center py-20 text-zinc-500;
+}
+
+.backLink {
+  @apply text-violet-400;
+}
+
+.backNav {
+  @apply mb-6 inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-white;
+}
+
+.grid {
+  @apply grid gap-6 lg:grid-cols-3;
+}
+
+.mainCol {
+  @apply lg:col-span-2 space-y-6;
+}
+
+.badges {
+  @apply mb-3 flex flex-wrap gap-2;
+}
+
+.title {
+  @apply text-3xl font-bold tracking-tight;
+}
+
+.description {
+  @apply mt-4 text-zinc-400 leading-relaxed;
+}
+
+.briefTitle {
+  @apply font-semibold mb-4;
+}
+
+.sidebar {
+  @apply space-y-4;
+}
+
+.creatorRow {
+  @apply flex items-center gap-3 mb-4;
+}
+
+.creatorAvatar {
+  @apply flex h-12 w-12 items-center justify-center rounded-full bg-violet-500/20 text-violet-300;
+}
+
+.creatorName {
+  @apply font-semibold;
+}
+
+.creatorRole {
+  @apply text-xs text-zinc-500;
+}
+
+.budget {
+  @apply text-3xl font-bold text-violet-300 mb-4;
+}
+
+.acceptBtn {
+  @apply w-full mb-2;
+}
+
+.deliveryLink {
+  @apply block;
+}
+
+.deliveryBtn {
+  @apply w-full mb-2;
+}
+
+.messageBtn {
+  @apply w-full;
+}
+
+.messageSpinner {
+  @apply animate-spin;
+}

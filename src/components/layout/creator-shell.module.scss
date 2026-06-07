@@ -1,0 +1,29 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.root {
+  @apply min-h-screen bg-bg-base;
+}
+
+.gradientOverlay {
+  @apply pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(139,92,246,0.15),transparent)];
+}
+
+.gridOverlay {
+  @apply pointer-events-none fixed inset-0 opacity-30;
+}
+
+.main {
+  @apply relative flex min-h-screen min-w-0 flex-col md:ml-64;
+}
+
+.content {
+  @apply min-w-0 flex-1 px-4 pb-6 pt-2 md:px-6 md:pb-8 lg:px-8;
+}
+
+.mainFill {
+  @apply h-dvh min-h-0 overflow-hidden;
+}
+
+.contentFill {
+  @apply flex min-h-0 flex-1 flex-col overflow-hidden px-0 pb-0 pt-0 md:px-0 md:pb-0 lg:px-0;
+}

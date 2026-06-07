@@ -1,0 +1,53 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.root {
+  @apply flex h-full min-h-0 flex-col;
+}
+
+.brandSection {
+  @apply border-b border-white/10 px-5 py-4;
+}
+
+.brandInner {
+  @apply flex items-center gap-2;
+}
+
+.logoIcon {
+  @apply flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 text-white;
+}
+
+.brandTitleRow {
+  @apply flex items-center gap-2;
+}
+
+.brandTitle {
+  @apply font-bold tracking-tight;
+}
+
+.adminBadge {
+  @apply rounded bg-violet-500/25 px-1.5 py-0.5 text-[10px] font-bold uppercase text-violet-300;
+}
+
+.brandSubtitle {
+  @apply text-xs text-zinc-500;
+}
+
+.nav {
+  @apply flex-1 space-y-1 overflow-y-auto p-3;
+}
+
+.navLink {
+  @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors;
+}
+
+.navLinkActive {
+  @apply border border-white/15 bg-white/[0.06] text-white;
+}
+
+.navLinkInactive {
+  @apply text-zinc-400 hover:bg-white/5 hover:text-white;
+}
+
+.badge {
+  @apply ml-auto rounded-full bg-violet-500 px-2 py-0.5 text-[10px] font-bold;
+}

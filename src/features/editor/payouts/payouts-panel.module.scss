@@ -1,0 +1,210 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.statsRow {
+  @apply mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3;
+}
+
+.grid {
+  @apply grid gap-6 lg:grid-cols-[1.2fr_0.8fr];
+}
+
+.mainCol {
+  @apply space-y-6;
+}
+
+.accountsSection {
+  @apply space-y-4;
+}
+
+.accountsHeader {
+  @apply flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between;
+}
+
+.accountsTitle {
+  @apply text-lg font-semibold;
+}
+
+.addAnotherBtn {
+  @apply w-full gap-1.5 sm:w-auto;
+}
+
+.accountsList {
+  @apply space-y-3;
+}
+
+.accountCard {
+  @apply p-4 sm:p-5;
+}
+
+.accountCardPrimary {
+  @apply ring-1 ring-violet-500/30;
+}
+
+.accountCardEditing {
+  @apply ring-1 ring-violet-500/40;
+}
+
+.accountCardTop {
+  @apply flex items-start gap-4;
+}
+
+.accountCardIcon {
+  @apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600/25 to-indigo-600/15 text-violet-300;
+}
+
+.accountCardPrimary .accountCardIcon {
+  @apply from-emerald-600/25 to-teal-600/15 text-emerald-400;
+}
+
+.accountCardInfo {
+  @apply min-w-0 flex-1;
+}
+
+.accountCardNameRow {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.accountBankName {
+  @apply font-semibold text-white;
+}
+
+.primaryBadge {
+  @apply inline-flex items-center gap-1 rounded-full bg-violet-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-violet-200;
+}
+
+.fallbackBadge {
+  @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-zinc-500;
+}
+
+.accountHolder {
+  @apply mt-1 text-sm text-zinc-400;
+}
+
+.accountMasked {
+  @apply mt-0.5 text-xs text-zinc-500;
+}
+
+.accountUpi {
+  @apply mt-1 text-xs text-zinc-600;
+}
+
+.accountActions {
+  @apply mt-4 flex flex-col gap-2 border-t border-white/10 pt-4 sm:flex-row sm:flex-wrap;
+}
+
+.editBtn,
+.setPrimaryBtn {
+  @apply flex-1 gap-1.5;
+}
+
+.removeBtn {
+  @apply flex-1 gap-1.5 text-red-300/90 hover:text-red-200;
+}
+
+.primaryNote {
+  @apply rounded-xl border border-violet-500/20 bg-violet-500/5 px-4 py-3 text-xs leading-relaxed text-zinc-400;
+}
+
+.primaryNote strong {
+  @apply text-violet-200;
+}
+
+.formCard {
+  @apply p-5 sm:p-6;
+}
+
+.formHeader {
+  @apply mb-6 flex items-start gap-4;
+}
+
+.formIcon {
+  @apply flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600/30 to-indigo-600/20 text-violet-300 ring-1 ring-violet-500/20;
+}
+
+.formTitle {
+  @apply font-semibold text-white;
+}
+
+.formHint {
+  @apply mt-1 text-sm text-zinc-500;
+}
+
+.formFields {
+  @apply space-y-4;
+}
+
+.formRow {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.connectBtn {
+  @apply w-full gap-2;
+}
+
+.editForm {
+  @apply space-y-4;
+}
+
+.editFormHeader {
+  @apply mb-2 flex items-center justify-between;
+}
+
+.editFormTitle {
+  @apply font-semibold text-white;
+}
+
+.editCloseBtn {
+  @apply flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white;
+}
+
+.readOnlyField {
+  @apply space-y-1.5;
+}
+
+.readOnlyLabel {
+  @apply block text-sm font-medium text-zinc-400;
+}
+
+.readOnlyValue {
+  @apply flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-zinc-400;
+}
+
+.readOnlyIcon {
+  @apply flex-shrink-0 text-zinc-600;
+}
+
+.readOnlyHint {
+  @apply text-xs leading-relaxed text-zinc-600;
+}
+
+.editActions {
+  @apply flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end;
+}
+
+.saveEditBtn {
+  @apply w-full gap-2 sm:w-auto;
+}
+
+.infoCard {
+  @apply h-fit p-5 sm:p-6;
+}
+
+.infoTitle {
+  @apply mb-4 font-semibold;
+}
+
+.steps {
+  @apply space-y-4;
+}
+
+.steps li {
+  @apply flex items-start gap-3 text-sm text-zinc-400;
+}
+
+.stepNum {
+  @apply flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-violet-500/20 text-xs font-bold text-violet-300;
+}
+
+.secureNote {
+  @apply mt-6 flex items-start gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3 text-xs leading-relaxed text-emerald-300/90;
+}

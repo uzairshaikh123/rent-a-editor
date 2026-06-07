@@ -1,0 +1,177 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.page {
+  @apply relative min-h-screen bg-bg-base;
+}
+
+.gradientBg {
+  @apply pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(139,92,246,0.18),transparent)];
+}
+
+.gridBg {
+  @apply pointer-events-none fixed inset-0 opacity-30;
+}
+
+.container {
+  @apply relative mx-auto max-w-3xl px-4 py-10 lg:py-16;
+}
+
+.backLink {
+  @apply mb-8 inline-block text-sm text-zinc-500 hover:text-white;
+}
+
+.hero {
+  @apply mb-10 text-center;
+}
+
+.heroIcon {
+  @apply mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/20 text-violet-300;
+}
+
+.heroTitle {
+  @apply text-3xl font-bold tracking-tight;
+}
+
+.heroDesc {
+  @apply mt-2 text-zinc-500;
+}
+
+.steps {
+  @apply mb-8 flex justify-between gap-1;
+}
+
+.stepBtn {
+  @apply flex flex-1 flex-col items-center gap-1 rounded-xl py-2 text-center transition-colors;
+}
+
+.stepCurrent {
+  @apply text-violet-300;
+}
+
+.stepCompleted {
+  @apply text-emerald-500;
+}
+
+.stepPending {
+  @apply text-zinc-600;
+}
+
+.stepCircle {
+  @apply flex h-8 w-8 items-center justify-center rounded-full border text-xs font-bold;
+}
+
+.stepCircleCurrent {
+  @apply border-violet-500 bg-violet-500/20;
+}
+
+.stepCircleCompleted {
+  @apply border-emerald-500/50 bg-emerald-500/10;
+}
+
+.stepCirclePending {
+  @apply border-white/10;
+}
+
+.stepLabel {
+  @apply hidden text-[10px] sm:block sm:text-xs;
+}
+
+.wizardCard {
+  @apply overflow-hidden;
+}
+
+.stepContent {
+  @apply space-y-4;
+}
+
+.stepTitle {
+  @apply text-xl font-semibold;
+}
+
+.stepTitleWithMargin {
+  @apply text-xl font-semibold mb-4;
+}
+
+.stepTitleWithSmallMargin {
+  @apply text-xl font-semibold mb-2;
+}
+
+.nicheRow {
+  @apply flex flex-wrap gap-2 mb-6;
+}
+
+.nicheBtn {
+  @apply rounded-full border px-4 py-2 text-sm transition-colors;
+}
+
+.nicheBtnActive {
+  @apply border-violet-500/50 bg-violet-500/20 text-violet-200;
+}
+
+.nicheBtnInactive {
+  @apply border-white/10 text-zinc-500;
+}
+
+.stepActions {
+  @apply flex gap-2;
+}
+
+.portfolioHint {
+  @apply text-sm text-zinc-500 mb-6;
+}
+
+.portfolioLink {
+  @apply text-violet-400;
+}
+
+.uploadZone {
+  @apply rounded-xl border border-dashed border-white/15 p-12 text-center mb-6;
+}
+
+.uploadIcon {
+  @apply mx-auto mb-3 text-violet-400;
+}
+
+.uploadText {
+  @apply text-sm text-zinc-500;
+}
+
+.skillDesc {
+  @apply text-sm text-zinc-500;
+}
+
+.statusContent {
+  @apply text-center py-6;
+}
+
+.statusIcon {
+  @apply mx-auto mb-4;
+}
+
+.statusTitle {
+  @apply text-2xl font-bold;
+}
+
+.statusPendingText {
+  @apply mt-2 text-sm text-zinc-500;
+}
+
+.statusApprovedText {
+  @apply mt-2 text-zinc-500 mb-4;
+}
+
+.statusBadge {
+  @apply mx-auto;
+}
+
+.dashboardLink {
+  @apply mt-6 inline-block;
+}
+
+.loadingPage {
+  @apply flex min-h-screen items-center justify-center bg-bg-base text-sm text-zinc-500;
+}
+
+.loadingSpinner {
+  @apply mr-2 animate-spin;
+}

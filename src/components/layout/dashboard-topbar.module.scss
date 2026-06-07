@@ -1,0 +1,49 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.header {
+  @apply sticky top-0 z-20 border-b border-white/10 bg-[rgba(5,5,8,0.88)] backdrop-blur-xl md:static md:z-auto md:mb-6 md:border-0 md:bg-transparent md:backdrop-blur-none;
+}
+
+.inner {
+  @apply flex items-center justify-between gap-4 px-4 py-3 md:px-0 md:py-0;
+}
+
+.left {
+  @apply flex min-w-0 flex-1 items-center gap-3;
+}
+
+.menuButton {
+  @apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:bg-white/10 md:hidden;
+}
+
+.titleBlock {
+  @apply min-w-0;
+}
+
+.eyebrow {
+  @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-violet-400/90 sm:text-xs;
+}
+
+.title {
+  @apply truncate text-lg font-bold tracking-tight text-white sm:text-xl md:text-2xl;
+}
+
+.actions {
+  @apply flex flex-shrink-0 items-center gap-2 sm:gap-2.5;
+}
+
+.primaryAction {
+  @apply hidden items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(124,58,237,0.35)] transition-all hover:from-violet-500 hover:to-indigo-500 sm:inline-flex;
+}
+
+.searchWrap {
+  @apply relative hidden sm:block;
+}
+
+.searchIcon {
+  @apply pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500;
+}
+
+.searchInput {
+  @apply w-36 rounded-xl border border-white/10 bg-white/5 py-2 pl-9 pr-3 text-sm text-white placeholder:text-zinc-600 transition-colors focus:border-violet-500/40 focus:outline-none focus:ring-2 focus:ring-violet-500/20 lg:w-48;
+}

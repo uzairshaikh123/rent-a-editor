@@ -1,0 +1,41 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.filterRow {
+  @apply mb-6 flex flex-wrap gap-2;
+}
+
+.filterBtn {
+  @apply rounded-xl px-4 py-2 text-sm font-medium;
+}
+
+.filterBtnActive {
+  @apply bg-violet-500/20 text-violet-200;
+}
+
+.filterBtnInactive {
+  @apply text-zinc-500 hover:bg-white/5;
+}
+
+.list {
+  @apply space-y-3;
+}
+
+.card {
+  @apply flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between;
+}
+
+.editorName {
+  @apply font-semibold;
+}
+
+.editorMeta {
+  @apply text-sm text-zinc-500;
+}
+
+.submittedAt {
+  @apply text-xs text-zinc-600 mt-1;
+}
+
+.actions {
+  @apply flex items-center gap-2;
+}

@@ -1,0 +1,69 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.root {
+  @apply flex flex-col gap-2;
+}
+
+.rootInline {
+  @apply flex flex-wrap items-end gap-3;
+}
+
+.row {
+  @apply flex items-baseline justify-between gap-3;
+}
+
+.rowStacked {
+  @apply flex flex-col gap-0.5;
+}
+
+.label {
+  @apply text-[10px] font-medium uppercase tracking-wider text-zinc-600;
+}
+
+.value {
+  @apply font-bold text-violet-300;
+}
+
+.valueSm {
+  @apply text-lg;
+}
+
+.valueMd {
+  @apply text-xl;
+}
+
+.valueHighlight {
+  @apply text-emerald-300;
+}
+
+.postedValue {
+  @apply text-zinc-400 line-through decoration-zinc-600;
+}
+
+.divider {
+  @apply hidden h-8 w-px bg-white/10 sm:block;
+}
+
+.compactBlock {
+  @apply flex flex-wrap items-center gap-2 rounded-xl border border-violet-500/20 bg-violet-500/5 px-3 py-2.5;
+}
+
+.compactIcon {
+  @apply text-violet-400;
+}
+
+.compactPrices {
+  @apply flex flex-wrap items-baseline gap-x-3 gap-y-1;
+}
+
+.compactSecondary {
+  @apply text-sm font-semibold text-emerald-300;
+}
+
+.compactPosted {
+  @apply text-sm text-zinc-500 line-through decoration-zinc-600;
+}
+
+.compactPostedSame {
+  @apply text-sm text-zinc-400 no-underline;
+}

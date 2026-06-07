@@ -1,0 +1,17 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.root {
+  @apply mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between;
+}
+
+.title {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl;
+}
+
+.description {
+  @apply mt-1 text-sm text-zinc-500 max-w-xl;
+}
+
+.action {
+  @apply flex-shrink-0;
+}

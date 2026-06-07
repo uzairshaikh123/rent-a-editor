@@ -1,0 +1,129 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.section {
+  @apply relative py-14 sm:py-20 lg:py-28;
+}
+
+.container {
+  @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+.header {
+  @apply mb-8 text-center sm:mb-12;
+}
+
+.badge {
+  @apply mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400;
+}
+
+.badgeDot {
+  @apply h-1.5 w-1.5 rounded-full bg-violet-500;
+}
+
+.title {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl;
+}
+
+.gradientVerified {
+  @apply bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent;
+}
+
+.description {
+  @apply mx-auto mt-4 max-w-2xl text-zinc-500;
+}
+
+.trustGrid {
+  @apply mb-8 grid gap-4 md:grid-cols-2;
+}
+
+.trustCard {
+  @apply rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all hover:border-violet-500/20 hover:shadow-[0_0_40px_rgba(139,92,246,0.06)];
+}
+
+.trustCardInner {
+  @apply flex items-start gap-4;
+}
+
+.trustIcon {
+  @apply flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600/30 to-violet-600/30 shadow-[0_0_24px_rgba(59,130,246,0.2)];
+}
+
+.trustIconSvg {
+  @apply text-blue-400;
+}
+
+.roleBadge {
+  @apply rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500;
+}
+
+.verifiedBadge {
+  @apply flex items-center gap-1 text-[10px] font-semibold text-emerald-400;
+}
+
+.verifiedDot {
+  @apply h-1.5 w-1.5 rounded-full bg-emerald-400;
+}
+
+.roleRow {
+  @apply flex items-center gap-2;
+}
+
+.cardTitle {
+  @apply mt-2 text-lg font-bold;
+}
+
+.cardDesc {
+  @apply text-sm text-zinc-500;
+}
+
+.avatarStack {
+  @apply mt-4 flex items-center gap-3;
+}
+
+.avatarGroup {
+  @apply flex -space-x-2;
+}
+
+.avatar {
+  @apply flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0a0a0f] bg-gradient-to-br to-indigo-700 text-[10px] font-bold text-white;
+}
+
+.avatarViolet {
+  @apply from-violet-600;
+}
+
+.avatarIndigo {
+  @apply from-indigo-600;
+}
+
+.avatarPurple {
+  @apply from-purple-600;
+}
+
+.avatarBlue {
+  @apply from-blue-600;
+}
+
+.countText {
+  @apply mt-2 text-xs text-zinc-600;
+}
+
+.featuresGrid {
+  @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.featureCard {
+  @apply rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all hover:border-white/15 hover:bg-white/[0.04];
+}
+
+.featureIcon {
+  @apply mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.04] text-zinc-400;
+}
+
+.featureTitle {
+  @apply font-semibold text-white;
+}
+
+.featureDesc {
+  @apply mt-1.5 text-sm leading-relaxed text-zinc-500;
+}

@@ -1,0 +1,53 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.term {
+  @apply text-zinc-500;
+}
+
+.value {
+  @apply mt-0.5 font-medium;
+}
+
+.list {
+  @apply grid gap-4 sm:grid-cols-2 text-sm;
+}
+
+.rowWithIcon {
+  @apply mt-0.5 flex items-center gap-1 font-medium;
+}
+
+.budgetValue {
+  @apply mt-0.5 flex items-center gap-1 font-medium text-violet-300;
+}
+
+.deliverablesSection {
+  @apply sm:col-span-2;
+}
+
+.deliverablesList {
+  @apply mt-1.5 flex flex-wrap gap-2;
+}
+
+.deliverableTag {
+  @apply rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-xs text-violet-200;
+}
+
+.footageSection {
+  @apply sm:col-span-2;
+}
+
+.footageLink {
+  @apply mt-0.5 flex items-center gap-1 font-medium text-violet-300 break-all;
+}
+
+.linkIcon {
+  @apply flex-shrink-0;
+}
+
+.referencesSection {
+  @apply sm:col-span-2;
+}
+
+.referencesText {
+  @apply mt-0.5 whitespace-pre-wrap text-zinc-300;
+}

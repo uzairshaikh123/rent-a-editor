@@ -1,0 +1,77 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.page {
+  @apply space-y-6;
+}
+
+.list {
+  @apply space-y-3;
+}
+
+.card {
+  @apply p-0;
+}
+
+.cardUnread {
+  @apply border-violet-500/25 bg-violet-500/[0.04];
+}
+
+.cardInner {
+  @apply flex flex-col gap-4 p-4 sm:flex-row sm:items-start sm:gap-5 sm:p-5;
+}
+
+.iconWrap {
+  @apply flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-white/5 text-zinc-400;
+}
+
+.iconWrapUnread {
+  @apply bg-violet-500/15 text-violet-300;
+}
+
+.content {
+  @apply min-w-0 flex-1;
+}
+
+.titleRow {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.title {
+  @apply text-base font-semibold text-white;
+}
+
+.unreadPill {
+  @apply rounded-full bg-violet-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-300;
+}
+
+.message {
+  @apply mt-1 text-sm leading-relaxed text-zinc-500;
+}
+
+.time {
+  @apply mt-2 text-xs text-zinc-600;
+}
+
+.actions {
+  @apply flex flex-shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-stretch;
+}
+
+.markReadBtn {
+  @apply rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-500 transition-colors hover:bg-white/5 hover:text-white;
+}
+
+.emptyCard {
+  @apply flex flex-col items-center py-16 text-center;
+}
+
+.emptyIcon {
+  @apply text-zinc-600;
+}
+
+.emptyTitle {
+  @apply mt-4 text-lg font-semibold text-white;
+}
+
+.emptyText {
+  @apply mt-2 max-w-sm text-sm text-zinc-500;
+}

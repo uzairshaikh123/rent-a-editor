@@ -1,0 +1,173 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.loading {
+  @apply flex min-h-[40vh] items-center justify-center;
+}
+
+.loadingSpinner {
+  @apply h-8 w-8 animate-spin text-violet-400;
+}
+
+.errorCard {
+  @apply p-8 text-center text-zinc-400;
+}
+
+.wrapper {
+  @apply mx-auto max-w-2xl;
+}
+
+.form {
+  @apply space-y-6;
+}
+
+.profileCard {
+  @apply overflow-hidden p-6 sm:p-8;
+}
+
+.profileHeader {
+  @apply flex flex-col items-center gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-start;
+}
+
+.avatarWrapper {
+  @apply relative;
+}
+
+.avatar {
+  @apply flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-violet-600/30 to-indigo-600/20 text-2xl font-bold text-white;
+}
+
+.avatarImg {
+  @apply h-full w-full object-cover;
+}
+
+.avatarFallback {
+  @apply text-violet-300;
+}
+
+.cameraLabel {
+  @apply absolute -bottom-2 -right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-violet-600 text-white shadow-lg hover:bg-violet-500;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.profileInfo {
+  @apply min-w-0 flex-1 text-center sm:text-left;
+}
+
+.profileName {
+  @apply text-lg font-semibold text-white;
+}
+
+.profileEmail {
+  @apply text-sm text-zinc-500;
+}
+
+.roleBadge {
+  @apply mt-2 inline-block rounded-full bg-violet-500/15 px-3 py-1 text-xs font-medium text-violet-300;
+}
+
+.fields {
+  @apply mt-6 grid gap-5;
+}
+
+.userIdBox {
+  @apply rounded-xl border border-white/10 bg-white/[0.03] p-4;
+}
+
+.userIdLabel {
+  @apply text-xs font-semibold uppercase tracking-wider text-zinc-500;
+}
+
+.userIdRow {
+  @apply mt-2 flex items-center gap-2;
+}
+
+.userIdCode {
+  @apply flex-1 truncate rounded-lg bg-black/40 px-3 py-2 font-mono text-sm text-violet-300;
+}
+
+.copyBtn {
+  @apply flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-zinc-400 hover:bg-white/5 hover:text-white;
+}
+
+.copyIconSuccess {
+  @apply text-emerald-400;
+}
+
+.userIdHint {
+  @apply mt-2 text-xs text-zinc-600;
+}
+
+.readOnlyInput {
+  @apply cursor-not-allowed opacity-70;
+}
+
+.fieldHint {
+  @apply -mt-3 text-xs text-zinc-600;
+}
+
+.uploadHint {
+  @apply -mt-3 text-xs text-emerald-400/80;
+}
+
+.socialCard {
+  @apply p-6 sm:p-8;
+}
+
+.socialTitle {
+  @apply mb-1 text-lg font-semibold text-white;
+}
+
+.socialDesc {
+  @apply mb-5 text-sm text-zinc-500;
+}
+
+.socialFields {
+  @apply grid gap-5;
+}
+
+.socialFieldWrapper {
+  @apply relative;
+}
+
+.socialIcon {
+  @apply absolute left-3 top-[2.65rem] text-zinc-500;
+}
+
+.socialIconX {
+  @apply absolute left-3 top-[2.65rem] text-sm font-bold text-zinc-500;
+}
+
+.socialInput {
+  @apply pl-10;
+}
+
+.error {
+  @apply rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300;
+}
+
+.actions {
+  @apply flex items-center gap-3;
+}
+
+.submitBtn {
+  @apply gap-2;
+}
+
+.submitSpinner {
+  @apply animate-spin;
+}
+
+.savedText {
+  @apply flex items-center gap-1.5 text-sm text-emerald-400;
+}

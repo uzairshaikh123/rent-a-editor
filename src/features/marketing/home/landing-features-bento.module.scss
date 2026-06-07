@@ -1,0 +1,113 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.section {
+  @apply relative py-14 sm:py-20 lg:py-28;
+}
+
+.container {
+  @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+.header {
+  @apply mb-8 text-center sm:mb-12;
+}
+
+.title {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl;
+}
+
+.subtitle {
+  @apply mx-auto mt-4 max-w-xl text-zinc-500;
+}
+
+.grid {
+  @apply grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-3;
+}
+
+.card {
+  @apply relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all hover:border-violet-500/25 hover:bg-white/[0.04] hover:shadow-[0_0_40px_rgba(139,92,246,0.08)];
+}
+
+.cardHighlight {
+  @apply border-violet-500/20 bg-violet-500/[0.04];
+}
+
+.cardLarge {
+  @apply lg:p-7;
+}
+
+.highlightGlow {
+  @apply pointer-events-none absolute -bottom-8 -right-8 h-32 w-32 rounded-full bg-violet-500/20 blur-3xl;
+}
+
+.iconWrap {
+  @apply mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400;
+}
+
+.iconWrapLarge {
+  @apply h-12 w-12;
+}
+
+.cardTitle {
+  @apply font-bold text-white;
+}
+
+.cardTitleLarge {
+  @apply text-lg;
+}
+
+.cardTitleSmall {
+  @apply text-sm;
+}
+
+.cardDesc {
+  @apply mt-1.5 text-zinc-500;
+}
+
+.cardDescLarge {
+  @apply text-sm;
+}
+
+.cardDescSmall {
+  @apply text-xs;
+}
+
+.tags {
+  @apply mt-4 flex flex-wrap gap-2;
+}
+
+.tag {
+  @apply rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-zinc-400;
+}
+
+.layoutMobileFirst {
+  @apply sm:col-span-2 lg:col-span-2 lg:row-span-2;
+}
+
+.layoutFastTurnaround {
+  @apply lg:col-start-3;
+}
+
+.layoutReels {
+  @apply lg:col-start-4;
+}
+
+.layoutPricing {
+  @apply lg:col-start-3 lg:row-start-2;
+}
+
+.layoutWorkflow {
+  @apply lg:col-start-4 lg:row-start-2;
+}
+
+.layoutPortfolio {
+  @apply lg:col-start-1 lg:row-start-3;
+}
+
+.layoutSecure {
+  @apply lg:col-start-2 lg:row-start-3;
+}
+
+.layoutAi {
+  @apply sm:col-span-2 lg:col-span-2 lg:col-start-3 lg:row-start-3;
+}

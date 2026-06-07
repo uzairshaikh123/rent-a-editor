@@ -1,0 +1,467 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.notFound {
+  @apply flex min-h-screen items-center justify-center bg-bg-base;
+}
+
+.notFoundText {
+  @apply text-zinc-500;
+}
+
+.notFoundLink {
+  @apply text-violet-400;
+}
+
+.page {
+  @apply relative min-h-screen bg-bg-base;
+}
+
+.hero {
+  @apply relative pt-24 pb-8 md:pt-28;
+}
+
+.heroGradient {
+  @apply absolute inset-0 h-[420px] bg-gradient-to-b from-violet-600/25 via-purple-900/10 to-transparent;
+}
+
+.heroOverlay {
+  @apply absolute inset-0 h-[420px] opacity-40;
+}
+
+.heroContainer {
+  @apply relative mx-auto max-w-6xl px-4 sm:px-6;
+}
+
+.backLink {
+  @apply mb-6 inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white;
+}
+
+.profileRow {
+  @apply flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between;
+}
+
+.profileMain {
+  @apply flex flex-col gap-5 sm:flex-row sm:items-end;
+}
+
+.avatarWrap {
+  @apply relative flex-shrink-0;
+}
+
+.avatar {
+  @apply flex h-28 w-28 items-center justify-center rounded-2xl border-4 border-bg-base bg-gradient-to-br from-violet-600 to-indigo-700 text-3xl font-bold shadow-[0_0_60px_rgba(139,92,246,0.4)] sm:h-32 sm:w-32;
+}
+
+.onlineDot {
+  @apply absolute bottom-1 right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-bg-base bg-emerald-500;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.profileInfo {
+  @apply min-w-0;
+}
+
+.nameRow {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.name {
+  @apply text-3xl font-bold tracking-tight sm:text-4xl;
+}
+
+.idVerified {
+  @apply flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-400;
+}
+
+.tagline {
+  @apply mt-1 text-lg text-violet-300/90;
+}
+
+.metaRow {
+  @apply mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-500;
+}
+
+.ratingStar {
+  @apply fill-amber-400 text-amber-400;
+}
+
+.ratingValue {
+  @apply text-white;
+}
+
+.niches {
+  @apply mt-3 flex flex-wrap gap-2;
+}
+
+.nicheTag {
+  @apply rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-400;
+}
+
+.actions {
+  @apply flex flex-wrap gap-2 lg:flex-col lg:items-stretch lg:w-48;
+}
+
+.actionLink {
+  @apply flex-1 lg:flex-none;
+}
+
+.actionBtn {
+  @apply w-full gap-2;
+}
+
+.saveBtn {
+  @apply flex h-12 w-12 items-center justify-center rounded-xl border transition-colors lg:w-full;
+}
+
+.saveBtnActive {
+  @apply border-violet-500/50 bg-violet-500/20 text-violet-200;
+}
+
+.saveBtnInactive {
+  @apply border-white/10 bg-white/5 text-zinc-400 hover:text-white;
+}
+
+.saveIconFilled {
+  @apply fill-current;
+}
+
+.quickStats {
+  @apply mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4;
+}
+
+.statCard {
+  @apply rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-sm px-4 py-3;
+}
+
+.statIcon {
+  @apply mb-1 text-violet-400;
+}
+
+.statValue {
+  @apply text-lg font-bold;
+}
+
+.statLabel {
+  @apply text-xs text-zinc-500;
+}
+
+.content {
+  @apply relative mx-auto max-w-6xl px-4 pb-20 sm:px-6;
+}
+
+.contentGrid {
+  @apply grid gap-8 lg:grid-cols-3;
+}
+
+.mainCol {
+  @apply lg:col-span-2 space-y-6;
+}
+
+.tabs {
+  @apply flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.03] p-1;
+}
+
+.tab {
+  @apply flex-shrink-0 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors;
+}
+
+.tabActive {
+  @apply bg-violet-500/25 text-violet-100;
+}
+
+.tabInactive {
+  @apply text-zinc-500 hover:text-white;
+}
+
+.portfolioGrid {
+  @apply grid grid-cols-2 gap-3 sm:grid-cols-3;
+}
+
+.portfolioItem {
+  @apply relative overflow-hidden rounded-2xl border border-white/10;
+}
+
+.portfolioThumb {
+  @apply aspect-[9/16] bg-gradient-to-br transition-transform duration-300;
+}
+
+.portfolioItem:hover .portfolioThumb {
+  @apply scale-105;
+}
+
+.portfolioOverlay {
+  @apply absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/20 to-transparent p-3 opacity-100 transition-opacity sm:opacity-0;
+}
+
+@media (min-width: 640px) {
+  .portfolioItem:hover .portfolioOverlay {
+    opacity: 1;
+  }
+}
+
+.playWrap {
+  @apply absolute inset-0 flex items-center justify-center;
+}
+
+.playBtn {
+  @apply flex h-12 w-12 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm;
+}
+
+.playIcon {
+  @apply fill-white text-white ml-0.5;
+}
+
+.sampleTitle {
+  @apply relative text-sm font-semibold;
+}
+
+.sampleMeta {
+  @apply relative text-xs text-zinc-400;
+}
+
+.reviewsList {
+  @apply space-y-4;
+}
+
+.reviewStars {
+  @apply flex items-center gap-0.5;
+}
+
+.starFilled {
+  @apply fill-amber-400 text-amber-400;
+}
+
+.starEmpty {
+  @apply text-zinc-700;
+}
+
+.reviewAuthor {
+  @apply font-semibold;
+}
+
+.reviewMeta {
+  @apply text-xs text-zinc-500;
+}
+
+.reviewText {
+  @apply mt-3 text-sm leading-relaxed text-zinc-300;
+}
+
+.reviewDate {
+  @apply mt-2 text-xs text-zinc-600;
+}
+
+.pricingGrid {
+  @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-3;
+}
+
+.packagePopular {
+  @apply border-violet-500/40 ring-1 ring-violet-500/20;
+}
+
+.popularBadge {
+  @apply absolute -top-2.5 left-4 rounded-full bg-violet-500 px-2.5 py-0.5 text-[10px] font-bold uppercase text-white;
+}
+
+.packageName {
+  @apply font-semibold text-lg;
+}
+
+.packagePrice {
+  @apply mt-1 text-3xl font-bold text-violet-300;
+}
+
+.packageDesc {
+  @apply mt-2 text-sm text-zinc-500;
+}
+
+.packageFeatures {
+  @apply mt-4 space-y-2 text-sm text-zinc-400;
+}
+
+.packageFeature {
+  @apply flex items-center gap-2;
+}
+
+.featureCheck {
+  @apply text-emerald-400;
+}
+
+.packageLink {
+  @apply mt-5 block;
+}
+
+.aboutTitle {
+  @apply font-semibold text-lg mb-3;
+}
+
+.aboutBio {
+  @apply text-zinc-400 leading-relaxed;
+}
+
+.aboutGrid {
+  @apply mt-6 grid gap-4 sm:grid-cols-2;
+}
+
+.aboutLabel {
+  @apply text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2;
+}
+
+.aboutValue {
+  @apply text-sm;
+}
+
+.skillsLabel {
+  @apply text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3;
+}
+
+.skills {
+  @apply flex flex-wrap gap-2;
+}
+
+.skillTag {
+  @apply rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs;
+}
+
+.sidebar {
+  @apply space-y-4 lg:sticky lg:top-24 lg:self-start;
+}
+
+.bookCard {
+  @apply overflow-hidden;
+}
+
+.bookHeader {
+  @apply border-b border-white/10 bg-violet-500/10 px-5 py-4;
+}
+
+.bookTitle {
+  @apply text-sm font-semibold text-violet-200;
+}
+
+.bookPrice {
+  @apply text-2xl font-bold mt-1;
+}
+
+.bookPriceUnit {
+  @apply text-sm font-normal text-zinc-500;
+}
+
+.bookBody {
+  @apply p-5 space-y-4;
+}
+
+.bookRow {
+  @apply flex items-center justify-between text-sm;
+}
+
+.bookLabel {
+  @apply text-zinc-500;
+}
+
+.bookValue {
+  @apply font-medium;
+}
+
+.bookValueEmerald {
+  @apply font-medium text-emerald-400;
+}
+
+.statusOnline {
+  @apply text-emerald-400;
+}
+
+.statusOffline {
+  @apply text-zinc-500;
+}
+
+.ratingBar {
+  @apply flex items-center gap-2 text-sm;
+}
+
+.ratingBarStars {
+  @apply w-3 text-zinc-500;
+}
+
+.ratingBarStar {
+  @apply fill-amber-400 text-amber-400 flex-shrink-0;
+}
+
+.ratingBarTrack {
+  @apply h-2 flex-1 overflow-hidden rounded-full bg-white/10;
+}
+
+.ratingBarFill {
+  @apply h-full rounded-full bg-amber-400/80;
+}
+
+.ratingBarCount {
+  @apply w-8 text-right text-xs text-zinc-500;
+}
+
+.sidebarTitle {
+  @apply mb-3 text-sm font-semibold;
+}
+
+.ratingBreakdown {
+  @apply space-y-2;
+}
+
+.socialLinks {
+  @apply space-y-2;
+}
+
+.socialLink {
+  @apply flex items-center gap-3 rounded-xl border border-white/10 px-3 py-2.5 text-sm text-zinc-400 hover:border-violet-500/30 hover:text-white transition-colors;
+}
+
+.socialIconYoutube {
+  @apply text-red-400;
+}
+
+.socialIconInstagram {
+  @apply text-pink-400;
+}
+
+.externalIcon {
+  @apply ml-auto opacity-50;
+}
+
+.trustCard {
+  @apply bg-gradient-to-br from-violet-500/10 to-transparent;
+}
+
+.trustTitle {
+  @apply text-sm font-semibold;
+}
+
+.metaItem {
+  @apply flex items-center gap-1;
+}
+
+.reviewHeader {
+  @apply flex items-start justify-between gap-3;
+}
+
+.fullWidth {
+  @apply w-full;
+}
+
+.fullWidthGap {
+  @apply w-full gap-2;
+}
+
+.aboutSkillsSection {
+  @apply mt-6;
+}

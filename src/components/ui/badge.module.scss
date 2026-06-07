@@ -1,0 +1,37 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.base {
+  @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium;
+}
+
+.verified {
+  @apply bg-emerald-500/15 text-emerald-400 border-emerald-500/30;
+}
+
+.beginner {
+  @apply bg-blue-500/15 text-blue-400 border-blue-500/30;
+}
+
+.pro {
+  @apply bg-violet-500/15 text-violet-300 border-violet-500/30;
+}
+
+.statusBase {
+  @apply inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium;
+}
+
+.statusDefault {
+  @apply bg-white/5 text-zinc-400 border-white/10;
+}
+
+.statusSuccess {
+  @apply bg-emerald-500/15 text-emerald-400 border-emerald-500/30;
+}
+
+.statusWarning {
+  @apply bg-amber-500/15 text-amber-400 border-amber-500/30;
+}
+
+.statusPurple {
+  @apply bg-violet-500/15 text-violet-300 border-violet-500/30;
+}

@@ -1,0 +1,73 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.header {
+  @apply fixed top-0 left-0 right-0 z-50 px-4 pt-4 sm:px-6;
+}
+
+.nav {
+  @apply mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[rgba(12,12,18,0.7)] px-4 py-3 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] sm:px-6;
+}
+
+.logoLink {
+  @apply flex items-center gap-2 font-bold;
+}
+
+.logoIcon {
+  @apply flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-lg shadow-violet-500/30;
+}
+
+.logoAccent {
+  @apply text-violet-400;
+}
+
+.navList {
+  @apply hidden items-center gap-4 lg:flex xl:gap-6;
+}
+
+.navLink {
+  @apply whitespace-nowrap text-sm transition-colors;
+}
+
+.navLinkMuted {
+  @apply text-zinc-400 hover:text-white;
+}
+
+.navLinkActive {
+  @apply text-white;
+}
+
+.desktopActions {
+  @apply hidden items-center gap-2 lg:flex;
+}
+
+.loginLink {
+  @apply rounded-xl border border-white/15 px-3 py-2 text-sm font-medium text-white hover:bg-white/5 xl:px-4;
+}
+
+.waitlistLink {
+  @apply rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-[0_0_24px_rgba(124,58,237,0.35)] hover:from-violet-500 hover:to-indigo-500 xl:px-4;
+}
+
+.menuButton {
+  @apply p-2 text-zinc-400 lg:hidden;
+}
+
+.mobileMenu {
+  @apply mx-auto mt-2 max-w-6xl rounded-2xl border border-white/10 bg-[rgba(12,12,18,0.95)] p-4 backdrop-blur-xl lg:hidden;
+}
+
+.mobileLink {
+  @apply block py-2.5 text-sm text-zinc-300;
+}
+
+.mobileActions {
+  @apply mt-3 flex flex-col gap-2 border-t border-white/10 pt-3;
+}
+
+.mobileLoginLink {
+  @apply rounded-xl border border-white/15 py-2.5 text-center text-sm;
+}
+
+.mobileWaitlistLink {
+  @apply rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 py-2.5 text-center text-sm font-semibold text-white;
+}

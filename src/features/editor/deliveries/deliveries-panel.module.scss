@@ -1,0 +1,270 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.root {
+  @apply w-full;
+}
+
+.createBtn {
+  @apply w-full gap-2 sm:w-auto;
+}
+
+/* —— Table view —— */
+.tableSection {
+  @apply w-full;
+}
+
+.tableCard {
+  @apply overflow-hidden p-0;
+}
+
+.tableWrap {
+  @apply w-full overflow-x-auto;
+}
+
+.table {
+  @apply w-full min-w-[720px] border-collapse text-left text-sm;
+}
+
+.table thead {
+  @apply border-b border-white/10 bg-white/[0.03];
+}
+
+.table th {
+  @apply whitespace-nowrap px-4 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 sm:px-5;
+}
+
+.table tbody tr {
+  @apply border-b border-white/5 transition-colors hover:bg-white/[0.02];
+}
+
+.table tbody tr:last-child {
+  @apply border-b-0;
+}
+
+.table td {
+  @apply px-4 py-4 align-top text-zinc-300 sm:px-5;
+}
+
+.cellTitle {
+  @apply block font-medium text-white;
+}
+
+.cellMeta {
+  @apply mt-0.5 block text-xs text-zinc-500;
+}
+
+.linkCell {
+  @apply inline-flex max-w-[220px] items-center gap-1.5 text-violet-300 transition-colors hover:text-violet-200;
+}
+
+.linkText {
+  @apply truncate;
+}
+
+.notesCell {
+  @apply block max-w-[200px] text-xs leading-relaxed text-zinc-500 line-clamp-2;
+}
+
+.dateCell {
+  @apply whitespace-nowrap text-xs text-zinc-500;
+}
+
+.loading {
+  @apply flex items-center justify-center gap-2 py-16 text-sm text-zinc-500;
+}
+
+.spinner {
+  @apply animate-spin;
+}
+
+.emptyTable {
+  @apply flex flex-col items-center gap-3 px-6 py-20 text-center;
+}
+
+.emptyIcon {
+  @apply text-zinc-600;
+}
+
+.emptyTitle {
+  @apply font-medium text-zinc-400;
+}
+
+.emptyHint {
+  @apply max-w-sm text-sm leading-relaxed text-zinc-600;
+}
+
+.emptyCreateBtn {
+  @apply mt-2 gap-2;
+}
+
+/* —— Form view —— */
+.formSection {
+  @apply w-full;
+}
+
+.formCard {
+  @apply overflow-hidden p-5 sm:p-6;
+}
+
+.formTopBar {
+  @apply mb-6 flex items-start gap-3 border-b border-white/10 pb-5;
+}
+
+.backBtn {
+  @apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white;
+}
+
+.formTitle {
+  @apply text-lg font-semibold text-white;
+}
+
+.formHint {
+  @apply mt-1 text-sm text-zinc-500;
+}
+
+.formHeader {
+  @apply mb-4 flex items-center gap-3;
+}
+
+.formIcon {
+  @apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600/30 to-indigo-600/20 text-violet-300 ring-1 ring-violet-500/20;
+}
+
+.formSubhint {
+  @apply text-sm text-zinc-500;
+}
+
+.emptyActive {
+  @apply flex flex-col items-center gap-2 py-12 text-center text-sm text-zinc-500;
+}
+
+.formBody {
+  @apply mx-auto w-full max-w-3xl space-y-6;
+}
+
+.fieldLabel {
+  @apply mb-2 block text-sm font-medium text-zinc-300;
+}
+
+.required {
+  @apply text-violet-400;
+}
+
+.linkField,
+.descriptionField,
+.projectField {
+  @apply rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5;
+}
+
+.linkInputRow {
+  @apply flex flex-col gap-2 sm:flex-row sm:items-stretch;
+}
+
+.linkInput {
+  @apply min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20;
+}
+
+.linkInputError {
+  @apply border-red-500/50 focus:border-red-500/60 focus:ring-red-500/20;
+}
+
+.pasteBtn {
+  @apply w-full gap-2 sm:w-auto sm:flex-shrink-0;
+}
+
+.fieldError {
+  @apply mt-2 text-xs text-red-400;
+}
+
+.fieldHint {
+  @apply mt-2 text-xs text-zinc-600;
+}
+
+.descriptionInput {
+  @apply w-full resize-y rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm leading-relaxed text-white placeholder:text-zinc-600 focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20;
+  min-height: 120px;
+}
+
+.projectSelect {
+  @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20;
+}
+
+.option {
+  @apply bg-zinc-900;
+}
+
+.loadingInline {
+  @apply flex items-center gap-2 text-sm text-zinc-500;
+}
+
+.noProjectsBox {
+  @apply flex flex-col items-center gap-2 rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-8 text-center text-sm text-zinc-500;
+}
+
+.linkHints {
+  @apply flex flex-wrap gap-2;
+}
+
+.linkHints span {
+  @apply rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-zinc-500;
+}
+
+.previewCard {
+  @apply rounded-xl border border-violet-500/20 bg-violet-500/5 px-4 py-3;
+}
+
+.previewLabel {
+  @apply text-[11px] font-medium uppercase tracking-wider text-violet-400/80;
+}
+
+.previewTitle {
+  @apply mt-1 font-medium text-white;
+}
+
+.previewMeta {
+  @apply mt-0.5 text-xs text-zinc-500;
+}
+
+.formActions {
+  @apply flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end;
+}
+
+.submitBtn {
+  @apply w-full gap-2 sm:w-auto;
+}
+
+/* Mobile: stack table rows as cards */
+@media (max-width: 767px) {
+  .table {
+    @apply min-w-0;
+  }
+
+  .table thead {
+    @apply hidden;
+  }
+
+  .table tbody tr {
+    @apply mb-3 block rounded-xl border border-white/10 bg-white/[0.02] p-4;
+  }
+
+  .table td {
+    @apply block px-0 py-1.5;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    @apply mb-0.5 block text-[10px] font-semibold uppercase tracking-wider text-zinc-600;
+  }
+
+  .table td:first-child {
+    @apply pb-2;
+  }
+
+  .linkCell {
+    @apply max-w-full;
+  }
+
+  .notesCell {
+    @apply max-w-full;
+  }
+}

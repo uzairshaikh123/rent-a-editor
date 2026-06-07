@@ -1,0 +1,93 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.description {
+  @apply mb-6 text-sm text-zinc-500;
+}
+
+.searchRow {
+  @apply mb-6 flex flex-col gap-4 lg:flex-row lg:items-center;
+}
+
+.searchWrapper {
+  @apply relative flex-1;
+}
+
+.searchIcon {
+  @apply absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500;
+}
+
+.searchInput {
+  @apply w-full rounded-xl border border-white/10 bg-white/5 py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30;
+}
+
+.sortRow {
+  @apply flex items-center gap-2;
+}
+
+.sortIcon {
+  @apply text-zinc-500;
+}
+
+.sortSelect {
+  @apply rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-sm;
+}
+
+.option {
+  @apply bg-zinc-900;
+}
+
+.nicheFilters {
+  @apply mb-6 flex flex-wrap gap-2;
+}
+
+.nicheBtn {
+  @apply rounded-full border px-4 py-1.5 text-sm transition-colors;
+}
+
+.nicheBtnActive {
+  @apply border-violet-500/50 bg-violet-500/20 text-violet-200;
+}
+
+.nicheBtnInactive {
+  @apply border-white/10 text-zinc-500;
+}
+
+.grid {
+  @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.cardWrapper {
+  @apply relative;
+}
+
+.favBtn {
+  @apply absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-colors;
+}
+
+.favBtnActive {
+  @apply border-violet-500/50 bg-violet-500/30 text-violet-200;
+}
+
+.favBtnInactive {
+  @apply border-white/10 bg-black/40 text-zinc-400 hover:text-violet-300;
+}
+
+.heartFilled {
+  @apply fill-current;
+}
+
+.actionRow {
+  @apply mt-2 flex gap-2;
+}
+
+.actionLink {
+  @apply flex-1;
+}
+
+.viewBtn {
+  @apply w-full;
+}
+
+.hireBtn {
+  @apply w-full;
+}

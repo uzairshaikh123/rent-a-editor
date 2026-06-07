@@ -1,0 +1,53 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.section {
+  @apply relative py-14 sm:py-20 lg:py-28;
+}
+
+.container {
+  @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+.header {
+  @apply mb-8 text-center sm:mb-12;
+}
+
+.badge {
+  @apply mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400;
+}
+
+.badgeDot {
+  @apply h-1.5 w-1.5 rounded-full bg-cyan-400;
+}
+
+.title {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl;
+}
+
+.gradientExploding {
+  @apply bg-gradient-to-r from-cyan-400 via-violet-400 to-purple-400 bg-clip-text text-transparent;
+}
+
+.subtitle {
+  @apply mx-auto mt-4 max-w-xl text-zinc-500;
+}
+
+.grid {
+  @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-4;
+}
+
+.statCard {
+  @apply rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-center transition-all hover:border-violet-500/20 hover:bg-white/[0.04] hover:shadow-[0_0_40px_rgba(139,92,246,0.08)];
+}
+
+.statValue {
+  @apply text-3xl font-black tracking-tight text-violet-300 sm:text-4xl;
+}
+
+.statLabel {
+  @apply mt-2 text-sm font-bold text-white;
+}
+
+.statDesc {
+  @apply mt-1 text-xs text-zinc-500;
+}

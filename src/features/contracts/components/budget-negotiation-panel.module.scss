@@ -1,0 +1,119 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.stack {
+  @apply space-y-4;
+}
+
+.loading {
+  @apply flex items-center justify-center gap-2 py-8 text-sm text-zinc-500;
+}
+
+.spinner {
+  @apply animate-spin;
+}
+
+.proposeCard,
+.negotiationCard,
+.actionCard,
+.waitingCard {
+  @apply p-5 sm:p-6;
+}
+
+.sectionTitle {
+  @apply text-lg font-semibold text-white;
+}
+
+.sectionHint {
+  @apply mt-1 text-sm text-zinc-500;
+}
+
+.form {
+  @apply mt-4 space-y-4;
+}
+
+.submitBtn,
+.actionBtn,
+.releaseBtn,
+.acceptBtn {
+  @apply w-full gap-2;
+}
+
+.releaseBtn {
+  @apply bg-gradient-to-r from-emerald-600 to-teal-600;
+}
+
+.budgetCompare {
+  @apply mt-4 grid gap-3 sm:grid-cols-2;
+}
+
+.budgetBox {
+  @apply rounded-xl border border-white/10 bg-white/[0.03] p-4;
+}
+
+.budgetBoxHighlight {
+  @apply border-violet-500/30 bg-violet-500/10;
+}
+
+.budgetBoxLabel {
+  @apply text-[10px] font-bold uppercase tracking-wider text-zinc-500;
+}
+
+.budgetBoxValue {
+  @apply mt-1 text-xl font-bold text-white;
+}
+
+.proposalMessage {
+  @apply mt-4 rounded-xl bg-black/20 px-4 py-3 text-sm text-zinc-400;
+}
+
+.confirmRow {
+  @apply mt-4 flex flex-wrap gap-2;
+}
+
+.confirmPill {
+  @apply rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-500;
+}
+
+.confirmPillDone {
+  @apply border-emerald-500/30 bg-emerald-500/10 text-emerald-300;
+}
+
+.orDivider {
+  @apply text-center text-xs text-zinc-500;
+}
+
+.waiting {
+  @apply mt-4 text-sm text-zinc-500;
+}
+
+.waitingCard {
+  @apply flex items-center gap-3 text-sm text-zinc-500;
+}
+
+.actionHeader {
+  @apply mb-4 flex items-start gap-3;
+}
+
+.actionIcon {
+  @apply flex-shrink-0 text-amber-400;
+}
+
+.actionIconRelease {
+  @apply flex-shrink-0 text-emerald-400;
+}
+
+.actionTitle {
+  @apply font-semibold text-white;
+}
+
+.actionHint {
+  @apply mt-1 text-sm text-zinc-500;
+}
+
+.heldNote {
+  @apply flex items-center gap-2 rounded-xl border border-violet-500/20 bg-violet-500/5 px-4 py-3 text-sm text-violet-200;
+}
+
+.releasedNote {
+  @apply flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-sm text-emerald-300;
+}

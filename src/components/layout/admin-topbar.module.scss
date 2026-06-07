@@ -1,0 +1,49 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.header {
+  @apply sticky top-0 z-20 border-b border-white/10 bg-[rgba(5,5,8,0.9)] backdrop-blur-xl md:static md:mb-6 md:border-0 md:bg-transparent px-4 py-3 md:px-0;
+}
+
+.headerInner {
+  @apply flex items-start justify-between gap-3;
+}
+
+.leftSection {
+  @apply flex min-w-0 flex-1 items-start gap-3;
+}
+
+.menuButton {
+  @apply mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 md:hidden;
+}
+
+.titleSection {
+  @apply min-w-0;
+}
+
+.statusLine {
+  @apply mb-1 flex items-center gap-2 text-xs text-emerald-400;
+}
+
+.statusDot {
+  @apply h-1.5 w-1.5 rounded-full bg-emerald-400;
+}
+
+.title {
+  @apply text-xl font-bold tracking-tight md:text-3xl;
+}
+
+.subtitle {
+  @apply mt-1 text-sm text-zinc-500 hidden sm:block;
+}
+
+.rightSection {
+  @apply flex flex-shrink-0 items-center gap-2;
+}
+
+.pendingLink {
+  @apply hidden rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(139,92,246,0.35)] hover:bg-violet-400 sm:inline-flex sm:items-center;
+}
+
+.pendingArrow {
+  @apply ml-1;
+}

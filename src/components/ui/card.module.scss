@@ -1,0 +1,17 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.root {
+  @apply rounded-2xl border border-white/10 p-5;
+}
+
+.defaultBg {
+  @apply bg-white/[0.03];
+}
+
+.glass {
+  @apply bg-bg-glass backdrop-blur-xl;
+}
+
+.hover {
+  @apply transition-all duration-200 hover:border-violet-500/30 hover:bg-white/[0.05];
+}

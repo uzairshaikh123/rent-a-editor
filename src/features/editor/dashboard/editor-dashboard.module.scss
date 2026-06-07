@@ -1,0 +1,162 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.headerRow {
+  @apply mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between;
+}
+
+.greeting {
+  @apply text-xl font-bold tracking-tight sm:text-2xl md:text-3xl;
+}
+
+.subtitle {
+  @apply mt-1 text-sm text-zinc-500;
+}
+
+.browseLink {
+  @apply w-full sm:w-auto;
+}
+
+.browseBtn {
+  @apply w-full gap-2 sm:w-auto;
+}
+
+.badgeRow {
+  @apply mb-2 flex items-center gap-2;
+}
+
+.ratingRow {
+  @apply flex items-center gap-1 text-sm text-zinc-500;
+}
+
+.ratingStar {
+  @apply text-amber-400 fill-amber-400;
+}
+
+.payoutBanner,
+.payoutBannerSoft {
+  @apply mt-6 flex items-start gap-4 rounded-2xl border p-4 transition-colors sm:items-center;
+}
+
+.payoutBanner {
+  @apply border-violet-500/25 bg-gradient-to-r from-violet-500/10 to-indigo-500/5 hover:border-violet-500/40;
+}
+
+.payoutBannerSoft {
+  @apply border-amber-500/20 bg-amber-500/5 hover:border-amber-500/35;
+}
+
+.payoutBannerTitle {
+  @apply text-sm font-semibold text-white;
+}
+
+.payoutBannerText {
+  @apply mt-0.5 text-xs text-zinc-500;
+}
+
+.payoutBannerCta {
+  @apply ml-auto flex-shrink-0 text-sm font-medium text-violet-300;
+}
+
+.statsGrid {
+  @apply mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
+}
+
+.contentGrid {
+  @apply mt-8 grid gap-6 lg:grid-cols-3;
+}
+
+.mainCol {
+  @apply lg:col-span-2 space-y-6;
+}
+
+.sectionHeader {
+  @apply mb-4 flex items-center justify-between;
+}
+
+.sectionTitle {
+  @apply text-lg font-semibold;
+}
+
+.viewAllLink {
+  @apply text-sm text-violet-400 hover:text-violet-300;
+}
+
+.emptyCard {
+  @apply text-center py-10 text-zinc-500 text-sm;
+}
+
+.emptyLink {
+  @apply text-violet-400;
+}
+
+.projectList {
+  @apply space-y-3;
+}
+
+.projectCard {
+  @apply flex items-center justify-between gap-4;
+}
+
+.projectTitle {
+  @apply font-medium;
+}
+
+.projectMeta {
+  @apply text-sm text-zinc-500;
+}
+
+.projectBudget {
+  @apply text-right;
+}
+
+.budgetAmount {
+  @apply font-bold text-violet-300;
+}
+
+.marketplaceGrid {
+  @apply grid gap-3 sm:grid-cols-2;
+}
+
+.marketplaceCard {
+  @apply h-full;
+}
+
+.marketplaceBadge {
+  @apply mb-2;
+}
+
+.marketplaceTitle {
+  @apply font-medium line-clamp-1;
+}
+
+.marketplaceBudget {
+  @apply mt-1 text-lg font-bold text-violet-300;
+}
+
+.notificationsHeader {
+  @apply mb-4 flex items-center gap-2;
+}
+
+.notificationsIcon {
+  @apply text-zinc-500;
+}
+
+.notificationList {
+  @apply space-y-2;
+}
+
+.notificationCard {
+  @apply cursor-pointer transition-colors;
+}
+
+.notificationUnread {
+  @apply border-violet-500/30 bg-violet-500/5;
+}
+
+.notificationTitle {
+  @apply text-sm font-medium;
+}
+
+.notificationMessage {
+  @apply mt-0.5 text-xs text-zinc-500 line-clamp-2;
+}

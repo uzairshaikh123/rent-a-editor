@@ -1,0 +1,224 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.shell {
+  @apply flex min-h-0 flex-1 flex-col overflow-hidden;
+}
+
+/* —— Screen 1: conversation list —— */
+.listPanel {
+  @apply flex h-full min-h-0 w-full flex-col overflow-hidden border-0 border-white/10 bg-bg-base md:rounded-none md:border-x md:border-b;
+}
+
+.listHeader {
+  @apply flex flex-shrink-0 items-center justify-between border-b border-white/10 bg-bg-glass px-4 py-3 backdrop-blur-xl;
+}
+
+.listSubtitle {
+  @apply text-sm text-zinc-500;
+}
+
+.searchWrap {
+  @apply relative flex-shrink-0 border-b border-white/10 bg-bg-base px-4 py-3;
+}
+
+.searchIcon {
+  @apply pointer-events-none absolute left-7 top-1/2 -translate-y-1/2 text-zinc-500;
+}
+
+.searchInput {
+  @apply w-full rounded-xl border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-zinc-600 focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20;
+}
+
+.listBody {
+  @apply min-h-0 flex-1 overflow-y-auto;
+}
+
+.loadingChats {
+  @apply flex items-center justify-center gap-2 py-16 text-sm text-zinc-500;
+}
+
+.emptyChats {
+  @apply flex flex-col items-center gap-2 px-6 py-16 text-center text-sm text-zinc-500;
+}
+
+.emptyIcon {
+  @apply text-zinc-600;
+}
+
+.emptyHint {
+  @apply max-w-xs text-xs leading-relaxed text-zinc-600;
+}
+
+.conversationBtn {
+  @apply flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-white/[0.04];
+}
+
+.avatarWrapper {
+  @apply relative flex-shrink-0;
+}
+
+.avatar {
+  @apply flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 text-base font-bold text-white ring-2 ring-white/10;
+}
+
+.avatarImg {
+  @apply h-full w-full rounded-full object-cover;
+}
+
+.onlineDot {
+  @apply absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-bg-base bg-green-live shadow-[0_0_8px_var(--color-green-live)];
+}
+
+.conversationInfo {
+  @apply min-w-0 flex-1 border-b border-white/5 pb-3;
+}
+
+.conversationBtn:last-child .conversationInfo {
+  @apply border-b-0;
+}
+
+.conversationTop {
+  @apply flex items-center justify-between gap-2;
+}
+
+.participantName {
+  @apply truncate text-[15px] font-semibold text-white;
+}
+
+.messageTime {
+  @apply flex-shrink-0 text-xs text-zinc-500;
+}
+
+.conversationBottom {
+  @apply mt-0.5 flex items-center justify-between gap-2;
+}
+
+.lastMessage {
+  @apply truncate text-sm text-zinc-500;
+}
+
+.unreadBadge {
+  @apply flex h-5 min-w-5 flex-shrink-0 items-center justify-center rounded-full bg-violet-600 px-1.5 text-[11px] font-bold text-white shadow-[0_0_12px_rgba(124,58,237,0.45)];
+}
+
+/* —— Screen 2: chat thread —— */
+.threadPanel {
+  @apply relative flex h-full min-h-0 w-full flex-col overflow-hidden border-0 border-white/10 bg-bg-base md:rounded-none md:border-x md:border-b;
+}
+
+.threadPanel::before {
+  content: "";
+  @apply pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(139,92,246,0.12),transparent)];
+}
+
+.threadHeader {
+  @apply relative z-10 flex flex-shrink-0 items-center gap-3 border-b border-white/10 bg-bg-glass px-3 py-3 backdrop-blur-xl;
+}
+
+.backBtn {
+  @apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white;
+}
+
+.headerAvatarWrapper {
+  @apply relative flex-shrink-0;
+}
+
+.headerAvatar {
+  @apply flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 text-sm font-bold text-white ring-2 ring-violet-500/20;
+}
+
+.headerOnlineDot {
+  @apply absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-bg-glass bg-green-live;
+}
+
+.headerInfo {
+  @apply min-w-0 flex-1;
+}
+
+.headerName {
+  @apply truncate text-[15px] font-semibold text-white;
+}
+
+.headerStatus {
+  @apply text-xs text-violet-300/80;
+}
+
+.messagesArea {
+  @apply relative z-10 min-h-0 flex-1 space-y-2 overflow-y-auto px-4 py-4;
+}
+
+.loadingMessages {
+  @apply flex items-center justify-center gap-2 py-12 text-sm text-zinc-500;
+}
+
+.emptyMessages {
+  @apply py-12 text-center text-sm text-zinc-500;
+}
+
+.messageRow {
+  @apply flex px-1 py-0.5;
+}
+
+.messageRowMe {
+  @apply justify-end;
+}
+
+.messageRowOther {
+  @apply justify-start;
+}
+
+.messageBubble {
+  @apply relative max-w-[78%] rounded-2xl px-4 py-2 text-sm shadow-sm;
+}
+
+.messageBubbleMe {
+  @apply rounded-br-md bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-[0_4px_20px_rgba(124,58,237,0.25)];
+}
+
+.messageBubbleOther {
+  @apply rounded-bl-md border border-white/10 bg-white/[0.06] text-zinc-100 backdrop-blur-sm;
+}
+
+.messageContent {
+  @apply whitespace-pre-wrap break-words leading-relaxed;
+}
+
+.messageTimestamp {
+  @apply mt-1 text-right text-[10px] leading-none;
+}
+
+.timestampMe {
+  @apply text-violet-200/70;
+}
+
+.timestampOther {
+  @apply text-zinc-500;
+}
+
+.inputBar {
+  @apply relative z-10 flex flex-shrink-0 items-center gap-2 border-t border-white/10 bg-bg-glass px-3 py-3 backdrop-blur-xl;
+}
+
+.iconBtn {
+  @apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-500 transition-colors hover:bg-white/10 hover:text-zinc-300;
+}
+
+.inputWrap {
+  @apply flex min-w-0 flex-1 items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-3 py-1 focus-within:border-violet-500/40 focus-within:ring-2 focus-within:ring-violet-500/15;
+}
+
+.messageInput {
+  @apply min-w-0 flex-1 bg-transparent py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none;
+}
+
+.sendBtn {
+  @apply h-10 w-10 flex-shrink-0 rounded-xl p-0;
+}
+
+.sendSpinner {
+  @apply animate-spin;
+}
+
+.spinner {
+  @apply animate-spin;
+}
