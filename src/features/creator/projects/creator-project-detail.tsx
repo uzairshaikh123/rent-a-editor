@@ -13,19 +13,41 @@ import {
   useDeleteProjectMutation,
   useProjectQuery,
 } from "@/features/projects/hooks/use-projects";
+import { contractQueryKeys } from "@/features/contracts/constants/query-keys";
+import { projectsQueryKeys } from "@/features/projects/constants/query-keys";
+import { useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { ArrowLeft, Loader2, ShieldAlert, Trash2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Loader2, ShieldAlert, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import styles from "./creator-project-detail.module.scss";
 
 export function CreatorProjectDetail({ projectId }: { projectId: string }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const queryClient = useQueryClient();
   const { data: project, isLoading } = useProjectQuery(projectId);
   const { data: deal } = useProjectDealQuery(projectId);
   const deleteProject = useDeleteProjectMutation();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [paymentBanner, setPaymentBanner] = useState<string | null>(null);
+
+  useEffect(() => {
+    const payment = searchParams.get("payment");
+    if (payment === "success") {
+      setPaymentBanner("Payment secured — funds are held in escrow. Your editor can start work.");
+      queryClient.invalidateQueries({ queryKey: contractQueryKeys.deal(projectId) });
+      queryClient.invalidateQueries({ queryKey: projectsQueryKeys.detail(projectId) });
+      router.replace(`/creator/projects/${projectId}`, { scroll: false });
+    } else if (payment === "failed") {
+      setPaymentBanner("Payment failed. Please try again.");
+      router.replace(`/creator/projects/${projectId}`, { scroll: false });
+    } else if (payment === "cancelled") {
+      setPaymentBanner("Payment cancelled.");
+      router.replace(`/creator/projects/${projectId}`, { scroll: false });
+    }
+  }, [searchParams, projectId, queryClient, router]);
 
   const hasContract = !!deal?.contract;
   const canDelete = !hasContract && !deleteProject.isPending;
@@ -62,6 +84,13 @@ export function CreatorProjectDetail({ projectId }: { projectId: string }) {
       <Link href="/creator/projects" className={styles.backNav}>
         <ArrowLeft size={16} /> Back to projects
       </Link>
+
+      {paymentBanner && (
+        <Card glass className={styles.paymentBanner}>
+          <CheckCircle2 size={18} />
+          <p>{paymentBanner}</p>
+        </Card>
+      )}
 
       <div className={styles.grid}>
         <div className={styles.mainCol}>

@@ -8,6 +8,7 @@ import { authApi } from "@/features/auth/api/auth.api";
 import {
   clearAuthSession,
   getStoredUser,
+  isGuestAuthResolved,
   persistAuthUser,
   SESSION_REFRESH_INTERVAL_MS,
 } from "@/features/auth/services/auth-session";
@@ -54,18 +55,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const {
     data: fetchedUser,
-    isLoading,
-    isError,
-    isFetching,
+    isPending,
     refetch,
   } = useCurrentUserQuery(isClient && !isAuthPage);
 
   const logoutMutation = useLogoutMutation();
   const storedUser = getStoredUser();
+  const guestResolved = isGuestAuthResolved();
 
   const user = fetchedUser ?? storedUser ?? null;
-  const loading =
-    !isClient || (isLoading && !storedUser && fetchedUser === undefined);
+  const authKnown =
+    fetchedUser !== undefined || storedUser !== null || guestResolved;
+  const loading = !isClient || (isPending && !authKnown);
   const isAuthenticated = !!user;
 
   useEffect(() => {
@@ -131,7 +132,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
-        loading: loading || isFetching,
+        loading,
         isAuthenticated,
         refresh,
         signOut,

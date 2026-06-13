@@ -5,7 +5,6 @@ import { authApi } from "@/features/auth/api/auth.api";
 import { authQueryKeys } from "@/features/auth/constants/query-keys";
 import { clearAuthSession, persistAuthUser } from "@/features/auth/services/auth-session";
 import type {
-  GoogleOAuthInput,
   LoginInput,
   RegisterInput,
 } from "@/features/auth/types/auth.types";
@@ -15,18 +14,6 @@ export function useLoginMutation() {
 
   return useMutation({
     mutationFn: (input: LoginInput) => authApi.login(input),
-    onSuccess: (data) => {
-      persistAuthUser(data.user);
-      queryClient.setQueryData(authQueryKeys.me(), data.user);
-    },
-  });
-}
-
-export function useGoogleOAuthMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (input: GoogleOAuthInput) => authApi.googleOAuth(input),
     onSuccess: (data) => {
       persistAuthUser(data.user);
       queryClient.setQueryData(authQueryKeys.me(), data.user);

@@ -2,27 +2,37 @@
 
 import { GoogleOAuthButton } from "@/features/auth/components/google-oauth-button";
 import { authQueryKeys } from "@/features/auth/constants/query-keys";
+import { DEMO_ACCOUNTS } from "@/features/auth/constants/demo-accounts";
 import { useLoginMutation, useRegisterMutation } from "@/features/auth/hooks/use-auth-mutations";
+import { useAuthQueryParams } from "@/features/auth/hooks/use-auth-query-params";
 import { persistAuthUser } from "@/features/auth/services/auth-session";
 import { getAuthDestination } from "@/features/auth/utils/get-auth-destination";
+import { getRoleDashboard } from "@/features/auth/utils/get-role-dashboard";
 import { ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils/cn";
 import type { User as AuthUser, UserRole } from "@/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import {
   ArrowRight,
   Check,
   Eye,
   EyeOff,
-  Sparkles,
   User,
   Video,
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "./auth-form.module.scss";
+import {
+  type AuthFieldErrors,
+  mapApiErrorToFields,
+  PASSWORD_HINT,
+  validateLogin,
+  validateSignup,
+} from "./auth-validation";
 
 const PURPLE = "#a855f7";
 
@@ -30,49 +40,42 @@ interface AuthFormProps {
   mode: "login" | "signup";
 }
 
-function Logo({ onDark = false }: { onDark?: boolean }) {
-  return (
-    <Link href="/" className={styles.logoLink}>
-      <span
-        className={styles.logoIcon}
-        style={{ background: PURPLE }}
-      >
-        <Sparkles size={18} strokeWidth={2} />
-      </span>
-      <span
-        className={cn(
-          styles.logoText,
-          onDark ? styles.logoTextDark : styles.logoTextLight
-        )}
-      >
-        RentaEditor
-      </span>
-    </Link>
-  );
+function Logo() {
+  return <BrandLogo variant="auth" showWordmark showTagline />;
 }
 
 function AuthField({
+  id,
   label,
   type = "text",
   placeholder,
   value,
   onChange,
+  onBlur,
   compact,
+  error,
+  hint,
 }: {
+  id: string;
   label: string;
   type?: string;
   placeholder?: string;
   value: string;
   onChange: (v: string) => void;
+  onBlur?: () => void;
   compact?: boolean;
+  error?: string;
+  hint?: string;
 }) {
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = type === "password";
   const inputType = isPassword && showPassword ? "text" : type;
+  const feedbackId = `${id}-feedback`;
 
   return (
     <div>
       <label
+        htmlFor={id}
         className={cn(
           styles.fieldLabel,
           compact ? styles.fieldLabelCompact : styles.fieldLabelDefault
@@ -82,14 +85,19 @@ function AuthField({
       </label>
       <div className={styles.fieldInputWrap}>
         <input
+          id={id}
           type={inputType}
           placeholder={placeholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}
+          onBlur={onBlur}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error || hint ? feedbackId : undefined}
           className={cn(
             styles.fieldInput,
             compact ? styles.fieldInputCompact : styles.fieldInputDefault,
-            isPassword && styles.fieldInputWithToggle
+            isPassword && styles.fieldInputWithToggle,
+            error && styles.fieldInputError
           )}
         />
         {isPassword && (
@@ -108,6 +116,15 @@ function AuthField({
           </button>
         )}
       </div>
+      {error ? (
+        <p id={feedbackId} className={styles.fieldError} role="alert">
+          {error}
+        </p>
+      ) : hint ? (
+        <p id={feedbackId} className={styles.fieldHint}>
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -184,8 +201,7 @@ function formatAuthError(error: unknown, mode: AuthFormProps["mode"]) {
 export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const searchParams = useSearchParams();
-  const redirectParam = searchParams.get("redirect");
+  const { redirect: redirectParam, oauthError: oauthErrorFromUrl } = useAuthQueryParams();
   const initialRole: UserRole = redirectParam?.includes("editor")
     ? "editor"
     : "creator";
@@ -201,8 +217,62 @@ export function AuthForm({ mode }: AuthFormProps) {
     mode === "signup" ? "creator" : initialRole
   );
   const [oauthError, setOauthError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<AuthFieldErrors>({});
+
+  const oauthReturnTo = redirectParam ?? getRoleDashboard(role);
+  const displayOauthError = oauthError ?? oauthErrorFromUrl;
+
+  const mutationMessage = mutationError
+    ? formatAuthError(mutationError, mode)
+    : null;
+  const apiFieldErrors =
+    mutationMessage && !displayOauthError
+      ? mapApiErrorToFields(mutationMessage)
+      : {};
+  const mergedFieldErrors: AuthFieldErrors = {
+    ...fieldErrors,
+    ...apiFieldErrors,
+  };
   const errorMessage =
-    oauthError ?? (mutationError ? formatAuthError(mutationError, mode) : null);
+    displayOauthError ??
+    (mutationMessage && Object.keys(apiFieldErrors).length === 0
+      ? mutationMessage
+      : null);
+
+  const clearFieldError = (field: keyof AuthFieldErrors) => {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+    if (mutationError) {
+      if (mode === "signup") registerMutation.reset();
+      else loginMutation.reset();
+    }
+  };
+
+  const validateField = (field: keyof AuthFieldErrors) => {
+    const values =
+      mode === "signup"
+        ? { name: name.trim(), email: email.trim(), password }
+        : { email: email.trim(), password };
+
+    const errors =
+      mode === "signup"
+        ? validateSignup(values as { name: string; email: string; password: string })
+        : validateLogin(values);
+
+    setFieldErrors((prev) => {
+      const next = { ...prev };
+      if (errors[field]) {
+        next[field] = errors[field];
+      } else {
+        delete next[field];
+      }
+      return next;
+    });
+  };
 
   const finishAuth = (user: AuthUser) => {
     persistAuthUser(user);
@@ -212,7 +282,26 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !password.trim()) return;
+    setOauthError(null);
+
+    const validationErrors =
+      mode === "signup"
+        ? validateSignup({
+            name: name.trim(),
+            email: email.trim(),
+            password,
+          })
+        : validateLogin({
+            email: email.trim(),
+            password,
+          });
+
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
+      return;
+    }
+
+    setFieldErrors({});
 
     try {
       const data =
@@ -230,7 +319,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       finishAuth(data.user);
     } catch {
-      /* error surfaced via mutation state */
+      /* field-mapped or form-level errors handled via mutation state */
     }
   };
 
@@ -242,7 +331,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           style={{ background: PURPLE }}
         >
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
             className={styles.signupMarketingText}
@@ -257,7 +346,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               <Logo />
             </div>
             <motion.div
-              initial={{ opacity: 0, x: 16 }}
+              initial={false}
               animate={{ opacity: 1, x: 0 }}
               className={styles.signupContent}
             >
@@ -291,8 +380,8 @@ export function AuthForm({ mode }: AuthFormProps) {
               <GoogleOAuthButton
                 mode="signup"
                 role={role}
+                returnTo={oauthReturnTo}
                 disabled={isPending}
-                onSuccess={finishAuth}
                 onError={setOauthError}
               />
               <div className={styles.divider}>
@@ -304,31 +393,50 @@ export function AuthForm({ mode }: AuthFormProps) {
 
             <form onSubmit={handleSubmit} className={styles.signupForm}>
               <AuthField
+                id="signup-name"
                 label="Full name"
                 placeholder="Aanya Sharma"
                 value={name}
-                onChange={setName}
+                onChange={(value) => {
+                  setName(value);
+                  clearFieldError("name");
+                }}
+                onBlur={() => validateField("name")}
+                error={mergedFieldErrors.name}
                 compact
               />
               <AuthField
+                id="signup-email"
                 label="Email"
                 type="email"
                 placeholder="you@rentaeditor.app"
                 value={email}
-                onChange={setEmail}
+                onChange={(value) => {
+                  setEmail(value);
+                  clearFieldError("email");
+                }}
+                onBlur={() => validateField("email")}
+                error={mergedFieldErrors.email}
                 compact
               />
               <AuthField
+                id="signup-password"
                 label="Password"
                 type="password"
                 placeholder="••••••••"
                 value={password}
-                onChange={setPassword}
+                onChange={(value) => {
+                  setPassword(value);
+                  clearFieldError("password");
+                }}
+                onBlur={() => validateField("password")}
+                error={mergedFieldErrors.password}
+                hint={PASSWORD_HINT}
                 compact
               />
 
               {errorMessage && (
-                <p className={styles.error}>
+                <p className={styles.formError} role="alert">
                   {errorMessage}
                 </p>
               )}
@@ -367,10 +475,10 @@ export function AuthForm({ mode }: AuthFormProps) {
         style={{ background: PURPLE }}
       >
         <motion.div
-          initial={{ opacity: 0, x: -16 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
         >
-          <Logo onDark />
+          <Logo />
           <h1 className={styles.loginTitle}>
             Welcome back to the creator side of editing.
           </h1>
@@ -379,12 +487,12 @@ export function AuthForm({ mode }: AuthFormProps) {
             waiting.
           </p>
         </motion.div>
-        <p className={styles.loginLeftFooter}>© RentaEditor</p>
+        <p className={styles.loginLeftFooter}>© Rent a Editor</p>
       </div>
 
       <div className={styles.loginRightCol}>
         <motion.div
-          initial={{ opacity: 0, x: 16 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
           className={styles.loginFormInner}
         >
@@ -394,6 +502,33 @@ export function AuthForm({ mode }: AuthFormProps) {
           <p className={styles.loginFormDesc}>
             Sign in with the email and password you used when registering.
           </p>
+
+          <div className={styles.demoBox}>
+            <p className={styles.demoTitle}>Explore with demo accounts</p>
+            <div className={styles.demoButtons}>
+              {DEMO_ACCOUNTS.map((account) => (
+                <button
+                  key={account.id}
+                  type="button"
+                  className={cn(
+                    styles.demoButton,
+                    role === account.role && styles.demoButtonActive
+                  )}
+                  onClick={() => {
+                    setEmail(account.email);
+                    setPassword(account.password);
+                    setRole(account.role);
+                    setFieldErrors({});
+                    setOauthError(null);
+                  }}
+                >
+                  <span className={styles.demoButtonLabel}>{account.label}</span>
+                  <span className={styles.demoButtonMeta}>{account.email}</span>
+                </button>
+              ))}
+            </div>
+            <p className={styles.demoHint}>Password for both: <strong>RentaEditor</strong></p>
+          </div>
 
           <div className={styles.loginRoleRow}>
             <RoleCard
@@ -418,8 +553,8 @@ export function AuthForm({ mode }: AuthFormProps) {
             <GoogleOAuthButton
               mode="login"
               role={role}
+              returnTo={oauthReturnTo}
               disabled={isPending}
-              onSuccess={finishAuth}
               onError={setOauthError}
             />
             <div className={styles.loginDivider}>
@@ -431,22 +566,34 @@ export function AuthForm({ mode }: AuthFormProps) {
 
           <form onSubmit={handleSubmit} className={styles.loginForm}>
             <AuthField
+              id="login-email"
               label="Email"
               type="email"
               placeholder="you@rentaeditor.app"
               value={email}
-              onChange={setEmail}
+              onChange={(value) => {
+                setEmail(value);
+                clearFieldError("email");
+              }}
+              onBlur={() => validateField("email")}
+              error={mergedFieldErrors.email}
             />
             <AuthField
+              id="login-password"
               label="Password"
               type="password"
               placeholder="••••••••"
               value={password}
-              onChange={setPassword}
+              onChange={(value) => {
+                setPassword(value);
+                clearFieldError("password");
+              }}
+              onBlur={() => validateField("password")}
+              error={mergedFieldErrors.password}
             />
 
             {errorMessage && (
-              <p className={styles.error}>
+              <p className={styles.formError} role="alert">
                 {errorMessage}
               </p>
             )}

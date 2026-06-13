@@ -5,22 +5,30 @@ import { Button } from "@/components/ui/button";
 import { MessageEditorButton } from "@/features/chat/components/message-editor-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
-  getFavoriteEditorIds,
-  toggleFavoriteEditor,
-} from "@/lib/storage/creator";
-import { MOCK_EDITORS } from "@/lib/mock/editors";
-import { Heart } from "lucide-react";
+  useEditorsQuery,
+  useFavoritesQuery,
+  useToggleFavoriteMutation,
+} from "@/features/editors/hooks/use-editors";
+import { Heart, Loader2 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
 import styles from "./favorites-list.module.scss";
 
 export function FavoritesList() {
-  const [favoriteIds, setFavoriteIds] = useState(() => getFavoriteEditorIds());
-  const editors = MOCK_EDITORS.filter((e) => favoriteIds.includes(e.id));
+  const { data: favoriteIds = [], isLoading: favLoading } = useFavoritesQuery();
+  const { data: allEditors = [], isLoading: editorsLoading } = useEditorsQuery();
+  const toggleFavorite = useToggleFavoriteMutation();
 
-  const remove = (id: string) => {
-    setFavoriteIds(toggleFavoriteEditor(id));
-  };
+  const editors = allEditors.filter((e) => favoriteIds.includes(e.id));
+  const isLoading = favLoading || editorsLoading;
+
+  if (isLoading) {
+    return (
+      <div className={styles.loading}>
+        <Loader2 size={18} className={styles.spinner} />
+        Loading favorites…
+      </div>
+    );
+  }
 
   if (editors.length === 0) {
     return (
@@ -48,7 +56,7 @@ export function FavoritesList() {
             <EditorCard editor={editor} index={i} />
             <button
               type="button"
-              onClick={() => remove(editor.id)}
+              onClick={() => toggleFavorite.mutate(editor.id)}
               className={styles.removeBtn}
               aria-label="Remove favorite"
             >
@@ -57,7 +65,7 @@ export function FavoritesList() {
             <MessageEditorButton
               size="sm"
               className={styles.hireBtn}
-              otherUserEmail={editor.userEmail}
+              otherUserId={editor.id}
               label="Message & hire"
             />
           </div>

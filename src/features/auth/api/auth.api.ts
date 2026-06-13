@@ -2,7 +2,6 @@ import { apiFetch } from "@/lib/api/client";
 import type {
   AuthSessionResponse,
   AuthUser,
-  GoogleOAuthInput,
   LoginInput,
   RegisterInput,
 } from "@/features/auth/types/auth.types";
@@ -22,12 +21,14 @@ export const authApi = {
       auth: false,
     }),
 
-  googleOAuth: (input: GoogleOAuthInput) =>
-    apiFetch<AuthSessionResponse>("/auth/oauth/google", {
-      method: "POST",
-      body: JSON.stringify(input),
-      auth: false,
-    }),
+  googleOAuthConfig: (options?: { signal?: AbortSignal }) =>
+    apiFetch<{ googleEnabled: boolean; setupHint?: string }>(
+      "/auth/oauth/google/config",
+      {
+        auth: false,
+        signal: options?.signal,
+      }
+    ),
 
   me: () => apiFetch<{ user: AuthUser }>("/auth/me"),
 

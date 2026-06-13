@@ -1,0 +1,65 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.page {
+  @apply relative min-h-dvh bg-bg-base text-white;
+}
+
+.main {
+  @apply relative z-10 mx-auto max-w-3xl px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-8;
+}
+
+.header {
+  @apply mb-10 border-b border-white/10 pb-8;
+}
+
+.eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-400/90;
+}
+
+.title {
+  @apply mt-2 text-3xl font-bold tracking-tight sm:text-4xl;
+}
+
+.description {
+  @apply mt-3 text-base leading-relaxed text-zinc-400;
+}
+
+.updated {
+  @apply mt-4 text-xs text-zinc-600;
+}
+
+.prose {
+  @apply space-y-8 text-sm leading-relaxed text-zinc-300 sm:text-[15px];
+
+  h2 {
+    @apply text-lg font-semibold text-white;
+  }
+
+  h3 {
+    @apply text-base font-semibold text-zinc-100;
+  }
+
+  p {
+    @apply text-zinc-400;
+  }
+
+  ul {
+    @apply list-disc space-y-2 pl-5 text-zinc-400;
+  }
+
+  ol {
+    @apply list-decimal space-y-2 pl-5 text-zinc-400;
+  }
+
+  a {
+    @apply text-violet-400 underline-offset-2 hover:text-violet-300 hover:underline;
+  }
+
+  strong {
+    @apply font-semibold text-zinc-200;
+  }
+}
+
+.section {
+  @apply space-y-3;
+}

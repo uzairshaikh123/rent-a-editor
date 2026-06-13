@@ -1,7 +1,7 @@
 "use client";
 
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { cn } from "@/lib/utils/cn";
-import { Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CREATOR_NAV } from "./creator-nav-config";
@@ -22,13 +22,7 @@ export function CreatorNavPanel({
     <div className={styles.root}>
       {showBrand && (
         <div className={styles.brandSection}>
-          <div className={styles.logoIcon}>
-            <Sparkles size={16} />
-          </div>
-          <div>
-            <p className={styles.brandTitle}>RentaEditor</p>
-            <p className={styles.brandSubtitle}>Creator Studio</p>
-          </div>
+          <BrandLogo variant="sidebar" subtitle="Creator Studio" />
         </div>
       )}
 

@@ -2,7 +2,13 @@
 
 import { Button } from "@/components/ui/button";
 import { CountUp } from "@/components/ui/count-up";
-import { getItem, setItem } from "@/lib/storage/client";
+import { waitlistApi } from "@/features/marketing/api/waitlist.api";
+import {
+  DISPOSABLE_EMAIL_MESSAGE,
+  formatWaitlistError,
+  isDisposableEmail,
+} from "@/features/marketing/utils/waitlist-validation";
+import { ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils/cn";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
@@ -10,41 +16,48 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import styles from "./landing-waitlist.module.scss";
 
-const WAITLIST_KEY = "rentaeditor_waitlist";
-
-interface WaitlistEntry {
-  email: string;
-  role: "creator" | "editor";
-  joinedAt: string;
-}
+const DISPLAY_BASELINE = 2847;
 
 export function LandingWaitlist() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<"creator" | "editor">("creator");
   const [submitted, setSubmitted] = useState(false);
-  const [count, setCount] = useState(2847);
+  const [submittedRole, setSubmittedRole] = useState<"creator" | "editor">("creator");
+  const [count, setCount] = useState(DISPLAY_BASELINE);
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    const list = getItem<WaitlistEntry[]>(WAITLIST_KEY, []);
-    setCount(list.length + 2847);
+    waitlistApi
+      .count()
+      .then((data) => setCount(DISPLAY_BASELINE + data.count))
+      .catch(() => setCount(DISPLAY_BASELINE));
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    const trimmed = email.trim();
+    if (!trimmed || submitting) return;
 
-    const list = getItem<WaitlistEntry[]>(WAITLIST_KEY, []);
-    if (!list.some((entry) => entry.email === email.trim().toLowerCase())) {
-      list.push({
-        email: email.trim().toLowerCase(),
-        role,
-        joinedAt: new Date().toISOString(),
-      });
-      setItem(WAITLIST_KEY, list);
-      setCount((c) => c + 1);
+    if (isDisposableEmail(trimmed)) {
+      setError(DISPOSABLE_EMAIL_MESSAGE);
+      return;
     }
-    setSubmitted(true);
-    setEmail("");
+
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      const result = await waitlistApi.join(trimmed, role);
+      setCount(DISPLAY_BASELINE + result.totalOnWaitlist);
+      setSubmittedRole(result.role as "creator" | "editor");
+      setSubmitted(true);
+      setEmail("");
+    } catch (err) {
+      setError(formatWaitlistError(err instanceof ApiError ? err : err));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -94,7 +107,8 @@ export function LandingWaitlist() {
                   </div>
                   <h3 className={styles.successTitle}>You&apos;re on the list!</h3>
                   <p className={styles.successDesc}>
-                    We&apos;ll notify you when RentaEditor opens in your region.
+                    We&apos;ll notify you when RentaEditor opens for{" "}
+                    {submittedRole === "editor" ? "editors" : "creators"} in your region.
                   </p>
                   <button
                     type="button"
@@ -126,12 +140,16 @@ export function LandingWaitlist() {
                     required
                     placeholder="you@email.com"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (error) setError(null);
+                    }}
                     className={styles.emailInput}
                   />
-                  <Button type="submit" size="lg" className={styles.submitBtn}>
-                    Join the waitlist <ArrowRight size={18} />
+                  <Button type="submit" size="lg" className={styles.submitBtn} disabled={submitting}>
+                    {submitting ? "Joining…" : "Join the waitlist"} <ArrowRight size={18} />
                   </Button>
+                  {error && <p className={styles.error}>{error}</p>}
                   <p className={styles.disclaimer}>
                     No spam. Unsubscribe anytime. Free to join.
                   </p>

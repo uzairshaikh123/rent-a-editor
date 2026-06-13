@@ -1,0 +1,93 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.link {
+  @apply inline-flex shrink-0 no-underline;
+}
+
+.root {
+  @apply inline-flex flex-col items-start;
+}
+
+.lockup {
+  @apply inline-flex items-center gap-2.5;
+}
+
+.iconWrap {
+  @apply flex shrink-0 items-center justify-center;
+}
+
+.icon {
+  @apply block h-auto w-auto object-contain;
+}
+
+.wordmark {
+  @apply text-sm font-bold leading-none tracking-tight text-white sm:text-base;
+}
+
+.wordmarkRent {
+  @apply text-white;
+}
+
+.wordmarkEditor {
+  @apply bg-gradient-to-r from-violet-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent;
+}
+
+.tagline {
+  @apply mt-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500;
+}
+
+.subtitle {
+  @apply mt-1 text-[10px] font-semibold uppercase tracking-widest text-zinc-500;
+}
+
+.navbar .iconWrap {
+  @apply h-8 w-8;
+}
+
+.navbar .icon {
+  @apply h-8 w-8;
+}
+
+.navbar .wordmark {
+  @apply hidden sm:inline-flex;
+}
+
+.sidebar .iconWrap {
+  @apply h-9 w-9;
+}
+
+.sidebar .icon {
+  @apply h-9 w-9;
+}
+
+.footer .iconWrap {
+  @apply h-10 w-10;
+}
+
+.footer .icon {
+  @apply h-10 w-10;
+}
+
+.auth .iconWrap {
+  @apply h-12 w-12 sm:h-14 sm:w-14;
+}
+
+.auth .icon {
+  @apply h-12 w-12 sm:h-14 sm:w-14;
+}
+
+.auth .wordmark {
+  @apply text-lg sm:text-xl;
+}
+
+.full .iconWrap {
+  @apply h-14 w-14 sm:h-16 sm:w-16;
+}
+
+.full .icon {
+  @apply h-14 w-14 sm:h-16 sm:w-16;
+}
+
+.full .wordmark {
+  @apply text-xl sm:text-2xl;
+}

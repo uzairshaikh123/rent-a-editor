@@ -1,9 +1,9 @@
 "use client";
 
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { EditorNavPanel } from "./editor-nav-panel";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles, X } from "lucide-react";
-import Link from "next/link";
+import { X } from "lucide-react";
 import { useEffect } from "react";
 import styles from "./editor-mobile-drawer.module.scss";
 
@@ -45,19 +45,12 @@ export function EditorMobileDrawer({ open, onClose }: EditorMobileDrawerProps) {
             className={styles.aside}
           >
             <div className={styles.header}>
-              <Link
+              <BrandLogo
+                variant="sidebar"
                 href="/editor/dashboard"
+                subtitle="Editor Studio"
                 onClick={onClose}
-                className={styles.brandLink}
-              >
-                <span className={styles.logoIcon}>
-                  <Sparkles size={16} />
-                </span>
-                <div>
-                  <p className={styles.brandTitle}>RentaEditor</p>
-                  <p className={styles.brandSubtitle}>Editor Studio</p>
-                </div>
-              </Link>
+              />
               <button
                 type="button"
                 onClick={onClose}

@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatusBadge } from "@/components/ui/badge";
+import { editorPayoutsApi } from "@/features/editor/api/editor-payouts.api";
 import { useSubmitDeliveryMutation } from "@/features/deliveries/hooks/use-deliveries";
+import { deliveriesQueryKeys } from "@/features/deliveries/constants/query-keys";
 import { useProjectsQuery } from "@/features/projects/hooks/use-projects";
-import { updateCreatorProject } from "@/lib/storage/creator";
-import { getDeliveries, getProjects, saveDeliveries } from "@/lib/storage/editor";
 import { cn } from "@/lib/utils/cn";
-import type { Delivery } from "@/types";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -45,19 +45,22 @@ function formatDate(iso?: string) {
 type View = "table" | "form";
 
 export function DeliveriesPanel() {
-  const { data: projects = [], isLoading } = useProjectsQuery();
-  const deliverableProjects = useMemo(() => {
-    const fromApi = projects.filter(
-      (p) => p.status === "active" || p.status === "pending"
-    );
-    if (fromApi.length > 0) return fromApi;
+  const queryClient = useQueryClient();
+  const { data: projects = [], isLoading: projectsLoading } = useProjectsQuery();
+  const { data: deliveriesData, isLoading: deliveriesLoading } = useQuery({
+    queryKey: ["editor", "deliveries"],
+    queryFn: async () => {
+      const data = await editorPayoutsApi.listDeliveries();
+      return data.deliveries;
+    },
+  });
+  const deliveries = deliveriesData ?? [];
+  const isLoading = projectsLoading || deliveriesLoading;
+  const deliverableProjects = useMemo(
+    () => projects.filter((p) => p.status === "active" || p.status === "pending"),
+    [projects]
+  );
 
-    return getProjects().filter(
-      (p) => p.status === "active" || p.status === "pending"
-    );
-  }, [projects]);
-
-  const [deliveries, setDeliveries] = useState<Delivery[]>(() => getDeliveries());
   const [view, setView] = useState<View>("table");
   const [selectedProject, setSelectedProject] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
@@ -105,11 +108,10 @@ export function DeliveriesPanel() {
         notes: notes.trim() || undefined,
       },
       {
-        onSuccess: ({ delivery }) => {
-          const updated = [...deliveries, delivery];
-          saveDeliveries(updated);
-          setDeliveries(updated);
-          updateCreatorProject(selectedProject, { status: "delivered" });
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: deliveriesQueryKeys.all });
+          queryClient.invalidateQueries({ queryKey: ["editor", "deliveries"] });
+          queryClient.invalidateQueries({ queryKey: ["projects"] });
           setSubmitted(true);
           setTimeout(() => {
             closeForm();
@@ -128,7 +130,16 @@ export function DeliveriesPanel() {
       )
       .map((d) => {
         const project = projects.find((p) => p.id === d.projectId);
-        return { delivery: d, project };
+        return {
+          delivery: d,
+          project: project ?? {
+            id: d.projectId,
+            title: d.projectTitle,
+            creatorName: "Creator",
+            niche: "—",
+            budget: 0,
+          },
+        };
       });
   }, [deliveries, projects]);
 

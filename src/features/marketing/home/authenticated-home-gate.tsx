@@ -15,11 +15,25 @@ export function AuthenticatedHomeGate({
   const router = useRouter();
 
   useEffect(() => {
-    if (loading || !user) return;
+    if (!user) return;
     router.replace(getRoleDashboard(user.role));
-  }, [user, loading, router]);
+  }, [user, router]);
 
-  if (loading || user) {
+  useEffect(() => {
+    if (!loading && !user) {
+      window.scrollTo({ top: 0, left: 0 });
+    }
+  }, [loading, user]);
+
+  if (user) {
+    return (
+      <div className={styles.loadingContainer}>
+        <div className={styles.spinner} />
+      </div>
+    );
+  }
+
+  if (loading) {
     return (
       <div className={styles.loadingContainer}>
         <div className={styles.spinner} />

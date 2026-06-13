@@ -10,6 +10,11 @@ export function LandingHashScroll() {
   useEffect(() => {
     if (pathname !== "/") return;
 
+    const nav = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (nav?.type === "reload") return;
+
     const scrollToHash = () => {
       const hash = window.location.hash.replace(/^#/, "");
       if (hash) {

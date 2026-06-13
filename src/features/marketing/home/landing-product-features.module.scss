@@ -1,0 +1,329 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.section {
+  @apply relative py-14 sm:py-20 lg:py-28;
+}
+
+.container {
+  @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+.header {
+  @apply mb-10 text-center sm:mb-14;
+}
+
+.badge {
+  @apply mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-violet-300;
+}
+
+.badgeDot {
+  @apply h-1.5 w-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.8)];
+}
+
+.title {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl;
+}
+
+.gradient {
+  @apply bg-gradient-to-r from-violet-300 via-purple-300 to-cyan-300 bg-clip-text text-transparent;
+}
+
+.subtitle {
+  @apply mx-auto mt-4 max-w-2xl text-base text-zinc-500 sm:text-lg;
+}
+
+.problemGrid {
+  @apply mb-8 grid gap-5 sm:gap-6 lg:grid-cols-2 lg:gap-8;
+}
+
+.problemPanel {
+  @apply rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-7;
+}
+
+.problemPanelCreator {
+  @apply border-red-500/15 bg-gradient-to-br from-red-500/[0.06] via-transparent to-transparent;
+}
+
+.problemPanelEditor {
+  @apply border-orange-500/15 bg-gradient-to-br from-orange-500/[0.06] via-transparent to-transparent;
+}
+
+.problemLabel {
+  @apply text-[10px] font-bold uppercase tracking-widest;
+}
+
+.problemLabelCreator {
+  @apply text-red-300/90;
+}
+
+.problemLabelEditor {
+  @apply text-orange-300/90;
+}
+
+.problemTitle {
+  @apply mt-2 text-lg font-bold text-white sm:text-xl;
+}
+
+.problemDesc {
+  @apply mt-2 text-sm leading-relaxed text-zinc-500;
+}
+
+.painList {
+  @apply mt-5 space-y-2.5;
+}
+
+.painItem {
+  @apply flex items-start gap-2.5 text-sm leading-snug text-zinc-400;
+}
+
+.painIcon {
+  @apply mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full;
+}
+
+.painIconCreator {
+  @apply bg-red-500/15 text-red-400;
+}
+
+.painIconEditor {
+  @apply bg-orange-500/15 text-orange-400;
+}
+
+.bridge {
+  @apply mb-8 flex items-center gap-4 sm:mb-10;
+}
+
+.bridgeLine {
+  @apply h-px flex-1 bg-gradient-to-r from-transparent via-violet-500/30 to-transparent;
+}
+
+.bridgePill {
+  @apply inline-flex shrink-0 items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-violet-300;
+}
+
+.bridgeDot {
+  @apply h-1.5 w-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.8)];
+}
+
+.solutionHeader {
+  @apply mb-8 text-center sm:mb-10;
+}
+
+.solutionTitle {
+  @apply text-xl font-bold tracking-tight sm:text-2xl md:text-3xl;
+}
+
+.solutionSubtitle {
+  @apply mx-auto mt-3 max-w-2xl text-sm text-zinc-500 sm:text-base;
+}
+
+.audienceGrid {
+  @apply mb-10 grid gap-6 lg:grid-cols-2 lg:gap-8;
+}
+
+.audiencePanel {
+  @apply relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8;
+}
+
+.audiencePanelCreator {
+  @apply border-violet-500/20 bg-gradient-to-br from-violet-500/[0.08] via-transparent to-transparent;
+}
+
+.audiencePanelEditor {
+  @apply border-cyan-500/20 bg-gradient-to-br from-cyan-500/[0.08] via-transparent to-transparent;
+}
+
+.audienceGlow {
+  @apply pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full blur-3xl;
+}
+
+.audienceGlowCreator {
+  @apply bg-violet-500/20;
+}
+
+.audienceGlowEditor {
+  @apply bg-cyan-500/20;
+}
+
+.audienceLabel {
+  @apply mb-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest;
+}
+
+.audienceLabelCreator {
+  @apply text-violet-300;
+}
+
+.audienceLabelEditor {
+  @apply text-cyan-300;
+}
+
+.audienceDot {
+  @apply h-2 w-2 rounded-full;
+}
+
+.audienceDotCreator {
+  @apply bg-violet-400;
+}
+
+.audienceDotEditor {
+  @apply bg-cyan-400;
+}
+
+.audienceTitle {
+  @apply text-xl font-bold text-white sm:text-2xl;
+}
+
+.audienceDesc {
+  @apply mt-2 text-sm leading-relaxed text-zinc-500;
+}
+
+.featureList {
+  @apply mt-6 space-y-3;
+}
+
+.featureRow {
+  @apply flex gap-3 rounded-xl border border-white/[0.06] bg-black/20 p-4 transition-colors hover:border-white/12 hover:bg-white/[0.03];
+}
+
+.featureIcon {
+  @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl;
+}
+
+.featureIconCreator {
+  @apply bg-violet-500/15 text-violet-400;
+}
+
+.featureIconEditor {
+  @apply bg-cyan-500/15 text-cyan-400;
+}
+
+.featureCopy {
+  @apply min-w-0 flex-1;
+}
+
+.featureProblem {
+  @apply text-xs leading-relaxed text-zinc-500;
+}
+
+.featureProblemLabel {
+  @apply mb-1 block text-[10px] font-bold uppercase tracking-wider;
+}
+
+.featureProblemLabelCreator {
+  @apply text-red-400/80;
+}
+
+.featureProblemLabelEditor {
+  @apply text-orange-400/80;
+}
+
+.featureSolution {
+  @apply mt-2.5 flex gap-2.5;
+}
+
+.featureArrow {
+  @apply mt-0.5 shrink-0;
+}
+
+.featureArrowCreator {
+  @apply text-violet-400;
+}
+
+.featureArrowEditor {
+  @apply text-cyan-400;
+}
+
+.featureTitle {
+  @apply text-sm font-semibold text-white;
+}
+
+.featureDesc {
+  @apply mt-0.5 text-xs leading-relaxed text-zinc-500;
+}
+
+.journeyHeader {
+  @apply mb-8 text-center sm:mb-10;
+}
+
+.journeyTitle {
+  @apply text-xl font-bold tracking-tight sm:text-2xl md:text-3xl;
+}
+
+.journeySubtitle {
+  @apply mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-500 sm:text-base;
+}
+
+.journeyList {
+  @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5;
+}
+
+.journeyStep {
+  @apply relative list-none;
+}
+
+.journeyConnector {
+  @apply pointer-events-none absolute -bottom-4 left-1/2 hidden h-4 w-px -translate-x-1/2 bg-gradient-to-b from-violet-500/40 to-transparent lg:block;
+}
+
+.journeyCard {
+  @apply relative h-full rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all hover:border-violet-500/25 hover:bg-white/[0.04] sm:p-6;
+}
+
+.journeyCardTop {
+  @apply mb-4 flex items-center justify-between gap-2;
+}
+
+.journeyStepNum {
+  @apply font-mono text-xs font-bold text-violet-400/80;
+}
+
+.journeyActor {
+  @apply rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide;
+}
+
+.journeyActorCreator {
+  @apply bg-violet-500/15 text-violet-300;
+}
+
+.journeyActorEditor {
+  @apply bg-cyan-500/15 text-cyan-300;
+}
+
+.journeyActorBoth {
+  @apply bg-gradient-to-r from-violet-500/15 to-cyan-500/15 text-zinc-300;
+}
+
+.journeyIcon {
+  @apply mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400;
+}
+
+.journeyStepTitle {
+  @apply text-base font-bold text-white;
+}
+
+.journeyStepDesc {
+  @apply mt-2 text-sm leading-relaxed text-zinc-500;
+}
+
+.journeyNote {
+  @apply mt-8 flex items-start gap-3 rounded-2xl border border-violet-500/20 bg-violet-500/[0.06] p-5 sm:mt-10 sm:items-center sm:p-6;
+}
+
+.journeyNoteIcon {
+  @apply mt-0.5 shrink-0 text-violet-400 sm:mt-0;
+}
+
+.journeyNote p {
+  @apply text-sm leading-relaxed text-zinc-400;
+}
+
+.ctaRow {
+  @apply mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row;
+}
+
+.ctaPrimary {
+  @apply gap-2;
+}
+
+.ctaSecondary {
+  @apply gap-2;
+}

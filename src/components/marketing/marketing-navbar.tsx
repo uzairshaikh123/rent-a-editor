@@ -1,9 +1,10 @@
 "use client";
 
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { scrollToSection } from "@/lib/scroll";
 import { cn } from "@/lib/utils/cn";
 import { motion } from "framer-motion";
-import { Menu, Sparkles, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -60,14 +61,7 @@ export function MarketingNavbar() {
         animate={{ y: 0, opacity: 1 }}
         className={styles.nav}
       >
-        <Link href="/" className={styles.logoLink}>
-          <span className={styles.logoIcon}>
-            <Sparkles size={16} />
-          </span>
-          <span>
-            Renta<span className={styles.logoAccent}>Editor</span>
-          </span>
-        </Link>
+        <BrandLogo variant="navbar" priority />
 
         <ul className={styles.navList}>
           {NAV_LINKS.map(({ href, label, sectionId }) => (

@@ -1,9 +1,9 @@
 "use client";
 
-import { cn } from "@/lib/utils/cn";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { useEditorOnboardingQuery } from "@/features/editor/hooks/use-editor-onboarding";
+import { cn } from "@/lib/utils/cn";
 import { useAuth } from "@/providers/auth-provider";
-import { Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { EDITOR_NAV } from "./editor-nav-config";
@@ -28,13 +28,7 @@ export function EditorNavPanel({ onNavigate, showBrand = true }: EditorNavPanelP
     <div className={styles.root}>
       {showBrand && (
         <div className={styles.brandSection}>
-          <div className={styles.logoIcon}>
-            <Sparkles size={16} />
-          </div>
-          <div>
-            <p className={styles.brandTitle}>RentaEditor</p>
-            <p className={styles.brandSubtitle}>Editor Studio</p>
-          </div>
+          <BrandLogo variant="sidebar" subtitle="Editor Studio" />
         </div>
       )}
 

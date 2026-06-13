@@ -1,10 +1,10 @@
 "use client";
 
 import { ScrollReveal, staggerContainer, staggerItem } from "@/components/marketing/scroll-reveal";
-import { CountUp } from "@/components/ui/count-up";
 import { cn } from "@/lib/utils/cn";
 import { motion } from "framer-motion";
 import { Eye, Lock, Scale, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
+import { LANDING_VISIBILITY } from "./landing-visibility";
 import styles from "./landing-trust-safety.module.scss";
 
 const TRUST_CARDS = [
@@ -40,8 +40,8 @@ const SAFETY_FEATURES = [
   },
   {
     icon: Eye,
-    title: "Transparent Reviews",
-    desc: "Two-way ratings after every project. No hidden feedback, ever.",
+    title: "Delivery approval",
+    desc: "Creators review the final cut before escrow releases — no surprises on either side.",
   },
   {
     icon: UserCheck,
@@ -128,11 +128,12 @@ export function LandingTrustSafety() {
                   <p className={styles.cardDesc}>{card.desc}</p>
                 </div>
               </div>
-              <AvatarStack />
-              <p className={styles.countText}>
-                <CountUp end={2400} format suffix="+ verified " />
-                {card.role.toLowerCase()}s onboarded
-              </p>
+              {LANDING_VISIBILITY.trustMemberCounts ? (
+                <>
+                  <AvatarStack />
+                  <p className={styles.countText}>{card.count}</p>
+                </>
+              ) : null}
             </ScrollReveal>
           ))}
         </div>

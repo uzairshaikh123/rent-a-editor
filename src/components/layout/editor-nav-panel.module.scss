@@ -5,19 +5,7 @@
 }
 
 .brandSection {
-  @apply flex items-center gap-2 border-b border-white/10 px-5 py-4;
-}
-
-.logoIcon {
-  @apply flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)];
-}
-
-.brandTitle {
-  @apply font-bold tracking-tight;
-}
-
-.brandSubtitle {
-  @apply text-xs text-zinc-500;
+  @apply border-b border-white/10 px-5 py-4;
 }
 
 .nav {

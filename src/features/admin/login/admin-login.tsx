@@ -1,11 +1,12 @@
 "use client";
 
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { useLoginMutation } from "@/features/auth/hooks/use-auth-mutations";
 import { clearAuthSession } from "@/features/auth/services/auth-session";
 import { getAuthDestination } from "@/features/auth/utils/get-auth-destination";
 import { ApiError } from "@/lib/api/client";
 import { motion } from "framer-motion";
-import { ArrowRight, Shield, Sparkles } from "lucide-react";
+import { ArrowRight, Shield } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -57,20 +58,18 @@ export function AdminLogin() {
         style={{ background: PURPLE }}
       >
         <div className={styles.brandRow}>
-          <Sparkles size={22} /> RentaEditor
-          <span className={styles.adminBadge}>
-            Admin
-          </span>
+          <BrandLogo variant="auth" href="/" showWordmark showTagline />
+          <span className={styles.adminBadge}>Admin</span>
         </div>
         <div>
           <h1 className={styles.leftTitle}>
-            Internal operations cockpit for RentaEditor.
+            Internal operations cockpit for Rent a Editor.
           </h1>
           <p className={styles.leftDesc}>
             Moderation, verification, disputes, and growth metrics in one place.
           </p>
         </div>
-        <p className={styles.leftFooter}>© RentaEditor · Admin only</p>
+        <p className={styles.leftFooter}>© Rent a Editor · Admin only</p>
       </div>
 
       <div className={styles.rightPanel}>
@@ -80,8 +79,7 @@ export function AdminLogin() {
           className={styles.formWrapper}
         >
           <div className={styles.mobileBrand}>
-            <Sparkles className={styles.mobileBrandIcon} size={24} />
-            <span className={styles.mobileBrandText}>RentaEditor Admin</span>
+            <BrandLogo variant="sidebar" href="/" subtitle="Admin" />
           </div>
 
           <div className={styles.shieldIcon}>

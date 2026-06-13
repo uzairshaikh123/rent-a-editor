@@ -1,23 +1,51 @@
 @reference "../../../styles/tailwind-reference.scss";
 
-.headerRow {
-  @apply mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between;
+.page {
+  @apply space-y-6 sm:space-y-8;
 }
 
-.greeting {
-  @apply text-xl font-bold tracking-tight sm:text-2xl md:text-3xl;
+.loading {
+  @apply flex items-center justify-center gap-2 py-24 text-sm text-zinc-500;
 }
 
-.subtitle {
-  @apply mt-1 text-sm text-zinc-500;
+.spinner {
+  @apply animate-spin;
 }
 
-.postLink {
-  @apply w-full sm:w-auto;
+.welcome {
+  @apply relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03];
 }
 
-.postBtn {
+.welcomeGlow {
+  @apply pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-violet-600/20 blur-3xl;
+}
+
+.welcomeInner {
+  @apply relative flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6 lg:p-8;
+}
+
+.welcomeEyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-400/90;
+}
+
+.welcomeTitle {
+  @apply mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl;
+}
+
+.welcomeSubtitle {
+  @apply mt-2 max-w-xl text-sm leading-relaxed text-zinc-400;
+}
+
+.quickActions {
+  @apply flex flex-col gap-2 sm:flex-row sm:flex-shrink-0;
+}
+
+.quickBtnPrimary {
   @apply w-full gap-2 sm:w-auto;
+}
+
+.quickBtnSecondary {
+  @apply w-full gap-2 border-white/10 sm:w-auto;
 }
 
 .statsGrid {
@@ -25,39 +53,59 @@
 }
 
 .contentGrid {
-  @apply mt-8 grid gap-6 lg:grid-cols-3;
+  @apply grid gap-6 xl:grid-cols-[1fr_340px];
 }
 
 .mainCol {
-  @apply lg:col-span-2 space-y-6;
+  @apply space-y-6 min-w-0;
 }
 
-.sectionHeader {
-  @apply mb-4 flex items-center justify-between;
+.panel {
+  @apply p-0 overflow-hidden;
 }
 
-.sectionTitle {
-  @apply text-lg font-semibold;
+.panelHeader {
+  @apply flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6;
+}
+
+.panelTitle {
+  @apply text-base font-semibold text-white;
+}
+
+.panelHint {
+  @apply mt-0.5 text-xs text-zinc-500;
 }
 
 .viewAllLink {
-  @apply text-sm text-violet-400;
+  @apply inline-flex flex-shrink-0 items-center gap-1 text-xs font-medium text-violet-400 transition-colors hover:text-violet-300;
 }
 
-.emptyCard {
-  @apply py-10 text-center text-sm text-zinc-500;
+.emptyState {
+  @apply flex flex-col items-center px-6 py-12 text-center sm:py-14;
 }
 
-.emptyLink {
-  @apply text-violet-400;
+.emptyIcon {
+  @apply mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/15 text-violet-300;
+}
+
+.emptyTitle {
+  @apply text-base font-semibold text-white;
+}
+
+.emptyHint {
+  @apply mt-1.5 max-w-sm text-sm text-zinc-500;
+}
+
+.emptyBtn {
+  @apply mt-5 gap-2;
 }
 
 .projectList {
-  @apply space-y-3;
+  @apply divide-y divide-white/5;
 }
 
-.projectCard {
-  @apply flex items-center justify-between gap-4;
+.projectRow {
+  @apply flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-white/[0.03] sm:px-6;
 }
 
 .projectInfo {
@@ -65,37 +113,65 @@
 }
 
 .projectTitle {
-  @apply font-medium truncate;
+  @apply truncate font-medium text-white;
 }
 
 .projectMeta {
-  @apply text-sm text-zinc-500;
+  @apply mt-0.5 truncate text-xs text-zinc-500 sm:text-sm;
+}
+
+.favoritesSection {
+  @apply space-y-4;
 }
 
 .favoritesGrid {
   @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-3;
 }
 
-.notificationCard {
-  @apply cursor-pointer;
+.notificationsPanel {
+  @apply h-fit p-0 xl:sticky xl:top-24;
+}
+
+.notificationsTitleRow {
+  @apply flex items-center gap-2;
+}
+
+.notificationsIcon {
+  @apply text-violet-400;
+}
+
+.unreadBadge {
+  @apply rounded-full bg-violet-500/20 px-2 py-0.5 text-[10px] font-bold text-violet-300;
+}
+
+.notificationsEmpty {
+  @apply px-5 py-10 text-center sm:px-6;
+}
+
+.notificationsEmpty p {
+  @apply text-sm text-zinc-400;
+}
+
+.notificationsEmptyHint {
+  @apply mt-1 text-xs text-zinc-600;
+}
+
+.notificationList {
+  @apply divide-y divide-white/5;
+}
+
+.notificationItem {
+  @apply w-full px-5 py-3.5 text-left transition-colors hover:bg-white/[0.03] sm:px-6;
 }
 
 .notificationUnread {
-  @apply border-violet-500/30 bg-violet-500/5;
+  @apply bg-violet-500/[0.06];
 }
 
 .notificationTitle {
-  @apply text-sm font-medium;
+  @apply text-sm font-medium text-white;
 }
 
 .notificationMessage {
-  @apply mt-0.5 text-xs text-zinc-500 line-clamp-2;
-}
-
-.browseEditorsLink {
-  @apply block;
-}
-
-.browseBtn {
-  @apply mt-4 w-full gap-2;
+  @apply mt-0.5 line-clamp-2 text-xs leading-relaxed text-zinc-500;
 }

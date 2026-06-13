@@ -1,7 +1,7 @@
 "use client";
 
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { cn } from "@/lib/utils/cn";
-import { Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ADMIN_NAV } from "./admin-nav-config";
@@ -22,14 +22,9 @@ export function AdminNavPanel({ onNavigate, showBrand = true }: AdminNavPanelPro
       {showBrand && (
         <div className={styles.brandSection}>
           <div className={styles.brandInner}>
-            <div className={styles.logoIcon}>
-              <Sparkles size={16} />
-            </div>
-            <div>
-              <div className={styles.brandTitleRow}>
-                <p className={styles.brandTitle}>RentaEditor</p>
-                <span className={styles.adminBadge}>Admin</span>
-              </div>
+            <BrandLogo variant="sidebar" href="/admin/overview" />
+            <div className={styles.brandMeta}>
+              <span className={styles.adminBadge}>Admin</span>
               <p className={styles.brandSubtitle}>Admin workspace</p>
             </div>
           </div>

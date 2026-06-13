@@ -8,10 +8,10 @@ import { DigitalContractCard } from "@/features/contracts/components/digital-con
 import {
   useConfirmBudgetMutation,
   useCounterBudgetMutation,
-  useHoldFundsMutation,
   useProposeBudgetMutation,
   useProjectDealQuery,
 } from "@/features/contracts/hooks/use-contracts";
+import { useInitiatePaymentMutation } from "@/features/payments/hooks/use-payments";
 import type { Project } from "@/types";
 import { cn } from "@/lib/utils/cn";
 import {
@@ -38,7 +38,7 @@ export function BudgetNegotiationPanel({
   const propose = useProposeBudgetMutation(project.id);
   const counter = useCounterBudgetMutation(project.id);
   const confirm = useConfirmBudgetMutation(project.id);
-  const holdFunds = useHoldFundsMutation(project.id);
+  const initiatePayment = useInitiatePaymentMutation(project.id);
 
   const [proposedBudget, setProposedBudget] = useState(String(project.budget));
   const [message, setMessage] = useState("");
@@ -66,24 +66,25 @@ export function BudgetNegotiationPanel({
             <div className={styles.actionHeader}>
               <Lock size={20} className={styles.actionIcon} />
               <div>
-                <h4 className={styles.actionTitle}>Hold funds in escrow</h4>
+                <h4 className={styles.actionTitle}>Pay & hold in escrow</h4>
                 <p className={styles.actionHint}>
-                  Lock ₹{contract.agreedBudget.toLocaleString("en-IN")} until you
-                  approve the delivery. The editor can start work once funds are held.
+                  Pay ₹{contract.agreedBudget.toLocaleString("en-IN")} via PayU
+                  (test mode). Funds are held until you approve the delivery.
+                  The editor can start work once payment is secured.
                 </p>
               </div>
             </div>
             <Button
               className={styles.actionBtn}
-              onClick={() => holdFunds.mutate()}
-              disabled={holdFunds.isPending}
+              onClick={() => initiatePayment.mutate()}
+              disabled={initiatePayment.isPending}
             >
-              {holdFunds.isPending ? (
+              {initiatePayment.isPending ? (
                 <Loader2 size={16} className={styles.spinner} />
               ) : (
                 <>
-                  <HandCoins size={16} /> Hold ₹
-                  {contract.agreedBudget.toLocaleString("en-IN")} in escrow
+                  <HandCoins size={16} /> Pay ₹
+                  {contract.agreedBudget.toLocaleString("en-IN")} via PayU
                 </>
               )}
             </Button>

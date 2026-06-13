@@ -4,13 +4,13 @@ import { EditorCard } from "@/components/marketing/editor-card";
 import { Button } from "@/components/ui/button";
 import { MessageEditorButton } from "@/features/chat/components/message-editor-button";
 import {
-  getFavoriteEditorIds,
-  toggleFavoriteEditor,
-} from "@/lib/storage/creator";
-import { MOCK_EDITORS } from "@/lib/mock/editors";
+  useEditorsQuery,
+  useFavoritesQuery,
+  useToggleFavoriteMutation,
+} from "@/features/editors/hooks/use-editors";
 import { cn } from "@/lib/utils/cn";
 import { motion } from "framer-motion";
-import { Heart, Search, SlidersHorizontal } from "lucide-react";
+import { Heart, Loader2, Search, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import styles from "./creator-browse-editors.module.scss";
@@ -19,12 +19,14 @@ export function CreatorBrowseEditors() {
   const [search, setSearch] = useState("");
   const [niche, setNiche] = useState("All");
   const [sort, setSort] = useState<"rating" | "price" | "delivery">("rating");
-  const [favorites, setFavorites] = useState<string[]>(() => getFavoriteEditorIds());
+  const { data: editors = [], isLoading } = useEditorsQuery();
+  const { data: favoriteIds = [] } = useFavoritesQuery();
+  const toggleFavorite = useToggleFavoriteMutation();
 
-  const niches = ["All", ...new Set(MOCK_EDITORS.map((e) => e.niche))];
+  const niches = ["All", ...new Set(editors.map((e) => e.niche))];
 
   const filtered = useMemo(() => {
-    let list = [...MOCK_EDITORS];
+    let list = [...editors];
     if (niche !== "All") list = list.filter((e) => e.niche === niche);
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -39,94 +41,103 @@ export function CreatorBrowseEditors() {
     if (sort === "delivery")
       list.sort((a, b) => parseInt(a.deliveryTime) - parseInt(b.deliveryTime));
     return list;
-  }, [search, niche, sort]);
+  }, [editors, search, niche, sort]);
 
   const toggleFav = (id: string) => {
-    setFavorites(toggleFavoriteEditor(id));
+    toggleFavorite.mutate(id);
   };
+
+  if (isLoading) {
+    return (
+      <div className={styles.loading}>
+        <Loader2 size={18} className={styles.spinner} />
+        Loading editors…
+      </div>
+    );
+  }
 
   return (
     <div>
       <p className={styles.description}>
-        Filter by niche, budget, ratings, and delivery speed. Hire verified editors
-        for your projects.
+        Browse verified editors by niche, rating, and price. Favorite profiles to
+        hire faster on your next project.
       </p>
 
-      <div className={styles.searchRow}>
-        <div className={styles.searchWrapper}>
-          <Search className={styles.searchIcon} size={18} />
+      <div className={styles.toolbar}>
+        <div className={styles.searchWrap}>
+          <Search size={16} className={styles.searchIcon} />
           <input
+            type="search"
+            placeholder="Search by name or niche…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search editors..."
             className={styles.searchInput}
           />
         </div>
-        <div className={styles.sortRow}>
-          <SlidersHorizontal size={18} className={styles.sortIcon} />
+        <div className={styles.filters}>
+          <SlidersHorizontal size={16} className={styles.filterIcon} />
+          <select
+            value={niche}
+            onChange={(e) => setNiche(e.target.value)}
+            className={styles.select}
+          >
+            {niches.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as typeof sort)}
-            className={styles.sortSelect}
+            className={styles.select}
           >
-            <option value="rating" className={styles.option}>Top rated</option>
-            <option value="price" className={styles.option}>Lowest price</option>
-            <option value="delivery" className={styles.option}>Fastest delivery</option>
+            <option value="rating">Top rated</option>
+            <option value="price">Lowest price</option>
+            <option value="delivery">Fastest delivery</option>
           </select>
         </div>
       </div>
 
-      <div className={styles.nicheFilters}>
-        {niches.map((n) => (
-          <button
-            key={n}
-            type="button"
-            onClick={() => setNiche(n)}
-            className={cn(
-              styles.nicheBtn,
-              niche === n ? styles.nicheBtnActive : styles.nicheBtnInactive
-            )}
-          >
-            {n}
-          </button>
-        ))}
-      </div>
-
       <div className={styles.grid}>
         {filtered.map((editor, i) => (
-          <div key={editor.id} className={styles.cardWrapper}>
-            <EditorCard editor={editor} index={i} />
+          <motion.div
+            key={editor.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.04 }}
+            className={styles.cardWrap}
+          >
             <button
               type="button"
               onClick={() => toggleFav(editor.id)}
               className={cn(
                 styles.favBtn,
-                favorites.includes(editor.id)
-                  ? styles.favBtnActive
-                  : styles.favBtnInactive
+                favoriteIds.includes(editor.id) && styles.favBtnActive
               )}
               aria-label="Toggle favorite"
             >
               <Heart
                 size={16}
-                className={favorites.includes(editor.id) ? styles.heartFilled : ""}
+                fill={favoriteIds.includes(editor.id) ? "currentColor" : "none"}
               />
             </button>
-            <div className={styles.actionRow}>
-              <Link href={`/editors/${editor.id}`} className={styles.actionLink}>
-                <Button variant="outline" size="sm" className={styles.viewBtn}>
-                  View profile
-                </Button>
-              </Link>
-              <MessageEditorButton
-                size="sm"
-                className={styles.hireBtn}
-                otherUserEmail={editor.userEmail}
-                label="Message"
-              />
-            </div>
-          </div>
+            <Link href={`/editor/${editor.id}`}>
+              <EditorCard editor={editor} index={i} />
+            </Link>
+            <MessageEditorButton otherUserId={editor.id} label="Message" />
+          </motion.div>
         ))}
+      </div>
+
+      {filtered.length === 0 && (
+        <p className={styles.empty}>No editors match your filters.</p>
+      )}
+
+      <div className={styles.footer}>
+        <Link href="/creator/post">
+          <Button>Post a project to hire</Button>
+        </Link>
       </div>
     </div>
   );

@@ -1,0 +1,73 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.layout {
+  @apply grid gap-8 lg:grid-cols-2;
+}
+
+.infoCard {
+  @apply rounded-2xl border border-white/10 bg-white/[0.03] p-6;
+}
+
+.infoTitle {
+  @apply text-lg font-semibold text-white;
+}
+
+.infoList {
+  @apply mt-5 space-y-5;
+}
+
+.infoList li {
+  @apply flex gap-3;
+}
+
+.infoIcon {
+  @apply mt-0.5 flex-shrink-0 text-violet-400;
+}
+
+.infoLabel {
+  @apply text-xs font-medium uppercase tracking-wider text-zinc-500;
+}
+
+.infoValue {
+  @apply mt-0.5 block text-sm text-violet-400 hover:text-violet-300;
+}
+
+.infoValueMuted {
+  @apply mt-0.5 text-sm text-zinc-400;
+}
+
+.form {
+  @apply rounded-2xl border border-white/10 bg-white/[0.03] p-6;
+}
+
+.formTitle {
+  @apply mb-5 text-lg font-semibold text-white;
+}
+
+.field {
+  @apply mb-4 block;
+
+  span {
+    @apply mb-1.5 block text-xs font-medium text-zinc-400;
+  }
+}
+
+.input {
+  @apply w-full rounded-xl border border-white/10 bg-black/40 px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20;
+}
+
+.select {
+  @apply cursor-pointer;
+}
+
+.textarea {
+  @apply min-h-[120px] resize-y;
+}
+
+.submitBtn {
+  @apply w-full sm:w-auto;
+}
+
+.success {
+  @apply text-sm leading-relaxed text-emerald-300/90;
+}

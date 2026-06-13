@@ -1,9 +1,9 @@
 "use client";
 
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { AdminNavPanel } from "./admin-nav-panel";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles, X } from "lucide-react";
-import Link from "next/link";
+import { X } from "lucide-react";
 import { useEffect } from "react";
 import styles from "./admin-mobile-drawer.module.scss";
 
@@ -42,15 +42,12 @@ export function AdminMobileDrawer({
             className={styles.aside}
           >
             <div className={styles.header}>
-              <Link href="/admin/overview" onClick={onClose} className={styles.brandLink}>
-                <span className={styles.logoIcon}>
-                  <Sparkles size={16} />
-                </span>
-                <div>
-                  <p className={styles.brandTitle}>RentaEditor</p>
-                  <span className={styles.brandBadge}>Admin</span>
-                </div>
-              </Link>
+              <BrandLogo
+                variant="sidebar"
+                href="/admin/overview"
+                subtitle="Admin"
+                onClick={onClose}
+              />
               <button type="button" onClick={onClose} className={styles.closeButton}>
                 <X size={22} />
               </button>

@@ -1,0 +1,49 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.navbar {
+  @apply sticky top-0 z-40 border-b border-white/10 bg-[rgba(5,5,8,0.92)] backdrop-blur-xl;
+}
+
+.inner {
+  @apply mx-auto flex h-14 max-w-[1600px] items-center gap-3 px-4 sm:h-16 sm:px-6 lg:px-8;
+}
+
+.menuButton {
+  @apply flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:bg-white/10 lg:hidden;
+}
+
+.brand {
+  @apply flex min-w-0 flex-shrink-0 flex-col gap-0.5 no-underline sm:flex-row sm:items-center sm:gap-2.5;
+}
+
+.brandSubtitle {
+  @apply hidden text-[10px] font-medium uppercase tracking-wider text-zinc-500 sm:inline;
+}
+
+.nav {
+  @apply hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex;
+}
+
+.navLink {
+  @apply inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-white xl:px-3 xl:text-sm;
+}
+
+.navLinkActive {
+  @apply bg-violet-500/15 text-violet-300;
+}
+
+.navLinkPost {
+  @apply text-violet-400/90 hover:text-violet-300;
+}
+
+.actions {
+  @apply ml-auto flex flex-shrink-0 items-center gap-2;
+}
+
+.primaryAction {
+  @apply hidden items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 px-3 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(124,58,237,0.3)] transition-all hover:from-violet-500 hover:to-indigo-500 sm:inline-flex;
+}
+
+.primaryActionMobile {
+  @apply inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 text-white sm:hidden;
+}

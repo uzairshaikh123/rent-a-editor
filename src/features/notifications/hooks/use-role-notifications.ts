@@ -1,67 +1,45 @@
 "use client";
 
-import {
-  getCreatorNotifications,
-  markAllCreatorNotificationsRead,
-  markCreatorNotificationRead,
-  saveCreatorNotifications,
-} from "@/lib/storage/creator";
-import {
-  getNotifications,
-  markAllNotificationsRead,
-  markNotificationRead,
-  saveNotifications,
-} from "@/lib/storage/editor";
+import { notificationsApi } from "@/features/notifications/api/notifications.api";
 import { useAuth } from "@/providers/auth-provider";
-import type { Notification } from "@/types";
-import { useCallback, useEffect, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-function loadNotifications(role: string | undefined): Notification[] {
-  if (role === "creator") return getCreatorNotifications();
-  if (role === "editor") return getNotifications();
-  return [];
-}
+export const notificationQueryKeys = {
+  all: ["notifications"] as const,
+  list: (role?: string) => [...notificationQueryKeys.all, role] as const,
+};
 
-function subscribe(onStoreChange: () => void) {
-  window.addEventListener("storage", onStoreChange);
-  window.addEventListener("rentaeditor:notifications", onStoreChange);
-  return () => {
-    window.removeEventListener("storage", onStoreChange);
-    window.removeEventListener("rentaeditor:notifications", onStoreChange);
-  };
-}
-
-export function emitNotificationsChange() {
-  window.dispatchEvent(new Event("rentaeditor:notifications"));
+export function useNotificationsQuery() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: notificationQueryKeys.list(user?.role),
+    queryFn: async () => {
+      const data = await notificationsApi.list();
+      return data.notifications;
+    },
+    enabled: !!user,
+  });
 }
 
 export function useRoleNotifications() {
   const { user } = useAuth();
   const role = user?.role;
+  const queryClient = useQueryClient();
+  const { data: notifications = [], isLoading } = useNotificationsQuery();
 
-  const [notifications, setNotifications] = useState<Notification[]>(() =>
-    loadNotifications(role)
-  );
-
-  useEffect(() => {
-    setNotifications(loadNotifications(role));
-    return subscribe(() => setNotifications(loadNotifications(role)));
-  }, [role]);
-
-  const markRead = useCallback(
-    (id: string) => {
-      if (role === "creator") markCreatorNotificationRead(id);
-      else if (role === "editor") markNotificationRead(id);
-      emitNotificationsChange();
+  const markReadMutation = useMutation({
+    mutationFn: (id: string) => notificationsApi.markRead(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: notificationQueryKeys.all });
     },
-    [role]
-  );
+  });
 
-  const markAllRead = useCallback(() => {
-    if (role === "creator") markAllCreatorNotificationsRead();
-    else if (role === "editor") markAllNotificationsRead();
-    emitNotificationsChange();
-  }, [role]);
+  const markAllReadMutation = useMutation({
+    mutationFn: () => notificationsApi.markAllRead(),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: notificationQueryKeys.all });
+    },
+  });
 
   const allHref =
     role === "creator"
@@ -75,18 +53,10 @@ export function useRoleNotifications() {
   return {
     notifications,
     unreadCount,
-    markRead,
-    markAllRead,
+    isLoading,
+    markRead: (id: string) => markReadMutation.mutate(id),
+    markAllRead: () => markAllReadMutation.mutate(),
     allHref,
     role,
   };
-}
-
-export function persistRoleNotifications(
-  role: "creator" | "editor",
-  items: Notification[]
-) {
-  if (role === "creator") saveCreatorNotifications(items);
-  else saveNotifications(items);
-  emitNotificationsChange();
 }

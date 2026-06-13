@@ -1,129 +1,66 @@
 "use client";
 
-import { useGoogleOAuthMutation } from "@/features/auth/hooks/use-auth-mutations";
+import { useGoogleOAuthConfig } from "@/features/auth/hooks/use-google-oauth-config";
 import { env } from "@/config/env";
 import { cn } from "@/lib/utils/cn";
 import type { UserRole } from "@/types";
-import Script from "next/script";
-import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./google-oauth-button.module.scss";
 
 interface GoogleOAuthButtonProps {
   mode: "login" | "signup";
   role: UserRole;
-  onSuccess: (user: import("@/types").User) => void;
+  returnTo?: string;
   onError?: (message: string) => void;
   disabled?: boolean;
-}
-
-declare global {
-  interface Window {
-    google?: {
-      accounts: {
-        id: {
-          initialize: (config: {
-            client_id: string;
-            callback: (response: { credential: string }) => void;
-          }) => void;
-          renderButton: (
-            parent: HTMLElement,
-            options: { theme?: string; size?: string; width?: number; text?: string }
-          ) => void;
-        };
-      };
-    };
-  }
 }
 
 export function GoogleOAuthButton({
   mode,
   role,
-  onSuccess,
+  returnTo,
   onError,
   disabled,
 }: GoogleOAuthButtonProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const oauthMutation = useGoogleOAuthMutation();
-  const [scriptReady, setScriptReady] = useState(false);
-  const useRealGoogle = Boolean(env.googleClientId);
+  const { googleEnabled, setupHint, loading } = useGoogleOAuthConfig();
 
-  const runOAuth = useCallback(
-    async (credential: string) => {
-      try {
-        const data = await oauthMutation.mutateAsync({
-          credential,
-          intent: mode,
-          role: role === "admin" ? "creator" : role,
-        });
-        onSuccess(data.user);
-      } catch (error) {
-        onError?.(error instanceof Error ? error.message : "Google sign-in failed");
-      }
-    },
-    [mode, oauthMutation, onError, onSuccess, role]
-  );
+  const label = mode === "signup" ? "Sign up with Google" : "Sign in with Google";
 
-  useEffect(() => {
-    if (!useRealGoogle || !scriptReady || !containerRef.current || !env.googleClientId) {
+  const startServerOAuth = () => {
+    if (!googleEnabled) {
+      onError?.(
+        setupHint ??
+          "Google sign-in is not configured on the server. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to server .env."
+      );
       return;
     }
 
-    window.google?.accounts.id.initialize({
-      client_id: env.googleClientId,
-      callback: (response) => {
-        void runOAuth(response.credential);
-      },
-    });
-
-    containerRef.current.innerHTML = "";
-    window.google?.accounts.id.renderButton(containerRef.current, {
-      theme: "outline",
-      size: "large",
-      width: 320,
-      text: mode === "signup" ? "signup_with" : "signin_with",
-    });
-  }, [useRealGoogle, scriptReady, mode, runOAuth]);
-
-  const handleDemoGoogle = () => {
-    const defaultEmail = role === "editor" ? "aarav@editzy.app" : "creator@editzy.app";
-    const email =
-      window.prompt("Demo Google email", defaultEmail)?.trim() || defaultEmail;
-    const name = email.split("@")[0];
-    void runOAuth(`mock:${email}:${name}`);
+    const url = new URL(`${env.apiBaseUrl}/auth/oauth/google`);
+    url.searchParams.set("intent", mode);
+    url.searchParams.set("role", role === "admin" ? "creator" : role);
+    if (returnTo) {
+      url.searchParams.set("returnTo", returnTo);
+    }
+    window.location.href = url.toString();
   };
-
-  const busy = disabled || oauthMutation.isPending;
 
   return (
     <div className={styles.root}>
-      {useRealGoogle && (
-        <Script
-          src="https://accounts.google.com/gsi/client"
-          strategy="afterInteractive"
-          onReady={() => setScriptReady(true)}
-        />
-      )}
-
-      {useRealGoogle ? (
-        <div
-          ref={containerRef}
-          className={cn(styles.googleContainer, busy && styles.googleContainerBusy)}
-        />
-      ) : (
-        <button
-          type="button"
-          disabled={busy}
-          onClick={handleDemoGoogle}
-          className={styles.demoButton}
-        >
-          <GoogleIcon />
-          {busy
-            ? "Connecting…"
-            : mode === "signup"
-              ? "Sign up with Google (demo)"
-              : "Sign in with Google (demo)"}
-        </button>
-      )}
+      <button
+        type="button"
+        disabled={disabled || loading || !googleEnabled}
+        onClick={startServerOAuth}
+        className={cn(
+          styles.googleButton,
+          loading && styles.googleButtonPending,
+          !googleEnabled && !loading && styles.googleButtonDisabled
+        )}
+      >
+        <GoogleIcon />
+        {label}
+      </button>
+      {!googleEnabled && !loading && setupHint ? (
+        <p className={styles.setupHint}>{setupHint}</p>
+      ) : null}
     </div>
   );
 }

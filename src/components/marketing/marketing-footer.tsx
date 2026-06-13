@@ -1,5 +1,4 @@
-import { cn } from "@/lib/utils/cn";
-import { Sparkles } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import Link from "next/link";
 import styles from "./marketing-footer.module.scss";
 
@@ -8,6 +7,7 @@ const FOOTER_LINKS = {
     { href: "/editors", label: "Browse Editors" },
     { href: "/#how-it-works", label: "How it Works" },
     { href: "/#features", label: "Features" },
+    { href: "/help", label: "Help Center" },
   ],
   Editors: [
     { href: "/signup", label: "Become Editor" },
@@ -15,9 +15,15 @@ const FOOTER_LINKS = {
     { href: "/editor/dashboard", label: "Editor Studio" },
   ],
   Company: [
-    { href: "#", label: "About" },
-    { href: "#", label: "Blog" },
-    { href: "#", label: "Contact" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
+    { href: "/help", label: "Help Center" },
+  ],
+  Legal: [
+    { href: "/privacy", label: "Privacy Policy" },
+    { href: "/terms", label: "Terms of Service" },
+    { href: "/cookies", label: "Cookie Policy" },
+    { href: "/refunds", label: "Refund Policy" },
   ],
 };
 
@@ -27,12 +33,7 @@ export function MarketingFooter() {
       <div className={styles.container}>
         <div className={styles.grid}>
           <div className={styles.brandCol}>
-            <Link href="/" className={styles.logoLink}>
-              <span className={styles.logoIcon}>
-                <Sparkles size={16} />
-              </span>
-              RentaEditor
-            </Link>
+            <BrandLogo variant="footer" showWordmark />
             <p className={styles.tagline}>
               The marketplace for verified mobile video editors. Built for the creator economy.
             </p>
@@ -53,10 +54,20 @@ export function MarketingFooter() {
           ))}
         </div>
         <div className={styles.bottomBar}>
-          <p className={styles.copyright}>© 2026 RentaEditor. All rights reserved.</p>
+          <p className={styles.copyright}>© 2026 Rent a Editor. All rights reserved.</p>
           <div className={styles.legalLinks}>
-            <Link href="#" className={styles.legalLink}>Privacy</Link>
-            <Link href="#" className={styles.legalLink}>Terms</Link>
+            <Link href="/privacy" className={styles.legalLink}>
+              Privacy
+            </Link>
+            <Link href="/terms" className={styles.legalLink}>
+              Terms
+            </Link>
+            <Link href="/cookies" className={styles.legalLink}>
+              Cookies
+            </Link>
+            <Link href="/contact" className={styles.legalLink}>
+              Contact
+            </Link>
           </div>
         </div>
       </div>

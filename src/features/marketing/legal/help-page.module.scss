@@ -1,0 +1,49 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.intro {
+  @apply -mt-4 mb-8 text-sm text-zinc-400;
+}
+
+.inlineLink {
+  @apply text-violet-400 hover:text-violet-300;
+}
+
+.sections {
+  @apply space-y-8;
+}
+
+.sectionTitle {
+  @apply mb-3 text-base font-semibold text-white;
+}
+
+.faqList {
+  @apply space-y-2;
+}
+
+.faqItem {
+  @apply overflow-hidden rounded-xl border border-white/10 bg-white/[0.03];
+}
+
+.faqQuestion {
+  @apply flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-medium text-white transition-colors hover:bg-white/[0.03];
+}
+
+.chevron {
+  @apply flex-shrink-0 text-zinc-500 transition-transform;
+}
+
+.chevronOpen {
+  @apply rotate-180;
+}
+
+.faqAnswer {
+  @apply border-t border-white/10 px-4 py-3 text-sm leading-relaxed text-zinc-400;
+}
+
+.linksRow {
+  @apply mt-10 flex flex-wrap gap-4 border-t border-white/10 pt-8;
+}
+
+.resourceLink {
+  @apply text-sm text-violet-400 hover:text-violet-300;
+}

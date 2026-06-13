@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
+import { editorPayoutsApi } from "@/features/editor/api/editor-payouts.api";
 import {
   addBankAccount,
   getBankAccounts,
@@ -15,6 +16,7 @@ import {
 } from "@/lib/storage/editor";
 import type { BankAccount } from "@/types";
 import { cn } from "@/lib/utils/cn";
+import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Building2,
@@ -64,6 +66,10 @@ function toEditForm(account: BankAccount): EditForm {
 }
 
 export function PayoutsPanel() {
+  const { data: payouts } = useQuery({
+    queryKey: ["editor", "payouts"],
+    queryFn: () => editorPayoutsApi.getPayouts(),
+  });
   const profile = getEditorProfile();
   const [accounts, setAccounts] = useState<BankAccount[]>(() => getBankAccounts());
   const [form, setForm] = useState(EMPTY_FORM);
@@ -165,7 +171,7 @@ export function PayoutsPanel() {
       <div className={styles.statsRow}>
         <StatCard
           label="Total earnings"
-          value={`₹${profile.totalEarnings.toLocaleString("en-IN")}`}
+          value={`₹${(payouts?.totalEarnings ?? profile.totalEarnings).toLocaleString("en-IN")}`}
           icon={IndianRupee}
           trend="Lifetime"
         />

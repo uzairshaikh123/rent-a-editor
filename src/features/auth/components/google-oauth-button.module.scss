@@ -12,6 +12,22 @@
   @apply pointer-events-none opacity-60;
 }
 
-.demoButton {
-  @apply flex w-full items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10 disabled:opacity-60;
+.googleButton {
+  @apply flex w-full items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.googleButtonPending {
+  @apply opacity-70;
+}
+
+.googleButtonDisabled {
+  @apply hover:bg-white/5;
+}
+
+.setupHint {
+  @apply text-xs leading-relaxed text-amber-200/90;
+}
+
+.unavailable {
+  @apply rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-center text-sm text-amber-200;
 }

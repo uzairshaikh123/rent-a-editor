@@ -1,9 +1,9 @@
 "use client";
 
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { CreatorNavPanel } from "./creator-nav-panel";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles, X } from "lucide-react";
-import Link from "next/link";
+import { X } from "lucide-react";
 import { useEffect } from "react";
 import styles from "./creator-mobile-drawer.module.scss";
 
@@ -42,19 +42,12 @@ export function CreatorMobileDrawer({ open, onClose }: CreatorMobileDrawerProps)
             className={styles.aside}
           >
             <div className={styles.header}>
-              <Link
+              <BrandLogo
+                variant="sidebar"
                 href="/creator/dashboard"
+                subtitle="Creator Studio"
                 onClick={onClose}
-                className={styles.brandLink}
-              >
-                <span className={styles.logoIcon}>
-                  <Sparkles size={16} />
-                </span>
-                <div>
-                  <p className={styles.brandTitle}>RentaEditor</p>
-                  <p className={styles.brandSubtitle}>Creator Studio</p>
-                </div>
-              </Link>
+              />
               <button
                 type="button"
                 onClick={onClose}

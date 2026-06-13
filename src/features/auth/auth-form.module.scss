@@ -56,6 +56,22 @@
   @apply py-3.5;
 }
 
+.fieldInputError {
+  @apply border-red-500/50 focus:border-red-500/60 focus:ring-red-500/20;
+}
+
+.fieldError {
+  @apply mt-1.5 text-xs text-red-400;
+}
+
+.fieldHint {
+  @apply mt-1.5 text-xs text-zinc-500;
+}
+
+.formError {
+  @apply rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300;
+}
+
 .roleCard {
   @apply relative flex flex-1 flex-col items-start rounded-xl border text-left transition-all;
 }
@@ -161,9 +177,6 @@
   @apply space-y-4 lg:space-y-3;
 }
 
-.error {
-  @apply rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300;
-}
 
 .submitBtn {
   @apply flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-black transition-opacity hover:opacity-90 disabled:opacity-60 lg:py-2.5;
@@ -220,6 +233,42 @@
 
 .loginFormDesc {
   @apply mt-2 text-zinc-500;
+}
+
+.demoBox {
+  @apply mt-5 rounded-xl border border-violet-500/20 bg-violet-500/[0.06] p-4;
+}
+
+.demoTitle {
+  @apply text-xs font-bold uppercase tracking-wider text-violet-300;
+}
+
+.demoButtons {
+  @apply mt-3 grid gap-2 sm:grid-cols-2;
+}
+
+.demoButton {
+  @apply rounded-lg border border-white/10 bg-black/30 px-3 py-2.5 text-left transition-colors hover:border-violet-500/30 hover:bg-violet-500/10;
+}
+
+.demoButtonActive {
+  @apply border-violet-500/40 bg-violet-500/15;
+}
+
+.demoButtonLabel {
+  @apply block text-sm font-semibold text-white;
+}
+
+.demoButtonMeta {
+  @apply mt-0.5 block truncate text-xs text-zinc-500;
+}
+
+.demoHint {
+  @apply mt-3 text-xs text-zinc-500;
+
+  strong {
+    @apply font-semibold text-zinc-300;
+  }
 }
 
 .loginRoleRow {

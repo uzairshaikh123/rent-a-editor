@@ -19,4 +19,6 @@ export const STORAGE_KEYS = {
   ADMIN_MODERATION: "rentaeditor_admin_moderation",
   ADMIN_FEATURED: "rentaeditor_admin_featured",
   ADMIN_USERS: "rentaeditor_admin_users",
+  /** Set when /auth/me confirmed no session — skips home loader on return visits */
+  AUTH_GUEST_RESOLVED: "rentaeditor_auth_guest_resolved",
 } as const;

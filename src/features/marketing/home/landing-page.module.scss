@@ -4,6 +4,10 @@
   @apply relative min-h-screen bg-bg-base text-white;
 }
 
+.hiddenSection {
+  @apply hidden;
+}
+
 .hero {
   @apply relative pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-40 lg:pb-24;
 }

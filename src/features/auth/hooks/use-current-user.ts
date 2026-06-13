@@ -3,20 +3,46 @@
 import { useQuery } from "@tanstack/react-query";
 import { authApi } from "@/features/auth/api/auth.api";
 import { authQueryKeys } from "@/features/auth/constants/query-keys";
-import { getStoredUser, persistAuthUser } from "@/features/auth/services/auth-session";
+import type { AuthUser } from "@/features/auth/types/auth.types";
+import {
+  clearAuthSession,
+  getStoredUser,
+  isGuestAuthResolved,
+  persistAuthUser,
+} from "@/features/auth/services/auth-session";
 import { ApiError } from "@/lib/api/client";
+
+function readInitialAuthUser(): AuthUser | null | undefined {
+  const stored = getStoredUser();
+  if (stored) return stored;
+  if (isGuestAuthResolved()) return null;
+  return undefined;
+}
 
 export function useCurrentUserQuery(enabled = true) {
   return useQuery({
     queryKey: authQueryKeys.me(),
-    queryFn: async () => {
-      const { user } = await authApi.me();
-      persistAuthUser(user);
-      return user;
+    queryFn: async (): Promise<AuthUser | null> => {
+      try {
+        const { user } = await authApi.me();
+        persistAuthUser(user);
+        return user;
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          clearAuthSession();
+          return null;
+        }
+        throw error;
+      }
     },
     enabled,
-    initialData: () => getStoredUser() ?? undefined,
-    staleTime: 5 * 60 * 1000,
+    initialData: readInitialAuthUser,
+    staleTime: 30 * 60 * 1000,
+    gcTime: 24 * 60 * 60 * 1000,
+    refetchOnMount: (query) => {
+      if (query.state.data !== undefined) return false;
+      return true;
+    },
     retry: (failureCount, error) => {
       if (error instanceof ApiError && (error.status === 401 || error.status === 429)) {
         return false;

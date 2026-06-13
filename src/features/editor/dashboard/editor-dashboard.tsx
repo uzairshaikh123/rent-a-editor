@@ -5,50 +5,64 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StatCard } from "@/components/ui/stat-card";
 import { StatusBadge } from "@/components/ui/badge";
-import {
-  getBankAccounts,
-  getEditorProfile,
-  getNotifications,
-  getProjects,
-  markNotificationRead,
-} from "@/lib/storage/editor";
+import { editorPayoutsApi } from "@/features/editor/api/editor-payouts.api";
+import { useEditorOnboardingQuery } from "@/features/editor/hooks/use-editor-onboarding";
+import { useRoleNotifications } from "@/features/notifications/hooks/use-role-notifications";
+import { useProjectsQuery } from "@/features/projects/hooks/use-projects";
+import { getBankAccounts } from "@/lib/storage/editor";
 import { cn } from "@/lib/utils/cn";
+import { useAuth } from "@/providers/auth-provider";
+import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import {
+  ArrowRight,
   Bell,
-  IndianRupee,
-  Landmark,
-  Star,
   Briefcase,
   Clock,
-  ArrowRight,
+  IndianRupee,
+  Landmark,
+  Loader2,
+  Star,
   TrendingUp,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
-import type { Notification, Project } from "@/types";
-import { useAuth } from "@/providers/auth-provider";
+import { useMemo } from "react";
 import styles from "./editor-dashboard.module.scss";
 
 export function EditorDashboard() {
   const { user } = useAuth();
-  const profile = getEditorProfile();
+  const { data: projects = [], isLoading } = useProjectsQuery();
+  const { data: marketplace = [] } = useProjectsQuery({ marketplace: true });
+  const onboarding = useEditorOnboardingQuery();
+  const profile = onboarding.data;
+  const { data: payouts } = useQuery({
+    queryKey: ["editor", "payouts"],
+    queryFn: () => editorPayoutsApi.getPayouts(),
+  });
+  const { notifications, markRead } = useRoleNotifications();
+
   const bankAccounts = getBankAccounts();
   const bankConnected = bankAccounts.length > 0;
   const hasBackup = bankAccounts.length > 1;
-  const [projects] = useState<Project[]>(() => getProjects());
-  const [notifications, setNotifications] = useState<Notification[]>(() =>
-    getNotifications()
-  );
 
   const active = projects.filter((p) => p.status === "active");
   const pending = projects.filter((p) => p.status === "pending");
-  const available = projects.filter((p) => p.status === "available");
+  const available = marketplace.filter((p) => p.status === "available");
 
-  const handleMarkRead = (id: string) => {
-    markNotificationRead(id);
-    setNotifications(getNotifications());
-  };
+  const totalEarnings = payouts?.totalEarnings ?? profile?.totalEarnings ?? 0;
+  const completedProjects = useMemo(
+    () => projects.filter((p) => p.status === "completed").length,
+    [projects]
+  );
+
+  if (isLoading) {
+    return (
+      <div className={styles.loading}>
+        <Loader2 size={18} className={styles.spinner} />
+        Loading dashboard…
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -69,10 +83,10 @@ export function EditorDashboard() {
       </div>
 
       <div className={styles.badgeRow}>
-        <Badge type={profile.badge} />
+        {profile?.badge && <Badge type={profile.badge} />}
         <span className={styles.ratingRow}>
           <Star size={14} className={styles.ratingStar} />
-          {profile.rating} rating
+          {profile?.rating ?? 0} rating
         </span>
       </div>
 
@@ -104,9 +118,9 @@ export function EditorDashboard() {
       <div className={styles.statsGrid}>
         <StatCard
           label="Total earnings"
-          value={`₹${profile.totalEarnings.toLocaleString("en-IN")}`}
+          value={`₹${totalEarnings.toLocaleString("en-IN")}`}
           icon={IndianRupee}
-          trend="+12% this month"
+          trend="Released payouts"
         />
         <StatCard
           label="Active projects"
@@ -120,7 +134,7 @@ export function EditorDashboard() {
         />
         <StatCard
           label="Completed"
-          value={String(profile.completedProjects)}
+          value={String(completedProjects)}
           icon={TrendingUp}
           trend="Lifetime"
         />
@@ -160,7 +174,9 @@ export function EditorDashboard() {
                           </p>
                         </div>
                         <div className={styles.projectBudget}>
-                          <p className={styles.budgetAmount}>₹{project.budget}</p>
+                          <p className={styles.budgetAmount}>
+                            ₹{project.agreedBudget ?? project.budget}
+                          </p>
                           <StatusBadge label="Active" variant="purple" />
                         </div>
                       </Card>
@@ -177,7 +193,11 @@ export function EditorDashboard() {
               {available.slice(0, 4).map((project) => (
                 <Link key={project.id} href={`/editor/projects/${project.id}`}>
                   <Card hover glass className={styles.marketplaceCard}>
-                    <StatusBadge label={project.niche} variant="default" className={styles.marketplaceBadge} />
+                    <StatusBadge
+                      label={project.niche}
+                      variant="default"
+                      className={styles.marketplaceBadge}
+                    />
                     <p className={styles.marketplaceTitle}>{project.title}</p>
                     <p className={styles.marketplaceBudget}>₹{project.budget}</p>
                   </Card>
@@ -193,19 +213,23 @@ export function EditorDashboard() {
             <h2 className={styles.sectionTitle}>Notifications</h2>
           </div>
           <div className={styles.notificationList}>
-            {notifications.map((n) => (
-              <Card
-                key={n.id}
-                className={cn(
-                  styles.notificationCard,
-                  !n.read && styles.notificationUnread
-                )}
-                onClick={() => handleMarkRead(n.id)}
-              >
-                <p className={styles.notificationTitle}>{n.title}</p>
-                <p className={styles.notificationMessage}>{n.message}</p>
-              </Card>
-            ))}
+            {notifications.length === 0 ? (
+              <Card className={styles.emptyCard}>No notifications yet.</Card>
+            ) : (
+              notifications.slice(0, 6).map((n) => (
+                <Card
+                  key={n.id}
+                  className={cn(
+                    styles.notificationCard,
+                    !n.read && styles.notificationUnread
+                  )}
+                  onClick={() => markRead(n.id)}
+                >
+                  <p className={styles.notificationTitle}>{n.title}</p>
+                  <p className={styles.notificationMessage}>{n.message}</p>
+                </Card>
+              ))
+            )}
           </div>
         </section>
       </div>

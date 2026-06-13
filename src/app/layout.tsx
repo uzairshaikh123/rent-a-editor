@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ScrollManager } from "@/components/layout/scroll-manager";
 import { AuthProvider } from "@/providers/auth-provider";
 import { QueryProvider } from "@/providers/query-provider";
 import "./globals.css";
@@ -15,9 +16,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RentaEditor — Hire Verified Video Editors",
+  title: "Rent a Editor — Hire Verified Video Editors",
   description:
     "Connect with skilled mobile editors for Reels, Shorts, YouTube videos, podcasts, gaming edits, and more.",
+  icons: {
+    icon: "/brand/rent-a-editor-icon.png",
+    apple: "/brand/rent-a-editor-icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -29,7 +34,10 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <QueryProvider>
-          <AuthProvider>{children}</AuthProvider>
+          <AuthProvider>
+            <ScrollManager />
+            {children}
+          </AuthProvider>
         </QueryProvider>
       </body>
     </html>
