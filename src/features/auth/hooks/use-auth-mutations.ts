@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authApi } from "@/features/auth/api/auth.api";
 import { authQueryKeys } from "@/features/auth/constants/query-keys";
-import { clearAuthSession, persistAuthUser } from "@/features/auth/services/auth-session";
+import { persistAuthUser } from "@/features/auth/services/auth-session";
 import type {
   LoginInput,
   RegisterInput,
@@ -34,19 +34,7 @@ export function useRegisterMutation() {
 }
 
 export function useLogoutMutation() {
-  const queryClient = useQueryClient();
-
   return useMutation({
-    mutationFn: async () => {
-      try {
-        await authApi.logout();
-      } finally {
-        clearAuthSession();
-      }
-    },
-    onSettled: () => {
-      queryClient.setQueryData(authQueryKeys.me(), null);
-      queryClient.removeQueries({ queryKey: authQueryKeys.all });
-    },
+    mutationFn: () => authApi.logout(),
   });
 }

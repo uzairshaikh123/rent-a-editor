@@ -55,6 +55,7 @@ export function UserProfileMenu() {
   const { user, signOut, loading } = useAuth();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -86,10 +87,15 @@ export function UserProfileMenu() {
 
   const menuItems = getProfileMenuItems(user.role);
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
     setOpen(false);
-    signOut();
-    router.push("/login");
+    setSigningOut(true);
+    try {
+      await signOut();
+      router.replace("/");
+    } finally {
+      setSigningOut(false);
+    }
   };
 
   return (
@@ -158,11 +164,12 @@ export function UserProfileMenu() {
               <button
                 type="button"
                 role="menuitem"
-                onClick={handleSignOut}
+                onClick={() => void handleSignOut()}
+                disabled={signingOut}
                 className={styles.signOutButton}
               >
                 <LogOut size={16} />
-                Sign out
+                {signingOut ? "Signing out…" : "Sign out"}
               </button>
             </div>
           </motion.div>

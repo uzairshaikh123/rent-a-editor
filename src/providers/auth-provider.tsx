@@ -41,7 +41,7 @@ interface AuthContextValue {
   loading: boolean;
   isAuthenticated: boolean;
   refresh: () => void;
-  signOut: () => void;
+  signOut: () => Promise<void>;
   setUser: (user: User | null) => void;
 }
 
@@ -112,9 +112,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     void refetch();
   }, [refetch]);
 
-  const signOut = useCallback(() => {
-    logoutMutation.mutate();
-  }, [logoutMutation]);
+  const signOut = useCallback(async () => {
+    clearAuthSession();
+    queryClient.setQueryData(authQueryKeys.me(), null);
+    queryClient.removeQueries({ queryKey: authQueryKeys.all });
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("auth:logout"));
+    }
+    try {
+      await logoutMutation.mutateAsync();
+    } catch {
+      // Local session is already cleared; server logout is best-effort.
+    }
+  }, [logoutMutation, queryClient]);
 
   const setUser = useCallback(
     (next: User | null) => {

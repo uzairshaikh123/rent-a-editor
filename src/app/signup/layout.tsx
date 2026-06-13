@@ -1,3 +1,4 @@
+import { AuthPageGate } from "@/features/auth/components/auth-page-gate";
 import styles from "./layout.module.scss";
 
 export default function SignupLayout({
@@ -6,6 +7,8 @@ export default function SignupLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className={styles.root}>{children}</div>
+    <AuthPageGate>
+      <div className={styles.root}>{children}</div>
+    </AuthPageGate>
   );
 }
