@@ -8,6 +8,7 @@ import {
   clearAuthSession,
   getStoredUser,
   isGuestAuthResolved,
+  isSessionRevoked,
   persistAuthUser,
 } from "@/features/auth/services/auth-session";
 import { ApiError } from "@/lib/api/client";
@@ -23,6 +24,7 @@ export function useCurrentUserQuery(enabled = true) {
   return useQuery({
     queryKey: authQueryKeys.me(),
     queryFn: async (): Promise<AuthUser | null> => {
+      if (isSessionRevoked()) return null;
       try {
         const { user } = await authApi.me();
         persistAuthUser(user);

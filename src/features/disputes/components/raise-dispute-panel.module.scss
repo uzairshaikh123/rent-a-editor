@@ -1,0 +1,41 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.panel {
+  @apply space-y-4;
+}
+
+.title {
+  @apply flex items-center gap-2 text-sm font-semibold text-amber-300;
+}
+
+.hint {
+  @apply text-sm text-zinc-500 leading-relaxed;
+}
+
+.textarea {
+  @apply w-full min-h-[100px] resize-y rounded-xl border border-white/10 bg-zinc-900/80 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20;
+}
+
+.detailsInput {
+  @apply w-full rounded-xl border border-white/10 bg-zinc-900/80 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20;
+}
+
+.label {
+  @apply mb-2 block text-[11px] font-semibold uppercase tracking-wider text-zinc-500;
+}
+
+.error {
+  @apply rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300;
+}
+
+.success {
+  @apply rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300;
+}
+
+.openBadge {
+  @apply text-sm text-amber-200/90;
+}
+
+.actions {
+  @apply flex flex-wrap gap-2;
+}

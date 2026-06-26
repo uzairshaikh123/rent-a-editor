@@ -1,4 +1,5 @@
 import { ProjectDetail } from "@/features/editor/projects/project-detail";
+import { VerificationLockGate } from "@/features/editor/verification/verification-lock-gate";
 
 export default async function ProjectDetailPage({
   params,
@@ -6,5 +7,9 @@ export default async function ProjectDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  return <ProjectDetail projectId={id} />;
+  return (
+    <VerificationLockGate sectionLabel="Projects">
+      <ProjectDetail projectId={id} />
+    </VerificationLockGate>
+  );
 }

@@ -1,6 +1,6 @@
 import { env } from "@/config/env";
 import type { ApiResponse } from "@/lib/api/types";
-import { clearAuthSession, persistAuthUser } from "@/features/auth/services/auth-session";
+import { clearAuthSession, isSessionRevoked, persistAuthUser } from "@/features/auth/services/auth-session";
 import type { AuthSessionResponse } from "@/features/auth/types/auth.types";
 
 /** @deprecated import `env.apiBaseUrl` from `@/config/env` */
@@ -44,6 +44,7 @@ async function refreshSession(): Promise<boolean> {
         });
         const json = (await res.json().catch(() => ({}))) as ApiResponse<AuthSessionResponse>;
         if (res.ok && json.data?.user) {
+          if (isSessionRevoked()) return false;
           persistAuthUser(json.data.user);
           return true;
         }

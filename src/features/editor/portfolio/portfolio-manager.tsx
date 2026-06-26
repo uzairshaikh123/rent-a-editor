@@ -1,29 +1,33 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/ui/page-header";
+import { PortfolioLinksBatchForm } from "@/features/editor/verification/portfolio-links-batch-form";
 import {
-  useAddPortfolioItemMutation,
   useEditorOnboardingQuery,
-  useRemovePortfolioItemMutation,
+  useSyncPortfolioBatchMutation,
   useUpdateEditorProfileMutation,
 } from "@/features/editor/hooks/use-editor-onboarding";
+import { REQUIRED_PORTFOLIO_COUNT } from "@/features/editor/verification/verification-schema";
 import { cn } from "@/lib/utils/cn";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link2, Loader2, Plus, Trash2, Share2, Video } from "lucide-react";
-import { useState } from "react";
+import { Link2, Loader2, Share2, Video } from "lucide-react";
+import { useMemo, useState } from "react";
 import styles from "./portfolio-manager.module.scss";
 
 export function PortfolioManager() {
   const { data: profile, isLoading } = useEditorOnboardingQuery();
   const updateProfile = useUpdateEditorProfileMutation();
-  const addItem = useAddPortfolioItemMutation();
-  const removeItem = useRemovePortfolioItemMutation();
-  const [newTitle, setNewTitle] = useState("");
-  const [newUrl, setNewUrl] = useState("");
+  const syncPortfolio = useSyncPortfolioBatchMutation();
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  const slotCount = useMemo(() => {
+    const count = profile?.portfolioItems.length ?? 0;
+    return Math.min(Math.max(count, REQUIRED_PORTFOLIO_COUNT), 6);
+  }, [profile?.portfolioItems.length]);
 
   if (isLoading || !profile) {
     return (
@@ -34,22 +38,17 @@ export function PortfolioManager() {
     );
   }
 
-  const handleAddItem = () => {
-    if (!newTitle.trim() || !newUrl.trim()) return;
-    addItem.mutate(
-      {
-        title: newTitle.trim(),
-        url: newUrl.trim(),
-        type:
-          newUrl.includes("youtube") || newUrl.includes("instagram") ? "link" : "video",
-      },
-      {
-        onSuccess: () => {
-          setNewTitle("");
-          setNewUrl("");
-        },
-      }
-    );
+  const handleSavePortfolio = async (
+    items: { id?: string; title: string; url: string }[]
+  ) => {
+    setSaveMessage(null);
+    setSaveError(null);
+    try {
+      await syncPortfolio.mutateAsync(items);
+      setSaveMessage("Portfolio links saved.");
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : "Failed to save portfolio");
+    }
   };
 
   return (
@@ -158,13 +157,6 @@ export function PortfolioManager() {
                             Sample link
                           </p>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => removeItem.mutate(item.id)}
-                          className={styles.removeBtn}
-                        >
-                          <Trash2 size={16} />
-                        </button>
                       </div>
                     </div>
                   </Card>
@@ -175,33 +167,23 @@ export function PortfolioManager() {
         </div>
 
         <Card glass className={styles.sidebar}>
-          <h3 className={styles.addTitle}>
-            <Plus size={18} /> Add sample link
-          </h3>
-          <div className={styles.addForm}>
-            <Input
-              label="Title"
-              placeholder="e.g. Gaming montage reel"
-              value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-            />
-            <Input
-              label="Sample link URL"
-              placeholder="https://youtube.com/... or drive.google.com/..."
-              value={newUrl}
-              onChange={(e) => setNewUrl(e.target.value)}
-            />
-            <Button
-              className={styles.addBtn}
-              onClick={handleAddItem}
-              disabled={addItem.isPending}
-            >
-              Add link to portfolio
-            </Button>
-          </div>
+          <h3 className={styles.addTitle}>Sample project links</h3>
+          <p className={styles.addSubtitle}>
+            Add or edit all links at once — at least {REQUIRED_PORTFOLIO_COUNT} recommended.
+          </p>
+          <PortfolioLinksBatchForm
+            portfolioItems={profile.portfolioItems}
+            slotCount={slotCount}
+            busy={syncPortfolio.isPending}
+            submitLabel="Save all links"
+            onSubmit={handleSavePortfolio}
+          />
+          {saveMessage && <p className={styles.saveSuccess}>{saveMessage}</p>}
+          {saveError && <p className={styles.saveError}>{saveError}</p>}
           <div className={styles.tip}>
             <p className={styles.tipTitle}>Pro tip</p>
-            Add 3–6 sample links. Creators hire editors with clear niche focus and easy-to-preview work.
+            Add 3–6 sample links. Creators hire editors with clear niche focus and
+            easy-to-preview work.
           </div>
         </Card>
       </div>

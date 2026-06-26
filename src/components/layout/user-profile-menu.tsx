@@ -9,7 +9,6 @@ import { useAuth } from "@/providers/auth-provider";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, LogOut } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import styles from "./user-profile-menu.module.scss";
 
@@ -53,9 +52,7 @@ function UserAvatar({
 
 export function UserProfileMenu() {
   const { user, signOut, loading } = useAuth();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [signingOut, setSigningOut] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -87,19 +84,13 @@ export function UserProfileMenu() {
 
   const menuItems = getProfileMenuItems(user.role);
 
-  const handleSignOut = async () => {
+  const handleSignOut = () => {
     setOpen(false);
-    setSigningOut(true);
-    try {
-      await signOut();
-      router.replace("/");
-    } finally {
-      setSigningOut(false);
-    }
+    signOut();
   };
 
   return (
-    <div ref={containerRef} className={styles.container}>
+    <div ref={containerRef} className={cn(styles.container, open && styles.containerOpen)}>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -164,12 +155,11 @@ export function UserProfileMenu() {
               <button
                 type="button"
                 role="menuitem"
-                onClick={() => void handleSignOut()}
-                disabled={signingOut}
+                onClick={handleSignOut}
                 className={styles.signOutButton}
               >
                 <LogOut size={16} />
-                {signingOut ? "Signing out…" : "Sign out"}
+                Sign out
               </button>
             </div>
           </motion.div>

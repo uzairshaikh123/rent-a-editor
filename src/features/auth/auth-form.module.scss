@@ -72,56 +72,24 @@
   @apply rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300;
 }
 
-.roleCard {
-  @apply relative flex flex-1 flex-col items-start rounded-xl border text-left transition-all;
+.roleToggleWrap {
+  @apply flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-zinc-900/40 px-3 py-2;
 }
 
-.roleCardCompact {
-  @apply p-3;
+.roleToggleLabel {
+  @apply shrink-0 text-xs font-medium text-zinc-500;
 }
 
-.roleCardDefault {
-  @apply p-4;
+.roleToggle {
+  @apply flex gap-1 rounded-md bg-black/40 p-0.5;
 }
 
-.roleCardSelected {
-  @apply border-violet-500 bg-zinc-900/50;
+.roleToggleBtn {
+  @apply inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-200;
 }
 
-.roleCardUnselected {
-  @apply border-white/10 bg-zinc-900/30 hover:border-white/20;
-}
-
-.roleCheck {
-  @apply absolute right-2.5 top-2.5 flex h-4 w-4 items-center justify-center rounded-full text-white lg:right-3 lg:top-3 lg:h-5 lg:w-5;
-}
-
-.roleIcon {
-  @apply text-zinc-400;
-}
-
-.roleIconCompact {
-  @apply mb-2;
-}
-
-.roleIconDefault {
-  @apply mb-3;
-}
-
-.roleCheckIconCompact {
-  @apply h-2.5 w-2.5 lg:h-3 lg:w-3;
-}
-
-.roleLabel {
-  @apply font-semibold text-white;
-}
-
-.roleLabelCompact {
-  @apply text-sm;
-}
-
-.roleSub {
-  @apply mt-0.5 text-xs text-zinc-500;
+.roleToggleBtnActive {
+  @apply bg-violet-500/20 text-violet-200;
 }
 
 /* Signup layout — marketing left (fixed), form right (scrollable) */
@@ -134,15 +102,7 @@
 }
 
 .signupFormInner {
-  @apply mx-auto flex w-full max-w-md flex-col pb-8;
-}
-
-.signupLogo {
-  @apply relative z-10 mb-4 flex-shrink-0;
-}
-
-.signupContent {
-  @apply flex flex-col;
+  @apply mx-auto w-full max-w-md pb-8;
 }
 
 .signupTitle {
@@ -153,12 +113,8 @@
   @apply mt-1 text-sm text-zinc-500 lg:mt-1.5;
 }
 
-.roleRow {
-  @apply mt-5 flex gap-2.5 lg:mt-4 lg:gap-3;
-}
-
 .oauthSection {
-  @apply mt-4;
+  @apply mt-5 lg:mt-4;
 }
 
 .divider {
@@ -191,11 +147,19 @@
 }
 
 .signupMarketingCol {
-  @apply flex min-h-[200px] w-full flex-col justify-end p-8 sm:p-10 lg:h-full lg:w-1/2 lg:shrink-0 lg:overflow-hidden lg:p-12 xl:p-14;
+  @apply flex w-full flex-col justify-between px-6 py-10 sm:px-12 lg:h-full lg:w-1/2 lg:shrink-0 lg:overflow-hidden lg:px-16 xl:px-20;
 }
 
-.signupMarketingText {
-  @apply max-w-lg text-2xl font-bold leading-tight tracking-tight text-black sm:text-3xl lg:text-[2rem] lg:leading-[1.12] xl:text-[2.35rem];
+.signupMarketingTitle {
+  @apply mt-16 max-w-md text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl lg:mt-24 lg:text-[2.5rem] lg:leading-[1.15];
+}
+
+.signupMarketingDesc {
+  @apply mt-4 max-w-sm text-base leading-relaxed text-black/80;
+}
+
+.signupLeftFooter {
+  @apply mt-12 text-sm font-medium text-black/70;
 }
 
 /* Login layout — marketing left (fixed), form right (scrollable) */
@@ -233,46 +197,6 @@
 
 .loginFormDesc {
   @apply mt-2 text-zinc-500;
-}
-
-.demoBox {
-  @apply mt-5 rounded-xl border border-violet-500/20 bg-violet-500/[0.06] p-4;
-}
-
-.demoTitle {
-  @apply text-xs font-bold uppercase tracking-wider text-violet-300;
-}
-
-.demoButtons {
-  @apply mt-3 grid gap-2 sm:grid-cols-2;
-}
-
-.demoButton {
-  @apply rounded-lg border border-white/10 bg-black/30 px-3 py-2.5 text-left transition-colors hover:border-violet-500/30 hover:bg-violet-500/10;
-}
-
-.demoButtonActive {
-  @apply border-violet-500/40 bg-violet-500/15;
-}
-
-.demoButtonLabel {
-  @apply block text-sm font-semibold text-white;
-}
-
-.demoButtonMeta {
-  @apply mt-0.5 block truncate text-xs text-zinc-500;
-}
-
-.demoHint {
-  @apply mt-3 text-xs text-zinc-500;
-
-  strong {
-    @apply font-semibold text-zinc-300;
-  }
-}
-
-.loginRoleRow {
-  @apply mt-8 flex gap-2.5;
 }
 
 .loginOauthSection {

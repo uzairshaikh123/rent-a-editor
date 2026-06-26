@@ -1,4 +1,4 @@
-import type { BadgeType } from "@/types";
+import type { BadgeType, PortfolioItem } from "@/types";
 
 export interface MarketplaceEditor {
   id: string;
@@ -11,10 +11,26 @@ export interface MarketplaceEditor {
   price: number;
   badge: BadgeType;
   avatar: string;
-  thumbs: string[];
+  /** Gradient class names for mock cards; API listings omit this */
+  thumbs?: string[];
+  portfolioItems?: PortfolioItem[];
   bio: string;
   deliveryTime: string;
   completedProjects: number;
+}
+
+const DEFAULT_EDITOR_THUMBS = [
+  "from-violet-900",
+  "from-indigo-900",
+  "from-purple-900",
+] as const;
+
+/** Placeholder gradients for API editors that don't ship mock `thumbs`. */
+export function getEditorCardThumbs(editor: MarketplaceEditor): string[] {
+  if (editor.thumbs?.length) {
+    return editor.thumbs.slice(0, 3);
+  }
+  return [...DEFAULT_EDITOR_THUMBS];
 }
 
 export const MOCK_EDITORS: MarketplaceEditor[] = [

@@ -1,4 +1,4 @@
-import { MOCK_EDITORS, type MarketplaceEditor } from "./editors";
+import { getEditorCardThumbs, MOCK_EDITORS, type MarketplaceEditor } from "./editors";
 
 export interface EditorReview {
   id: string;
@@ -123,7 +123,7 @@ function buildProfile(base: MarketplaceEditor, overrides: Partial<EditorProfileD
         revisions: 3,
       },
     ],
-    samples: base.thumbs.map((gradient, i) => ({
+    samples: getEditorCardThumbs(base).map((gradient, i) => ({
       id: `s-${base.id}-${i}`,
       title: [`${base.niche} highlight`, "Client reel", "Viral cut"][i] ?? "Sample edit",
       platform: ["Instagram", "YouTube Shorts", "TikTok"][i] ?? "Reels",

@@ -39,3 +39,23 @@
 .tdBudget {
   @apply px-4 py-3 text-violet-300;
 }
+
+.loading {
+  @apply flex flex-col items-center gap-2 py-16 text-zinc-500;
+}
+
+.spinner {
+  @apply animate-spin text-violet-400;
+}
+
+.emptyCard {
+  @apply p-10 text-center text-zinc-500;
+}
+
+.emptyTitle {
+  @apply font-semibold text-zinc-200;
+}
+
+.emptyText {
+  @apply mt-1 text-sm;
+}

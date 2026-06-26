@@ -4,15 +4,23 @@ import { contractQueryKeys } from "@/features/contracts/constants/query-keys";
 import { projectsApi } from "@/features/projects/api/projects.api";
 import type { CreateProjectInput, ListProjectsParams } from "@/features/projects/api/projects.api";
 import { projectsQueryKeys } from "@/features/projects/constants/query-keys";
+import { useAuth } from "@/providers/auth-provider";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-export function useProjectsQuery(params: ListProjectsParams = {}) {
+export function useProjectsQuery(
+  params: ListProjectsParams = {},
+  options?: { enabled?: boolean }
+) {
+  const { user } = useAuth();
+
   return useQuery({
     queryKey: projectsQueryKeys.list(params),
     queryFn: async () => {
       const { projects } = await projectsApi.list(params);
       return projects;
     },
+    enabled: (options?.enabled ?? true) && !!user,
+    staleTime: 30_000,
   });
 }
 

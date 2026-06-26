@@ -1,11 +1,15 @@
 @reference "../../../styles/tailwind-reference.scss";
 
+.page {
+  @apply space-y-4;
+}
+
 .filterRow {
-  @apply mb-6 flex flex-wrap gap-2;
+  @apply flex flex-wrap gap-2;
 }
 
 .filterBtn {
-  @apply rounded-xl px-4 py-2 text-sm font-medium;
+  @apply rounded-xl px-4 py-2 text-sm font-medium transition;
 }
 
 .filterBtnActive {
@@ -16,26 +20,180 @@
   @apply text-zinc-500 hover:bg-white/5;
 }
 
-.list {
-  @apply space-y-3;
+.loading {
+  @apply flex flex-col items-center justify-center gap-3 py-20 text-zinc-500;
 }
 
-.card {
-  @apply flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between;
+.spinner {
+  @apply animate-spin;
+}
+
+.errorCard,
+.emptyCard {
+  @apply p-8 text-center text-zinc-500;
+}
+
+.emptyIcon {
+  @apply mx-auto mb-3 h-10 w-10 text-zinc-600;
+}
+
+.emptyTitle {
+  @apply font-semibold text-zinc-200;
+}
+
+.emptyText {
+  @apply mt-1 text-sm;
+}
+
+.layout {
+  @apply grid gap-4 lg:grid-cols-[minmax(280px,340px)_1fr] lg:items-start;
+}
+
+.list {
+  @apply flex flex-col gap-2;
+}
+
+.listItem {
+  @apply flex w-full items-center gap-3 rounded-2xl border border-transparent bg-bg-glass p-4 text-left transition hover:border-white/10;
+}
+
+.listItemActive {
+  @apply border-violet-500/40 bg-violet-500/10;
+}
+
+.listAvatar {
+  @apply shrink-0;
+}
+
+.listBody {
+  @apply min-w-0 flex-1;
 }
 
 .editorName {
-  @apply font-semibold;
+  @apply truncate font-semibold;
 }
 
 .editorMeta {
-  @apply text-sm text-zinc-500;
+  @apply truncate text-sm text-zinc-500;
 }
 
 .submittedAt {
-  @apply text-xs text-zinc-600 mt-1;
+  @apply mt-0.5 text-xs text-zinc-600;
 }
 
-.actions {
-  @apply flex items-center gap-2;
+.avatarRing {
+  @apply flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-violet-500/30 to-indigo-500/20 ring-2 ring-white/10;
+}
+
+.avatarImage {
+  @apply h-full w-full object-cover;
+}
+
+.avatarFallback {
+  @apply text-lg font-bold text-violet-200;
+}
+
+.detailPanel {
+  @apply space-y-6 p-6;
+}
+
+.detailLoading,
+.detailError {
+  @apply flex flex-col items-center justify-center gap-2 py-16 text-zinc-500;
+}
+
+.detailHeader {
+  @apply flex flex-col gap-4 border-b border-white/5 pb-6 sm:flex-row sm:items-start sm:justify-between;
+}
+
+.detailIdentity {
+  @apply flex items-start gap-4;
+}
+
+.detailName {
+  @apply text-xl font-bold tracking-tight;
+}
+
+.detailEmail {
+  @apply mt-1 flex items-center gap-1.5 text-sm text-zinc-400;
+}
+
+.detailMeta {
+  @apply mt-1 text-xs text-zinc-600;
+}
+
+.section {
+  @apply space-y-3;
+}
+
+.sectionTitle {
+  @apply flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-zinc-400;
+}
+
+.bioText {
+  @apply text-sm leading-relaxed text-zinc-300;
+}
+
+.infoGrid {
+  @apply grid gap-3 sm:grid-cols-2;
+}
+
+.infoItem {
+  @apply rounded-xl bg-white/5 p-3;
+}
+
+.infoLabel {
+  @apply mb-1 flex items-center gap-1 text-xs font-medium uppercase tracking-wide text-zinc-500;
+}
+
+.tagRow {
+  @apply flex flex-wrap gap-2;
+}
+
+.tag {
+  @apply rounded-full bg-violet-500/15 px-3 py-1 text-sm text-violet-200;
+}
+
+.portfolioList {
+  @apply space-y-2;
+}
+
+.portfolioCard {
+  @apply flex items-center gap-3 rounded-xl border border-white/5 bg-white/5 p-3 transition hover:border-violet-500/30 hover:bg-violet-500/5;
+}
+
+.portfolioIndex {
+  @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/20 text-sm font-bold text-violet-200;
+}
+
+.portfolioBody {
+  @apply min-w-0 flex-1;
+}
+
+.portfolioTitle {
+  @apply truncate font-medium;
+}
+
+.portfolioUrl {
+  @apply truncate text-xs text-zinc-500;
+}
+
+.portfolioIcon {
+  @apply shrink-0 text-zinc-500;
+}
+
+.skillTestLink {
+  @apply inline-flex items-center gap-2 rounded-xl bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/20;
+}
+
+.emptyHint {
+  @apply text-sm text-zinc-500;
+}
+
+.timeline {
+  @apply border-t border-white/5 pt-4 text-xs text-zinc-600 space-y-1;
+}
+
+.reviewActions {
+  @apply flex flex-wrap justify-end gap-3 border-t border-white/5 pt-6;
 }

@@ -1,52 +1,46 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { StatusBadge } from "@/components/ui/badge";
-import { getModerationQueue, updateModeration } from "@/lib/storage/admin";
-import { useState } from "react";
+import { useAdminModerationQuery } from "@/features/admin/hooks/use-admin";
+import { Loader2 } from "lucide-react";
 import styles from "./admin-moderation.module.scss";
 
 export function AdminModeration() {
-  const [items, setItems] = useState(() => getModerationQueue());
+  const { data: items = [], isLoading, isError } = useAdminModerationQuery();
 
-  const action = (id: string, status: "approved" | "removed") => {
-    updateModeration(id, status);
-    setItems(getModerationQueue());
-  };
+  if (isLoading) {
+    return (
+      <div className={styles.loading}>
+        <Loader2 className={styles.spinner} size={24} />
+        <p>Loading moderation queue…</p>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Card glass className={styles.emptyCard}>
+        <p>Could not load moderation queue.</p>
+      </Card>
+    );
+  }
+
+  if (items.length === 0) {
+    return (
+      <Card glass className={styles.emptyCard}>
+        <p className={styles.emptyTitle}>Moderation queue is empty</p>
+        <p className={styles.emptyText}>
+          Reported profiles, messages, and portfolio items will appear here.
+        </p>
+      </Card>
+    );
+  }
 
   return (
     <div className={styles.list}>
       {items.map((m) => (
         <Card key={m.id} glass>
-          <div className={styles.row}>
-            <div>
-              <div className={styles.badges}>
-                <StatusBadge label={m.type} variant="purple" />
-                <StatusBadge
-                  label={m.status}
-                  variant={m.status === "pending" ? "warning" : "success"}
-                />
-              </div>
-              <p className={styles.reportedUser}>Reported: {m.reportedUser}</p>
-              <p className={styles.reason}>{m.reason}</p>
-              <p className={styles.date}>{m.createdAt}</p>
-            </div>
-            {m.status === "pending" && (
-              <div className={styles.actionButtons}>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => action(m.id, "approved")}
-                >
-                  Dismiss
-                </Button>
-                <Button size="sm" onClick={() => action(m.id, "removed")}>
-                  Remove content
-                </Button>
-              </div>
-            )}
-          </div>
+          <p>{m.reportedUser}</p>
         </Card>
       ))}
     </div>

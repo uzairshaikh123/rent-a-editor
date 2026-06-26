@@ -37,11 +37,18 @@ export const editorApi = {
       method: "DELETE",
     }),
 
+  syncPortfolioBatch: (items: { id?: string; title: string; url: string }[]) =>
+    apiFetch<EditorOnboardingData>("/editor/portfolio/batch", {
+      method: "PUT",
+      body: JSON.stringify({ items }),
+    }),
+
   updateVerification: (input: {
     step?: number;
     basicDetails?: VerificationData["basicDetails"];
     niches?: string[];
     portfolioUploaded?: boolean;
+    portfolioLinks?: { title: string; url: string }[];
     skillTestLink?: string;
   }) =>
     apiFetch<EditorOnboardingData>("/editor/verification", {

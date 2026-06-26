@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ScrollManager } from "@/components/layout/scroll-manager";
 import { AuthProvider } from "@/providers/auth-provider";
+import { ChatSocketProvider } from "@/providers/chat-socket-provider";
 import { QueryProvider } from "@/providers/query-provider";
 import "./globals.css";
 
@@ -19,10 +20,6 @@ export const metadata: Metadata = {
   title: "Rent a Editor — Hire Verified Video Editors",
   description:
     "Connect with skilled mobile editors for Reels, Shorts, YouTube videos, podcasts, gaming edits, and more.",
-  icons: {
-    icon: "/brand/rent-a-editor-icon.png",
-    apple: "/brand/rent-a-editor-icon.png",
-  },
 };
 
 export default function RootLayout({
@@ -35,8 +32,10 @@ export default function RootLayout({
       <body>
         <QueryProvider>
           <AuthProvider>
-            <ScrollManager />
-            {children}
+            <ChatSocketProvider>
+              <ScrollManager />
+              {children}
+            </ChatSocketProvider>
           </AuthProvider>
         </QueryProvider>
       </body>

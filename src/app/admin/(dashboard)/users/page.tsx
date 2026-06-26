@@ -1,7 +1,5 @@
-import { AdminUsers } from "@/features/admin/users/admin-users";
-
-export const metadata = { title: "Users | RentaEditor Admin" };
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return <AdminUsers />;
+  redirect("/admin/creators");
 }

@@ -59,3 +59,47 @@
 .chartBarIndigo {
   @apply flex-1 rounded-t bg-indigo-500/40;
 }
+
+.loading {
+  @apply flex flex-col items-center justify-center gap-3 py-20 text-zinc-500;
+}
+
+.spinner {
+  @apply animate-spin text-violet-400;
+}
+
+.errorCard {
+  @apply p-8 text-center;
+}
+
+.errorTitle {
+  @apply font-semibold text-zinc-200;
+}
+
+.errorText {
+  @apply mt-2 text-sm text-zinc-500;
+}
+
+.alertCard {
+  @apply flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between;
+}
+
+.alertContent {
+  @apply flex items-start gap-3;
+}
+
+.alertIcon {
+  @apply mt-0.5 shrink-0 text-amber-400;
+}
+
+.alertTitle {
+  @apply font-semibold;
+}
+
+.alertText {
+  @apply mt-1 text-sm text-zinc-500;
+}
+
+.alertLink {
+  @apply shrink-0 rounded-xl bg-violet-500/20 px-4 py-2 text-sm font-medium text-violet-200 transition hover:bg-violet-500/30;
+}

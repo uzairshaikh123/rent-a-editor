@@ -3,12 +3,12 @@
 import type { User } from "@/types";
 import { authQueryKeys } from "@/features/auth/constants/query-keys";
 import { useCurrentUserQuery } from "@/features/auth/hooks/use-current-user";
-import { useLogoutMutation } from "@/features/auth/hooks/use-auth-mutations";
 import { authApi } from "@/features/auth/api/auth.api";
 import {
   clearAuthSession,
   getStoredUser,
   isGuestAuthResolved,
+  isSessionRevoked,
   persistAuthUser,
   SESSION_REFRESH_INTERVAL_MS,
 } from "@/features/auth/services/auth-session";
@@ -41,7 +41,7 @@ interface AuthContextValue {
   loading: boolean;
   isAuthenticated: boolean;
   refresh: () => void;
-  signOut: () => Promise<void>;
+  signOut: () => void;
   setUser: (user: User | null) => void;
 }
 
@@ -59,7 +59,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     refetch,
   } = useCurrentUserQuery(isClient && !isAuthPage);
 
-  const logoutMutation = useLogoutMutation();
   const storedUser = getStoredUser();
   const guestResolved = isGuestAuthResolved();
 
@@ -83,9 +82,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let active = true;
 
     async function refreshTokens() {
+      if (isSessionRevoked()) return;
       try {
         const data = await authApi.refresh();
-        if (!active) return;
+        if (!active || isSessionRevoked()) return;
         persistAuthUser(data.user);
         queryClient.setQueryData(authQueryKeys.me(), data.user);
       } catch {
@@ -112,19 +112,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     void refetch();
   }, [refetch]);
 
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(() => {
     clearAuthSession();
-    queryClient.setQueryData(authQueryKeys.me(), null);
-    queryClient.removeQueries({ queryKey: authQueryKeys.all });
+    queryClient.clear();
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("auth:logout"));
+      void authApi.logout().catch(() => {});
+      window.location.assign("/login");
     }
-    try {
-      await logoutMutation.mutateAsync();
-    } catch {
-      // Local session is already cleared; server logout is best-effort.
-    }
-  }, [logoutMutation, queryClient]);
+  }, [queryClient]);
 
   const setUser = useCallback(
     (next: User | null) => {

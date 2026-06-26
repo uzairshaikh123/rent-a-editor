@@ -1,5 +1,49 @@
 @reference "../../../styles/tailwind-reference.scss";
 
+.page {
+  @apply space-y-4;
+}
+
+.filterRow {
+  @apply flex flex-wrap gap-2;
+}
+
+.filterBtn {
+  @apply rounded-xl px-4 py-2 text-sm font-medium capitalize;
+}
+
+.filterBtnActive {
+  @apply bg-violet-500/20 text-violet-200;
+}
+
+.filterBtnInactive {
+  @apply text-zinc-500 hover:bg-white/5;
+}
+
+.loading {
+  @apply flex flex-col items-center gap-2 py-16 text-zinc-500;
+}
+
+.spinner {
+  @apply animate-spin text-violet-400;
+}
+
+.emptyCard {
+  @apply p-10 text-center text-zinc-500;
+}
+
+.emptyTitle {
+  @apply font-semibold text-zinc-200;
+}
+
+.emptyText {
+  @apply mt-1 text-sm;
+}
+
+.card {
+  @apply p-5;
+}
+
 .list {
   @apply space-y-4;
 }
@@ -20,10 +64,18 @@
   @apply mt-3 text-sm text-zinc-400;
 }
 
+.details {
+  @apply mt-2 text-sm text-zinc-500;
+}
+
 .meta {
   @apply mt-2 text-xs text-zinc-600;
 }
 
 .actions {
   @apply flex flex-col items-end gap-2;
+}
+
+.actionBtns {
+  @apply flex flex-wrap justify-end gap-2;
 }

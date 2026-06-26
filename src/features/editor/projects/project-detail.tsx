@@ -12,6 +12,7 @@ import { BudgetNegotiationPanel } from "@/features/contracts/components/budget-n
 
 import { useCreateConversationMutation } from "@/features/chat/hooks/use-chat";
 
+import { RaiseDisputePanel } from "@/features/disputes/components/raise-dispute-panel";
 import { ProjectBudgetDisplay } from "@/features/projects/components/project-budget-display";
 import { useProjectQuery } from "@/features/projects/hooks/use-projects";
 
@@ -137,7 +138,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
 
 
 
-          <BudgetNegotiationPanel project={project} role="editor" />
+          <BudgetNegotiationPanel projectId={project.id} />
 
 
 
@@ -214,6 +215,13 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
             </Button>
 
           </Card>
+
+          <RaiseDisputePanel
+            projectId={project.id}
+            projectTitle={project.title}
+            projectStatus={project.status}
+            assignedEditorId={project.assignedEditorId}
+          />
 
         </div>
 

@@ -32,6 +32,18 @@ export const paymentsApi = {
       status: "pending" | "success" | "failed";
       completedAt?: string;
     }>(`/payments/status/${txnid}`),
+
+  reconcile: (txnid: string) =>
+    apiFetch<{
+      success: boolean;
+      txnid: string;
+      projectId: string;
+      status: "pending" | "success" | "failed";
+      alreadyProcessed?: boolean;
+    }>(`/payments/reconcile/${txnid}`, {
+      method: "POST",
+      body: JSON.stringify({}),
+    }),
 };
 
 /** Redirect to PayU or mock checkout */

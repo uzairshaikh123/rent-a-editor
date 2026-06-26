@@ -117,3 +117,19 @@
 .releasedNote {
   @apply flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-sm text-emerald-300;
 }
+
+.rejectedNote {
+  @apply mt-2 rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-sm text-red-300;
+}
+
+.rejectBtn {
+  @apply w-full gap-2 border-red-500/30 text-red-300 hover:bg-red-500/10;
+}
+
+.guidelinesList {
+  @apply my-4 list-disc space-y-2 pl-5 text-sm text-zinc-400;
+}
+
+.guidelinesCheck {
+  @apply mb-4 flex cursor-pointer items-start gap-2 text-sm text-zinc-300;
+}

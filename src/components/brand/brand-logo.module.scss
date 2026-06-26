@@ -9,19 +9,23 @@
 }
 
 .lockup {
-  @apply inline-flex items-center gap-2.5;
+  @apply inline-flex min-w-0 items-center gap-2.5;
+}
+
+.textBlock {
+  @apply flex min-w-0 flex-col justify-center gap-0.5;
 }
 
 .iconWrap {
-  @apply flex shrink-0 items-center justify-center;
+  @apply flex shrink-0 items-center justify-center overflow-visible bg-transparent;
 }
 
 .icon {
-  @apply block h-auto w-auto object-contain;
+  @apply block h-full w-auto max-w-none object-contain bg-transparent;
 }
 
 .wordmark {
-  @apply text-sm font-bold leading-none tracking-tight text-white sm:text-base;
+  @apply text-sm font-bold leading-tight tracking-tight text-white;
 }
 
 .wordmarkRent {
@@ -33,61 +37,126 @@
 }
 
 .tagline {
-  @apply mt-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500;
+  @apply mt-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500;
 }
 
 .subtitle {
-  @apply mt-1 text-[10px] font-semibold uppercase tracking-widest text-zinc-500;
+  @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500;
+}
+
+/* Navbar — icon + wordmark inline on sm+ */
+.navbar .lockup {
+  @apply gap-2 sm:gap-2.5;
 }
 
 .navbar .iconWrap {
-  @apply h-8 w-8;
+  @apply h-9 sm:h-10;
 }
 
 .navbar .icon {
-  @apply h-8 w-8;
+  @apply h-9 sm:h-10;
+}
+
+.navbar .textBlock {
+  @apply hidden sm:flex;
 }
 
 .navbar .wordmark {
-  @apply hidden sm:inline-flex;
+  @apply text-base leading-tight sm:text-lg;
+}
+
+/* Sidebar — icon + stacked wordmark / subtitle */
+.sidebar .lockup {
+  @apply items-center gap-3;
 }
 
 .sidebar .iconWrap {
-  @apply h-9 w-9;
+  @apply h-10;
 }
 
 .sidebar .icon {
-  @apply h-9 w-9;
+  @apply h-10;
+}
+
+.sidebar .wordmark {
+  @apply text-[15px] leading-none;
+}
+
+.sidebar .subtitle {
+  @apply text-[9px] tracking-[0.2em];
+}
+
+/* Footer */
+.footer .lockup {
+  @apply gap-3;
 }
 
 .footer .iconWrap {
-  @apply h-10 w-10;
+  @apply h-11;
 }
 
 .footer .icon {
-  @apply h-10 w-10;
+  @apply h-11;
+}
+
+.footer .wordmark {
+  @apply text-base leading-tight;
+}
+
+/* Auth — centered stack */
+.auth {
+  @apply items-center;
+}
+
+.auth .lockup {
+  @apply flex-col items-center gap-3 sm:flex-row sm:items-center;
+}
+
+.auth .textBlock {
+  @apply items-center text-center sm:items-start sm:text-left;
 }
 
 .auth .iconWrap {
-  @apply h-12 w-12 sm:h-14 sm:w-14;
+  @apply h-14 sm:h-16;
 }
 
 .auth .icon {
-  @apply h-12 w-12 sm:h-14 sm:w-14;
+  @apply h-14 sm:h-16;
 }
 
 .auth .wordmark {
-  @apply text-lg sm:text-xl;
+  @apply text-xl leading-tight sm:text-2xl;
+}
+
+.auth .tagline {
+  @apply text-center;
+}
+
+/* Full — hero size */
+.full {
+  @apply items-center;
+}
+
+.full .lockup {
+  @apply flex-col items-center gap-4 sm:flex-row;
+}
+
+.full .textBlock {
+  @apply items-center text-center sm:items-start sm:text-left;
 }
 
 .full .iconWrap {
-  @apply h-14 w-14 sm:h-16 sm:w-16;
+  @apply h-16 sm:h-[4.5rem];
 }
 
 .full .icon {
-  @apply h-14 w-14 sm:h-16 sm:w-16;
+  @apply h-16 sm:h-[4.5rem];
 }
 
 .full .wordmark {
-  @apply text-xl sm:text-2xl;
+  @apply text-2xl leading-tight sm:text-3xl;
+}
+
+.full .tagline {
+  @apply text-center;
 }

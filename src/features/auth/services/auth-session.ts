@@ -7,6 +7,20 @@ export const ACCESS_TOKEN_TTL_MS = 5 * 60 * 1000;
 export const SESSION_REFRESH_INTERVAL_MS = Math.floor(ACCESS_TOKEN_TTL_MS * 0.8);
 
 /** Tokens live in httpOnly cookies — only cache user profile client-side */
+let sessionRevoked = false;
+
+export function isSessionRevoked(): boolean {
+  return sessionRevoked;
+}
+
+function markSessionRevoked() {
+  sessionRevoked = true;
+}
+
+function clearSessionRevoked() {
+  sessionRevoked = false;
+}
+
 export function getStoredUser(): AuthUser | null {
   return getItem<AuthUser | null>(STORAGE_KEYS.USER, null);
 }
@@ -28,11 +42,13 @@ export function clearGuestAuthResolved() {
 }
 
 export function persistAuthUser(user: AuthUser) {
+  clearSessionRevoked();
   clearGuestAuthResolved();
   setItem(STORAGE_KEYS.USER, user);
 }
 
 export function clearAuthSession() {
+  markSessionRevoked();
   removeItem(STORAGE_KEYS.USER);
   markGuestAuthResolved();
   if (typeof window !== "undefined") {

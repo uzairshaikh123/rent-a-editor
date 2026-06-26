@@ -175,3 +175,83 @@
 .loadingSpinner {
   @apply mr-2 animate-spin;
 }
+
+.fieldHint {
+  @apply text-xs text-zinc-500;
+}
+
+.asterisk {
+  @apply text-red-400;
+}
+
+.formError {
+  @apply text-sm text-red-400;
+}
+
+.nicheBtnDisabled {
+  @apply opacity-40 cursor-not-allowed;
+}
+
+.portfolioList {
+  @apply mb-6 space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-4;
+}
+
+.portfolioCount {
+  @apply mb-3 text-xs font-medium text-zinc-400;
+}
+
+.portfolioItem {
+  @apply flex items-start gap-3 rounded-lg border border-white/5 bg-bg-base/50 p-3;
+}
+
+.portfolioItemIcon {
+  @apply mt-0.5 flex-shrink-0 text-violet-400;
+}
+
+.portfolioItemBody {
+  @apply min-w-0 flex-1;
+}
+
+.portfolioItemTitle {
+  @apply text-sm font-medium;
+}
+
+.portfolioItemUrl {
+  @apply mt-0.5 flex items-center gap-1 truncate text-xs text-violet-400 hover:text-violet-300;
+}
+
+.portfolioAddForm {
+  @apply mb-6 space-y-3 rounded-xl border border-dashed border-white/15 p-4;
+}
+
+.addLinkPrompt {
+  @apply text-sm text-zinc-400;
+}
+
+.addLinkBtn {
+  @apply w-full sm:w-auto;
+}
+
+.portfolioComplete {
+  @apply mb-6 flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-4 text-sm text-emerald-300;
+}
+
+.portfolioCompleteIcon {
+  @apply flex-shrink-0;
+}
+
+.instructionsCard {
+  @apply rounded-xl border border-violet-500/20 bg-violet-500/5 p-4;
+}
+
+.instructionsTitle {
+  @apply text-sm font-semibold text-violet-200;
+}
+
+.instructionsList {
+  @apply mt-2 list-decimal space-y-1 pl-5 text-sm text-zinc-400;
+}
+
+.sampleDownloadCard {
+  @apply mb-4;
+}

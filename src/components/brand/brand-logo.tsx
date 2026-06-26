@@ -37,22 +37,27 @@ export function BrandLogo({
           <Image
             src={BRAND_ICON_SRC}
             alt=""
-            width={256}
-            height={256}
+            width={842}
+            height={558}
             className={styles.icon}
             priority={priority ?? (variant === "navbar" || variant === "auth")}
+            unoptimized
             aria-hidden
           />
         </span>
-        {(showWordmark || variant === "navbar") && (
-          <span className={styles.wordmark}>
-            <span className={styles.wordmarkRent}>Rent a </span>
-            <span className={styles.wordmarkEditor}>Editor</span>
+        {(showWordmark || variant === "navbar" || subtitle) && (
+          <span className={styles.textBlock}>
+            {(showWordmark || variant === "navbar") && (
+              <span className={styles.wordmark}>
+                <span className={styles.wordmarkRent}>Rent a </span>
+                <span className={styles.wordmarkEditor}>Editor</span>
+              </span>
+            )}
+            {subtitle ? <span className={styles.subtitle}>{subtitle}</span> : null}
           </span>
         )}
       </span>
       {showTagline ? <span className={styles.tagline}>{BRAND_TAGLINE}</span> : null}
-      {subtitle ? <span className={styles.subtitle}>{subtitle}</span> : null}
     </span>
   );
 

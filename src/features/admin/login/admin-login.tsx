@@ -6,19 +6,21 @@ import { clearAuthSession } from "@/features/auth/services/auth-session";
 import { getAuthDestination } from "@/features/auth/utils/get-auth-destination";
 import { ApiError } from "@/lib/api/client";
 import { motion } from "framer-motion";
-import { ArrowRight, Shield } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Shield } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "./admin-login.module.scss";
 
 const PURPLE = "#a855f7";
+const isDev = process.env.NODE_ENV === "development";
 
 export function AdminLogin() {
   const router = useRouter();
   const loginMutation = useLoginMutation();
-  const [email, setEmail] = useState("admin@rentaeditor.app");
+  const [email, setEmail] = useState(isDev ? "admin@rentaeditor.app" : "");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [roleError, setRoleError] = useState<string | null>(null);
 
   const errorMessage =
@@ -42,7 +44,7 @@ export function AdminLogin() {
       if (data.user.role !== "admin") {
         clearAuthSession();
         loginMutation.reset();
-        setRoleError("This account is not an admin. Use admin@rentaeditor.app.");
+        setRoleError("This account is not an admin.");
         return;
       }
       router.push(getAuthDestination(data.user, "/admin/overview"));
@@ -53,10 +55,7 @@ export function AdminLogin() {
 
   return (
     <div className={styles.page}>
-      <div
-        className={styles.leftPanel}
-        style={{ background: PURPLE }}
-      >
+      <div className={styles.leftPanel} style={{ background: PURPLE }}>
         <div className={styles.brandRow}>
           <BrandLogo variant="auth" href="/" showWordmark showTagline />
           <span className={styles.adminBadge}>Admin</span>
@@ -88,40 +87,50 @@ export function AdminLogin() {
 
           <h2 className={styles.title}>Admin sign in</h2>
           <p className={styles.subtitle}>
-            Use <span className={styles.credential}>admin@rentaeditor.app</span> /{" "}
-            <span className={styles.credential}>admin123!</span> after seeding the database.
+            Authorized administrators only. Credentials are managed on the server.
           </p>
 
           <form onSubmit={handleSubmit} className={styles.form}>
             <div>
-              <label className={styles.label}>
-                Email
-              </label>
+              <label className={styles.label}>Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className={styles.input}
+                autoComplete="username"
+                required
               />
             </div>
             <div>
-              <label className={styles.label}>
-                Password
-              </label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className={styles.input}
-              />
+              <label className={styles.label}>Password</label>
+              <div className={styles.passwordWrap}>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className={styles.input}
+                  autoComplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className={styles.passwordToggle}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? (
+                    <EyeOff size={18} strokeWidth={1.75} />
+                  ) : (
+                    <Eye size={18} strokeWidth={1.75} />
+                  )}
+                </button>
+              </div>
             </div>
 
-            {errorMessage && (
-              <p className={styles.error}>
-                {errorMessage}
-              </p>
-            )}
+            {errorMessage && <p className={styles.error}>{errorMessage}</p>}
 
             <button
               type="submit"
@@ -134,10 +143,7 @@ export function AdminLogin() {
             </button>
           </form>
 
-          <Link
-            href="/"
-            className={styles.backLink}
-          >
+          <Link href="/" className={styles.backLink}>
             ← Back to site
           </Link>
         </motion.div>

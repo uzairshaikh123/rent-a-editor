@@ -1,0 +1,5 @@
+@reference "../../../../styles/tailwind-reference.scss";
+
+.fallback {
+  @apply flex items-center justify-center py-16 text-sm text-zinc-500;
+}

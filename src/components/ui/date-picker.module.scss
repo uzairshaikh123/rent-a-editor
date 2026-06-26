@@ -1,0 +1,76 @@
+@reference "../../styles/tailwind-reference.scss";
+
+.wrapper {
+  @apply space-y-1.5;
+}
+
+.label {
+  @apply block text-sm font-medium text-zinc-400;
+}
+
+.control {
+  @apply relative;
+}
+
+.trigger {
+  @apply flex w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-left text-sm text-white transition-colors hover:border-white/20 focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20;
+}
+
+.triggerError {
+  @apply border-red-500/50 focus:border-red-500/60 focus:ring-red-500/20;
+}
+
+.triggerPlaceholder {
+  @apply text-zinc-500;
+}
+
+.icon {
+  @apply shrink-0 text-violet-300;
+}
+
+.popover {
+  @apply absolute left-0 top-[calc(100%+0.5rem)] z-50 rounded-xl border border-white/10 bg-zinc-950 p-3 shadow-[0_16px_48px_rgba(0,0,0,0.45)];
+}
+
+.calendar {
+  --rdp-accent-color: #a855f7;
+  --rdp-accent-background-color: rgba(168, 85, 247, 0.15);
+  --rdp-day-height: 36px;
+  --rdp-day-width: 36px;
+  --rdp-day_button-height: 34px;
+  --rdp-day_button-width: 34px;
+  --rdp-selected-border: 1px solid rgba(168, 85, 247, 0.5);
+  --rdp-today-color: #c4b5fd;
+  --rdp-outside-opacity: 0.35;
+  --rdp-disabled-opacity: 0.25;
+  --rdp-weekday-opacity: 0.65;
+  --rdp-nav_button-height: 28px;
+  --rdp-nav_button-width: 28px;
+  --rdp-nav-height: 2rem;
+
+  @apply text-sm text-zinc-200;
+
+  :global(.rdp-month_caption) {
+    @apply mb-2 font-semibold text-white;
+  }
+
+  :global(.rdp-weekday) {
+    @apply text-xs font-medium uppercase tracking-wide text-zinc-500;
+  }
+
+  :global(.rdp-day_button) {
+    @apply rounded-lg text-sm transition-colors hover:bg-violet-500/15;
+  }
+
+  :global(.rdp-selected .rdp-day_button) {
+    @apply bg-violet-500/25 font-semibold text-violet-100;
+  }
+
+  :global(.rdp-nav button) {
+    @apply rounded-lg text-zinc-300 hover:bg-white/10;
+  }
+}
+
+.error {
+  @apply text-xs text-red-400;
+}

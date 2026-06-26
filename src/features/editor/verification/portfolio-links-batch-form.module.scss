@@ -1,0 +1,37 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.form {
+  @apply space-y-4;
+}
+
+.hint {
+  @apply text-sm text-zinc-500;
+}
+
+.slots {
+  @apply space-y-4;
+}
+
+.slot {
+  @apply space-y-3 rounded-xl border border-white/10 bg-white/[0.02] p-4;
+}
+
+.slotLabel {
+  @apply text-xs font-semibold uppercase tracking-wide text-violet-300;
+}
+
+.formError {
+  @apply text-sm text-red-400;
+}
+
+.actions {
+  @apply flex flex-wrap items-center gap-2 pt-2;
+}
+
+.submitBtn {
+  @apply w-auto gap-2;
+}
+
+.spinner {
+  @apply animate-spin;
+}

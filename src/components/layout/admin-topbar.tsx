@@ -1,7 +1,7 @@
 "use client";
 
 import { UserProfileMenu } from "@/components/layout/user-profile-menu";
-import { getAdminStats } from "@/lib/storage/admin";
+import { useAdminStatsQuery } from "@/features/admin/hooks/use-admin";
 import { ArrowRight, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,6 +12,8 @@ const TITLES: Record<string, string> = {
   "/admin/verifications": "Verifications",
   "/admin/projects": "Projects",
   "/admin/disputes": "Disputes",
+  "/admin/creators": "Creators",
+  "/admin/editors": "Editors",
   "/admin/users": "Users",
   "/admin/featured": "Featured",
   "/admin/moderation": "Moderation",
@@ -20,11 +22,12 @@ const TITLES: Record<string, string> = {
 
 export function AdminTopbar({ onMenuOpen }: { onMenuOpen: () => void }) {
   const pathname = usePathname();
+  const { data: stats } = useAdminStatsQuery();
   const title =
     Object.entries(TITLES).find(([p]) => pathname.startsWith(p))?.[1] ??
     "Admin";
-  const stats = getAdminStats();
   const isOverview = pathname.startsWith("/admin/overview");
+  const pendingReviews = stats?.pendingReviews ?? 0;
 
   return (
     <header className={styles.header}>
@@ -54,9 +57,9 @@ export function AdminTopbar({ onMenuOpen }: { onMenuOpen: () => void }) {
           </div>
         </div>
         <div className={styles.rightSection}>
-          {stats.pendingReviews > 0 && (
+          {pendingReviews > 0 && (
             <Link href="/admin/verifications" className={styles.pendingLink}>
-              {stats.pendingReviews} pending <ArrowRight size={16} className={styles.pendingArrow} />
+              {pendingReviews} pending <ArrowRight size={16} className={styles.pendingArrow} />
             </Link>
           )}
           <UserProfileMenu />

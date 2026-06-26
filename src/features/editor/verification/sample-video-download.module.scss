@@ -1,0 +1,29 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.card {
+  @apply flex flex-col gap-4 rounded-xl border border-violet-500/25 bg-violet-500/5 p-4 sm:flex-row sm:items-center;
+}
+
+.cardIcon {
+  @apply flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300;
+}
+
+.cardBody {
+  @apply min-w-0 flex-1;
+}
+
+.cardTitle {
+  @apply text-sm font-semibold text-white;
+}
+
+.cardDesc {
+  @apply mt-1 text-xs leading-relaxed text-zinc-500;
+}
+
+.downloadBtn {
+  @apply inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-lg border border-violet-500/40 bg-violet-500/15 px-4 py-2.5 text-sm font-semibold text-violet-100 transition-colors hover:bg-violet-500/25;
+}
+
+.inlineBtn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-violet-500/30 bg-violet-500/10 px-4 py-2 text-sm font-medium text-violet-200 transition-colors hover:bg-violet-500/20;
+}

@@ -6,48 +6,29 @@ import { StatusBadge } from "@/components/ui/badge";
 import { BudgetNegotiationPanel } from "@/features/contracts/components/budget-negotiation-panel";
 import { CreatorDeliveryPanel } from "@/features/deliveries/components/creator-delivery-panel";
 import { useProjectDealQuery } from "@/features/contracts/hooks/use-contracts";
+import { usePaymentReturn } from "@/features/payments/hooks/use-payment-return";
 import { ProjectBriefDetails } from "@/features/editor/projects/project-brief-details";
 import { MessageEditorButton } from "@/features/chat/components/message-editor-button";
+import { RaiseDisputePanel } from "@/features/disputes/components/raise-dispute-panel";
 import { ProjectBudgetDisplay } from "@/features/projects/components/project-budget-display";
 import {
   useDeleteProjectMutation,
   useProjectQuery,
 } from "@/features/projects/hooks/use-projects";
-import { contractQueryKeys } from "@/features/contracts/constants/query-keys";
-import { projectsQueryKeys } from "@/features/projects/constants/query-keys";
-import { useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { ArrowLeft, CheckCircle2, Loader2, ShieldAlert, Trash2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Loader2, ShieldAlert, Trash2, XCircle } from "lucide-react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import styles from "./creator-project-detail.module.scss";
 
 export function CreatorProjectDetail({ projectId }: { projectId: string }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const queryClient = useQueryClient();
   const { data: project, isLoading } = useProjectQuery(projectId);
   const { data: deal } = useProjectDealQuery(projectId);
+  const paymentBanner = usePaymentReturn(projectId);
   const deleteProject = useDeleteProjectMutation();
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [paymentBanner, setPaymentBanner] = useState<string | null>(null);
-
-  useEffect(() => {
-    const payment = searchParams.get("payment");
-    if (payment === "success") {
-      setPaymentBanner("Payment secured — funds are held in escrow. Your editor can start work.");
-      queryClient.invalidateQueries({ queryKey: contractQueryKeys.deal(projectId) });
-      queryClient.invalidateQueries({ queryKey: projectsQueryKeys.detail(projectId) });
-      router.replace(`/creator/projects/${projectId}`, { scroll: false });
-    } else if (payment === "failed") {
-      setPaymentBanner("Payment failed. Please try again.");
-      router.replace(`/creator/projects/${projectId}`, { scroll: false });
-    } else if (payment === "cancelled") {
-      setPaymentBanner("Payment cancelled.");
-      router.replace(`/creator/projects/${projectId}`, { scroll: false });
-    }
-  }, [searchParams, projectId, queryClient, router]);
 
   const hasContract = !!deal?.contract;
   const canDelete = !hasContract && !deleteProject.isPending;
@@ -86,9 +67,24 @@ export function CreatorProjectDetail({ projectId }: { projectId: string }) {
       </Link>
 
       {paymentBanner && (
-        <Card glass className={styles.paymentBanner}>
-          <CheckCircle2 size={18} />
-          <p>{paymentBanner}</p>
+        <Card
+          glass
+          className={
+            paymentBanner.kind === "success"
+              ? styles.paymentBannerSuccess
+              : paymentBanner.kind === "verifying"
+                ? styles.paymentBannerPending
+                : styles.paymentBannerError
+          }
+        >
+          {paymentBanner.kind === "verifying" ? (
+            <Loader2 size={18} className={styles.spinner} />
+          ) : paymentBanner.kind === "success" ? (
+            <CheckCircle2 size={18} />
+          ) : (
+            <XCircle size={18} />
+          )}
+          <p>{paymentBanner.message}</p>
         </Card>
       )}
 
@@ -103,7 +99,7 @@ export function CreatorProjectDetail({ projectId }: { projectId: string }) {
             <p className={styles.description}>{project.description}</p>
           </div>
 
-          <BudgetNegotiationPanel project={project} role="creator" />
+          <BudgetNegotiationPanel projectId={projectId} />
 
           <CreatorDeliveryPanel project={project} />
 
@@ -125,6 +121,13 @@ export function CreatorProjectDetail({ projectId }: { projectId: string }) {
               label="Messages"
             />
           </Card>
+
+          <RaiseDisputePanel
+            projectId={project.id}
+            projectTitle={project.title}
+            projectStatus={project.status}
+            assignedEditorId={project.assignedEditorId}
+          />
 
           <Card glass className={styles.dangerCard}>
             <h3 className={styles.dangerTitle}>Delete project</h3>

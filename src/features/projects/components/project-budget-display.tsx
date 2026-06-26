@@ -14,7 +14,7 @@ function getNegotiatedAmount(project: Project) {
 }
 
 function getNegotiatedLabel(project: Project) {
-  return project.agreedBudget != null ? "Agreed rate" : "Proposed rate";
+  return project.pricingLabel ?? (project.agreedBudget != null ? "Agreed rate" : "Proposed rate");
 }
 
 interface ProjectBudgetDisplayProps {

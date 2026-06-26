@@ -13,7 +13,7 @@
 }
 
 .topbarWrapper {
-  @apply md:px-6 md:pt-6 lg:px-8;
+  @apply relative z-40 md:px-6 md:pt-6 lg:px-8;
 }
 
 .content {

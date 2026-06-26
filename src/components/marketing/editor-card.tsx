@@ -1,7 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import type { MarketplaceEditor } from "@/lib/mock/editors";
+import { getEditorCardThumbs, type MarketplaceEditor } from "@/lib/mock/editors";
 import { cn } from "@/lib/utils/cn";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
@@ -9,6 +9,8 @@ import Link from "next/link";
 import styles from "./editor-card.module.scss";
 
 export function EditorCard({ editor, index = 0 }: { editor: MarketplaceEditor; index?: number }) {
+  const thumbs = getEditorCardThumbs(editor);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -37,7 +39,7 @@ export function EditorCard({ editor, index = 0 }: { editor: MarketplaceEditor; i
           </div>
 
           <div className={styles.thumbs}>
-            {editor.thumbs.map((thumb, i) => (
+            {thumbs.map((thumb, i) => (
               <div
                 key={i}
                 className={cn(styles.thumb, thumb)}

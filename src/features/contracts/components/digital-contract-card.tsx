@@ -20,6 +20,11 @@ export function DigitalContractCard({ contract }: DigitalContractCardProps) {
           ? "warning"
           : "default";
 
+  const statusLabel =
+    contract.contractStatus === "pending_signatures"
+      ? "Awaiting signatures"
+      : contract.escrowStatus.replace(/_/g, " ");
+
   return (
     <Card glass className={styles.card}>
       <div className={styles.header}>
@@ -32,7 +37,7 @@ export function DigitalContractCard({ contract }: DigitalContractCardProps) {
             Binding agreement between creator and editor
           </p>
         </div>
-        <StatusBadge label={contract.escrowStatus.replace(/_/g, " ")} variant={escrowVariant} />
+        <StatusBadge label={statusLabel} variant={escrowVariant} />
       </div>
 
       <div className={styles.parties}>
@@ -41,7 +46,9 @@ export function DigitalContractCard({ contract }: DigitalContractCardProps) {
           <p className={styles.partyName}>{contract.creatorName}</p>
           <p className={styles.partyEmail}>{contract.creatorEmail}</p>
           <p className={styles.signed}>
-            Signed {new Date(contract.creatorSignedAt).toLocaleDateString()}
+            {contract.creatorSignedAt
+              ? `Signed ${new Date(contract.creatorSignedAt).toLocaleDateString()}`
+              : "Signature pending"}
           </p>
         </div>
         <div className={styles.divider} />
@@ -50,7 +57,9 @@ export function DigitalContractCard({ contract }: DigitalContractCardProps) {
           <p className={styles.partyName}>{contract.editorName}</p>
           <p className={styles.partyEmail}>{contract.editorEmail}</p>
           <p className={styles.signed}>
-            Signed {new Date(contract.editorSignedAt).toLocaleDateString()}
+            {contract.editorSignedAt
+              ? `Signed ${new Date(contract.editorSignedAt).toLocaleDateString()}`
+              : "Signature pending"}
           </p>
         </div>
       </div>
@@ -82,7 +91,8 @@ export function DigitalContractCard({ contract }: DigitalContractCardProps) {
               ₹{contract.heldAmount.toLocaleString("en-IN")}
               {contract.escrowStatus === "held" && " locked"}
               {contract.escrowStatus === "released" && " released"}
-              {contract.escrowStatus === "awaiting_hold" && " pending hold"}
+              {contract.escrowStatus === "awaiting_hold" && " ready to block"}
+              {contract.escrowStatus === "none" && " pending signatures"}
             </p>
           </div>
         </div>

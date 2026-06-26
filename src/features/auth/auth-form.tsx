@@ -2,7 +2,6 @@
 
 import { GoogleOAuthButton } from "@/features/auth/components/google-oauth-button";
 import { authQueryKeys } from "@/features/auth/constants/query-keys";
-import { DEMO_ACCOUNTS } from "@/features/auth/constants/demo-accounts";
 import { useLoginMutation, useRegisterMutation } from "@/features/auth/hooks/use-auth-mutations";
 import { useAuthQueryParams } from "@/features/auth/hooks/use-auth-query-params";
 import { persistAuthUser } from "@/features/auth/services/auth-session";
@@ -16,7 +15,6 @@ import { motion } from "framer-motion";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import {
   ArrowRight,
-  Check,
   Eye,
   EyeOff,
   User,
@@ -129,52 +127,43 @@ function AuthField({
   );
 }
 
-function RoleCard({
-  label,
-  sub,
-  icon: Icon,
-  selected,
+function RoleToggle({
+  role,
   onSelect,
-  compact,
+  label = "Join as",
 }: {
-  label: string;
-  sub: string;
-  icon: typeof User;
-  selected: boolean;
-  onSelect: () => void;
-  compact?: boolean;
+  role: UserRole;
+  onSelect: (role: UserRole) => void;
+  label?: string;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      className={cn(
-        styles.roleCard,
-        compact ? styles.roleCardCompact : styles.roleCardDefault,
-        selected ? styles.roleCardSelected : styles.roleCardUnselected
-      )}
-    >
-      {selected && (
-        <span
-          className={styles.roleCheck}
-          style={{ background: PURPLE }}
+    <div className={styles.roleToggleWrap}>
+      <span className={styles.roleToggleLabel}>{label}</span>
+      <div className={styles.roleToggle} role="group" aria-label="Account type">
+        <button
+          type="button"
+          onClick={() => onSelect("creator")}
+          className={cn(
+            styles.roleToggleBtn,
+            role === "creator" && styles.roleToggleBtnActive
+          )}
         >
-          <Check className={styles.roleCheckIconCompact} strokeWidth={3} />
-        </span>
-      )}
-      <Icon
-        size={compact ? 18 : 22}
-        className={cn(
-          styles.roleIcon,
-          compact ? styles.roleIconCompact : styles.roleIconDefault
-        )}
-        strokeWidth={1.5}
-      />
-      <span className={cn(styles.roleLabel, compact && styles.roleLabelCompact)}>
-        {label}
-      </span>
-      <span className={styles.roleSub}>{sub}</span>
-    </button>
+          <User size={14} strokeWidth={2} />
+          Creator
+        </button>
+        <button
+          type="button"
+          onClick={() => onSelect("editor")}
+          className={cn(
+            styles.roleToggleBtn,
+            role === "editor" && styles.roleToggleBtnActive
+          )}
+        >
+          <Video size={14} strokeWidth={2} />
+          Editor
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -330,51 +319,33 @@ export function AuthForm({ mode }: AuthFormProps) {
           className={styles.signupMarketingCol}
           style={{ background: PURPLE }}
         >
-          <motion.p
+          <motion.div
             initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className={styles.signupMarketingText}
+            animate={{ opacity: 1, x: 0 }}
           >
-            Join the creator economy&apos;s most-loved editing marketplace.
-          </motion.p>
+            <Logo />
+            <h1 className={styles.signupMarketingTitle}>
+              Join the creator economy&apos;s most-loved editing marketplace.
+            </h1>
+            <p className={styles.signupMarketingDesc}>
+              Create your account and start hiring verified editors in minutes.
+            </p>
+          </motion.div>
+          <p className={styles.signupLeftFooter}>© Rent a Editor</p>
         </div>
 
         <div className={styles.signupFormCol}>
-          <div className={styles.signupFormInner}>
-            <div className={styles.signupLogo}>
-              <Logo />
-            </div>
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, x: 0 }}
-              className={styles.signupContent}
-            >
+          <motion.div
+            initial={false}
+            animate={{ opacity: 1, x: 0 }}
+            className={styles.signupFormInner}
+          >
             <h1 className={styles.signupTitle}>
               Create your account
             </h1>
             <p className={styles.signupSubtitle}>
               It&apos;s free. No credit card.
             </p>
-
-            <div className={styles.roleRow}>
-              <RoleCard
-                label="Creator"
-                sub="Hire editors"
-                icon={User}
-                selected={role === "creator"}
-                onSelect={() => setRole("creator")}
-                compact
-              />
-              <RoleCard
-                label="Editor"
-                sub="Get hired"
-                icon={Video}
-                selected={role === "editor"}
-                onSelect={() => setRole("editor")}
-                compact
-              />
-            </div>
 
             <div className={styles.oauthSection}>
               <GoogleOAuthButton
@@ -435,6 +406,8 @@ export function AuthForm({ mode }: AuthFormProps) {
                 compact
               />
 
+              <RoleToggle role={role} onSelect={setRole} />
+
               {errorMessage && (
                 <p className={styles.formError} role="alert">
                   {errorMessage}
@@ -461,8 +434,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 Sign in
               </Link>
             </p>
-            </motion.div>
-          </div>
+          </motion.div>
         </div>
       </div>
     );
@@ -502,52 +474,6 @@ export function AuthForm({ mode }: AuthFormProps) {
           <p className={styles.loginFormDesc}>
             Sign in with the email and password you used when registering.
           </p>
-
-          <div className={styles.demoBox}>
-            <p className={styles.demoTitle}>Explore with demo accounts</p>
-            <div className={styles.demoButtons}>
-              {DEMO_ACCOUNTS.map((account) => (
-                <button
-                  key={account.id}
-                  type="button"
-                  className={cn(
-                    styles.demoButton,
-                    role === account.role && styles.demoButtonActive
-                  )}
-                  onClick={() => {
-                    setEmail(account.email);
-                    setPassword(account.password);
-                    setRole(account.role);
-                    setFieldErrors({});
-                    setOauthError(null);
-                  }}
-                >
-                  <span className={styles.demoButtonLabel}>{account.label}</span>
-                  <span className={styles.demoButtonMeta}>{account.email}</span>
-                </button>
-              ))}
-            </div>
-            <p className={styles.demoHint}>Password for both: <strong>RentaEditor</strong></p>
-          </div>
-
-          <div className={styles.loginRoleRow}>
-            <RoleCard
-              label="Creator"
-              sub="Hire editors"
-              icon={User}
-              selected={role === "creator"}
-              onSelect={() => setRole("creator")}
-              compact
-            />
-            <RoleCard
-              label="Editor"
-              sub="Get hired"
-              icon={Video}
-              selected={role === "editor"}
-              onSelect={() => setRole("editor")}
-              compact
-            />
-          </div>
 
           <div className={styles.loginOauthSection}>
             <GoogleOAuthButton
@@ -591,6 +517,8 @@ export function AuthForm({ mode }: AuthFormProps) {
               onBlur={() => validateField("password")}
               error={mergedFieldErrors.password}
             />
+
+            <RoleToggle role={role} onSelect={setRole} label="Sign in as" />
 
             {errorMessage && (
               <p className={styles.formError} role="alert">

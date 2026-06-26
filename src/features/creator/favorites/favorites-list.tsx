@@ -2,13 +2,13 @@
 
 import { EditorCard } from "@/components/marketing/editor-card";
 import { Button } from "@/components/ui/button";
-import { MessageEditorButton } from "@/features/chat/components/message-editor-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   useEditorsQuery,
   useFavoritesQuery,
   useToggleFavoriteMutation,
 } from "@/features/editors/hooks/use-editors";
+import { cn } from "@/lib/utils/cn";
 import { Heart, Loader2 } from "lucide-react";
 import Link from "next/link";
 import styles from "./favorites-list.module.scss";
@@ -53,7 +53,6 @@ export function FavoritesList() {
       <div className={styles.grid}>
         {editors.map((editor, i) => (
           <div key={editor.id} className={styles.cardWrapper}>
-            <EditorCard editor={editor} index={i} />
             <button
               type="button"
               onClick={() => toggleFavorite.mutate(editor.id)}
@@ -62,12 +61,9 @@ export function FavoritesList() {
             >
               <Heart size={16} className={styles.heartFilled} />
             </button>
-            <MessageEditorButton
-              size="sm"
-              className={styles.hireBtn}
-              otherUserId={editor.id}
-              label="Message & hire"
-            />
+            <Link href={`/editor/${editor.id}`} className={styles.cardLink}>
+              <EditorCard editor={editor} index={i} />
+            </Link>
           </div>
         ))}
       </div>

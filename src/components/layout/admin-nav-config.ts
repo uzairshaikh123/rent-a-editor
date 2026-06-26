@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  Clapperboard,
   Flag,
   FolderKanban,
   LayoutDashboard,
@@ -13,7 +14,8 @@ export const ADMIN_NAV = [
   { href: "/admin/verifications", label: "Verifications", icon: ShieldCheck },
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
   { href: "/admin/disputes", label: "Disputes", icon: AlertTriangle },
-  { href: "/admin/users", label: "Users", icon: Users },
+  { href: "/admin/creators", label: "Creators", icon: Users },
+  { href: "/admin/editors", label: "Editors", icon: Clapperboard },
   { href: "/admin/featured", label: "Featured", icon: Star },
   { href: "/admin/moderation", label: "Moderation", icon: Flag },
 ] as const;

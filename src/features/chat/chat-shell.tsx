@@ -17,6 +17,7 @@ import {
   Send,
   Smile,
 } from "lucide-react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import styles from "./chat-shell.module.scss";
@@ -37,9 +38,15 @@ function formatMessageTime(iso: string) {
 
 interface ChatShellProps {
   subtitle: string;
+  backHref?: string;
+  backLabel?: string;
 }
 
-export function ChatShell({ subtitle }: ChatShellProps) {
+export function ChatShell({
+  subtitle,
+  backHref = "/creator/dashboard",
+  backLabel = "Back to dashboard",
+}: ChatShellProps) {
   const { user } = useAuth();
   const searchParams = useSearchParams();
   const initialConversationId = searchParams.get("conversation");
@@ -116,6 +123,10 @@ export function ChatShell({ subtitle }: ChatShellProps) {
             className={styles.listPanel}
           >
             <div className={styles.listHeader}>
+              <Link href={backHref} className={styles.listBackBtn} aria-label={backLabel}>
+                <ArrowLeft size={18} />
+                <span className={styles.listBackLabel}>Back</span>
+              </Link>
               <p className={styles.listSubtitle}>{subtitle}</p>
             </div>
 

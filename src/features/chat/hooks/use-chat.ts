@@ -1,6 +1,10 @@
 "use client";
 
 import { chatApi } from "@/features/chat/api/chat.api";
+import {
+  appendChatMessage,
+  updateConversationPreview,
+} from "@/features/chat/lib/chat-cache";
 import { chatQueryKeys } from "@/features/chat/constants/query-keys";
 import { ApiError } from "@/lib/api/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -12,7 +16,6 @@ export function useConversationsQuery() {
       const { conversations } = await chatApi.listConversations();
       return conversations;
     },
-    refetchInterval: 8000,
     retry: (failureCount, error) => {
       if (error instanceof ApiError && (error.status === 401 || error.status === 429)) {
         return false;
@@ -31,7 +34,6 @@ export function useMessagesQuery(conversationId: string | null) {
       return messages;
     },
     enabled: !!conversationId,
-    refetchInterval: 3000,
   });
 }
 
@@ -40,9 +42,9 @@ export function useSendMessageMutation() {
   return useMutation({
     mutationFn: ({ conversationId, content }: { conversationId: string; content: string }) =>
       chatApi.sendMessage(conversationId, content),
-    onSuccess: (_data, vars) => {
-      queryClient.invalidateQueries({ queryKey: chatQueryKeys.messages(vars.conversationId) });
-      queryClient.invalidateQueries({ queryKey: chatQueryKeys.conversations() });
+    onSuccess: ({ message }, vars) => {
+      appendChatMessage(queryClient, vars.conversationId, message);
+      updateConversationPreview(queryClient, vars.conversationId, message);
     },
   });
 }

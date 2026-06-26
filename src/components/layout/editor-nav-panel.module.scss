@@ -31,3 +31,11 @@
 .highlightDot {
   @apply ml-auto h-2 w-2 rounded-full bg-amber-400;
 }
+
+.navLinkLocked {
+  @apply text-zinc-500;
+}
+
+.lockIcon {
+  @apply ml-auto text-zinc-500;
+}

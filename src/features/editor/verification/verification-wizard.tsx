@@ -4,13 +4,28 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { PortfolioLinksBatchForm } from "@/features/editor/verification/portfolio-links-batch-form";
+import { SampleVideoDownload } from "@/features/editor/verification/sample-video-download";
+import {
+  SKILL_TEST_INSTRUCTIONS,
+} from "@/features/editor/verification/verification.constants";
+import {
+  basicDetailsSchema,
+  nichesSchema,
+  requiredLabel,
+  skillTestSchema,
+  type BasicDetailsFormValues,
+  type SkillTestFormValues,
+} from "@/features/editor/verification/verification-schema";
 import {
   useEditorOnboardingQuery,
   useSubmitVerificationMutation,
+  useSyncPortfolioBatchMutation,
   useUpdateVerificationMutation,
 } from "@/features/editor/hooks/use-editor-onboarding";
 import { cn } from "@/lib/utils/cn";
 import type { VerificationStatus } from "@/types";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
@@ -24,13 +39,14 @@ import {
   XCircle,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
 import styles from "./verification-wizard.module.scss";
 
 const STEPS = [
   { num: 1, title: "Basic details", icon: User },
   { num: 2, title: "Select niches", icon: Layers },
-  { num: 3, title: "Upload portfolio", icon: FileVideo },
+  { num: 3, title: "Portfolio links", icon: FileVideo },
   { num: 4, title: "Skill test", icon: Sparkles },
   { num: 5, title: "Status", icon: ShieldCheck },
 ];
@@ -50,28 +66,41 @@ export function VerificationWizard() {
   const { data, isLoading } = useEditorOnboardingQuery();
   const updateVerification = useUpdateVerificationMutation();
   const submitVerification = useSubmitVerificationMutation();
+  const syncPortfolioBatch = useSyncPortfolioBatchMutation();
 
   const verification = data?.verification;
-  const [form, setForm] = useState({
-    fullName: "",
-    phone: "",
-    city: "",
-    experience: "",
-  });
+  const portfolioItems = useMemo(
+    () => data?.portfolioItems ?? [],
+    [data?.portfolioItems]
+  );
+
   const [selectedNiches, setSelectedNiches] = useState<string[]>([]);
-  const [skillLink, setSkillLink] = useState("");
+  const [nicheError, setNicheError] = useState<string | null>(null);
+  const [portfolioError, setPortfolioError] = useState<string | null>(null);
+
+  const basicForm = useForm<BasicDetailsFormValues>({
+    resolver: yupResolver(basicDetailsSchema),
+    defaultValues: { fullName: "", phone: "", city: "", experience: "" },
+    mode: "onTouched",
+  });
+
+  const skillForm = useForm<SkillTestFormValues>({
+    resolver: yupResolver(skillTestSchema),
+    defaultValues: { skillTestLink: "" },
+    mode: "onTouched",
+  });
 
   useEffect(() => {
     if (!verification) return;
-    setForm({
+    basicForm.reset({
       fullName: verification.basicDetails?.fullName ?? "",
       phone: verification.basicDetails?.phone ?? "",
       city: verification.basicDetails?.city ?? "",
       experience: verification.basicDetails?.experience ?? "",
     });
     setSelectedNiches(verification.niches ?? []);
-    setSkillLink(verification.skillTestLink ?? "");
-  }, [verification]);
+    skillForm.reset({ skillTestLink: verification.skillTestLink ?? "" });
+  }, [verification, basicForm, skillForm]);
 
   if (isLoading || !verification) {
     return (
@@ -97,11 +126,48 @@ export function VerificationWizard() {
     rejected: { label: "Rejected", color: "text-red-400", icon: XCircle },
   };
 
-  const submitForReview = () => {
-    submitVerification.mutate(skillLink.trim());
+  const busy =
+    updateVerification.isPending ||
+    submitVerification.isPending ||
+    syncPortfolioBatch.isPending;
+
+  const onBasicSubmit = basicForm.handleSubmit((values) => {
+    updateVerification.mutate({ step: 2, basicDetails: values });
+  });
+
+  const onNichesContinue = () => {
+    setNicheError(null);
+    try {
+      nichesSchema.validateSync({ niches: selectedNiches });
+      updateVerification.mutate({ step: 3, niches: selectedNiches });
+    } catch (err) {
+      if (err instanceof Error) {
+        setNicheError(err.message);
+      }
+    }
   };
 
-  const busy = updateVerification.isPending || submitVerification.isPending;
+  const onPortfolioBatchSubmit = async (
+    items: { id?: string; title: string; url: string }[]
+  ) => {
+    setPortfolioError(null);
+    try {
+      await syncPortfolioBatch.mutateAsync(items);
+      await updateVerification.mutateAsync({
+        step: 4,
+        portfolioUploaded: true,
+        portfolioLinks: items.map(({ title, url }) => ({ title, url })),
+      });
+    } catch (err) {
+      setPortfolioError(
+        err instanceof Error ? err.message : "Failed to save portfolio links"
+      );
+    }
+  };
+
+  const onSkillSubmit = skillForm.handleSubmit((values) => {
+    submitVerification.mutate(values.skillTestLink.trim());
+  });
 
   return (
     <div className={styles.page}>
@@ -114,10 +180,7 @@ export function VerificationWizard() {
         }}
       />
       <div className={styles.container}>
-        <Link
-          href="/editor/dashboard"
-          className={styles.backLink}
-        >
+        <Link href="/editor/dashboard" className={styles.backLink}>
           ← Back to dashboard
         </Link>
 
@@ -127,7 +190,7 @@ export function VerificationWizard() {
           </div>
           <h1 className={styles.heroTitle}>Editor verification</h1>
           <p className={styles.heroDesc}>
-            Get verified to unlock premium projects and the verified badge.
+            Get verified to unlock projects, deliveries, earnings, and messages.
           </p>
         </div>
 
@@ -162,46 +225,45 @@ export function VerificationWizard() {
         <Card glass className={styles.wizardCard}>
           <AnimatePresence mode="wait">
             {verification.step === 1 && (
-              <motion.div
+              <motion.form
                 key="step1"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 className={styles.stepContent}
+                onSubmit={onBasicSubmit}
+                noValidate
               >
                 <h2 className={styles.stepTitle}>Basic details</h2>
+                <p className={styles.fieldHint}>
+                  Fields marked with <span className={styles.asterisk}>*</span> are required.
+                </p>
                 <Input
-                  label="Full name"
-                  value={form.fullName}
-                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                  label={requiredLabel("Full name")}
+                  error={basicForm.formState.errors.fullName?.message}
+                  {...basicForm.register("fullName")}
                 />
                 <Input
-                  label="Phone"
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  label={requiredLabel("Phone")}
+                  placeholder="+91 98765 43210"
+                  error={basicForm.formState.errors.phone?.message}
+                  {...basicForm.register("phone")}
                 />
                 <Input
-                  label="City"
-                  value={form.city}
-                  onChange={(e) => setForm({ ...form, city: e.target.value })}
+                  label={requiredLabel("City")}
+                  error={basicForm.formState.errors.city?.message}
+                  {...basicForm.register("city")}
                 />
                 <Input
-                  label="Years of experience"
-                  value={form.experience}
-                  onChange={(e) => setForm({ ...form, experience: e.target.value })}
+                  label={requiredLabel("Years of experience")}
+                  placeholder="e.g. 2"
+                  error={basicForm.formState.errors.experience?.message}
+                  {...basicForm.register("experience")}
                 />
-                <Button
-                  disabled={busy}
-                  onClick={() =>
-                    updateVerification.mutate({
-                      step: 2,
-                      basicDetails: form,
-                    })
-                  }
-                >
+                <Button type="submit" disabled={busy}>
                   Continue
                 </Button>
-              </motion.div>
+              </motion.form>
             )}
 
             {verification.step === 2 && (
@@ -212,23 +274,30 @@ export function VerificationWizard() {
                 exit={{ opacity: 0, x: -20 }}
               >
                 <h2 className={styles.stepTitleWithMargin}>Select your niches</h2>
+                <p className={styles.fieldHint}>
+                  Choose at least one niche <span className={styles.asterisk}>*</span> (max 5).
+                </p>
                 <div className={styles.nicheRow}>
                   {NICHE_OPTIONS.map((niche) => {
                     const on = selectedNiches.includes(niche);
+                    const disabled = !on && selectedNiches.length >= 5;
                     return (
                       <button
                         key={niche}
                         type="button"
-                        onClick={() =>
+                        disabled={disabled}
+                        onClick={() => {
+                          setNicheError(null);
                           setSelectedNiches(
                             on
                               ? selectedNiches.filter((n) => n !== niche)
                               : [...selectedNiches, niche]
-                          )
-                        }
+                          );
+                        }}
                         className={cn(
                           styles.nicheBtn,
-                          on ? styles.nicheBtnActive : styles.nicheBtnInactive
+                          on ? styles.nicheBtnActive : styles.nicheBtnInactive,
+                          disabled && styles.nicheBtnDisabled
                         )}
                       >
                         {niche}
@@ -236,16 +305,12 @@ export function VerificationWizard() {
                     );
                   })}
                 </div>
+                {nicheError && <p className={styles.formError}>{nicheError}</p>}
                 <div className={styles.stepActions}>
-                  <Button variant="outline" onClick={() => goToStep(1)}>
+                  <Button type="button" variant="outline" onClick={() => goToStep(1)}>
                     Back
                   </Button>
-                  <Button
-                    disabled={busy}
-                    onClick={() =>
-                      updateVerification.mutate({ step: 3, niches: selectedNiches })
-                    }
-                  >
+                  <Button type="button" disabled={busy} onClick={onNichesContinue}>
                     Continue
                   </Button>
                 </div>
@@ -259,63 +324,66 @@ export function VerificationWizard() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
               >
-                <h2 className={styles.stepTitleWithSmallMargin}>Add portfolio links</h2>
+                <h2 className={styles.stepTitleWithSmallMargin}>Your 3 best project links</h2>
                 <p className={styles.portfolioHint}>
-                  Add at least 3 sample edit links in your{" "}
-                  <Link href="/editor/portfolio" className={styles.portfolioLink}>
-                    portfolio
-                  </Link>{" "}
-                  before continuing. ({data?.portfolioItems.length ?? 0} links added)
+                  Add all 3 sample edit links in one go <span className={styles.asterisk}>*</span>.
+                  You can edit them anytime before continuing. Google Drive links preferred.
                 </p>
-                <div className={styles.uploadZone}>
-                  <FileVideo className={styles.uploadIcon} size={40} />
-                  <p className={styles.uploadText}>
-                    Paste YouTube, Drive, or Instagram links on the portfolio page — no file uploads
-                  </p>
-                </div>
-                <div className={styles.stepActions}>
-                  <Button variant="outline" onClick={() => goToStep(2)}>
-                    Back
-                  </Button>
-                  <Button
-                    disabled={busy}
-                    onClick={() =>
-                      updateVerification.mutate({ step: 4, portfolioUploaded: true })
-                    }
-                  >
-                    I&apos;ve added sample links
-                  </Button>
-                </div>
+
+                <PortfolioLinksBatchForm
+                  portfolioItems={portfolioItems}
+                  busy={busy}
+                  submitLabel="Save all & continue"
+                  onBack={() => goToStep(2)}
+                  onSubmit={onPortfolioBatchSubmit}
+                />
+
+                {portfolioError && <p className={styles.formError}>{portfolioError}</p>}
               </motion.div>
             )}
 
             {verification.step === 4 && (
-              <motion.div
+              <motion.form
                 key="step4"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 className={styles.stepContent}
+                onSubmit={onSkillSubmit}
+                noValidate
               >
                 <h2 className={styles.stepTitle}>Skill test</h2>
                 <p className={styles.skillDesc}>
-                  Submit a 30–60 second raw clip edit sample. Our team reviews within 48 hours.
+                  Edit the sample raw clip into a 30–60 second polished sample. Our team reviews
+                  within 48 hours.
                 </p>
+
+                <SampleVideoDownload className={styles.sampleDownloadCard} />
+
+                <div className={styles.instructionsCard}>
+                  <p className={styles.instructionsTitle}>How to complete the skill test</p>
+                  <ol className={styles.instructionsList}>
+                    {SKILL_TEST_INSTRUCTIONS.map((step, i) => (
+                      <li key={i}>{step}</li>
+                    ))}
+                  </ol>
+                </div>
+
                 <Input
-                  label="Sample edit link"
+                  label={requiredLabel("Finished edit link")}
                   placeholder="Google Drive or YouTube unlisted link"
-                  value={skillLink}
-                  onChange={(e) => setSkillLink(e.target.value)}
+                  error={skillForm.formState.errors.skillTestLink?.message}
+                  {...skillForm.register("skillTestLink")}
                 />
                 <div className={styles.stepActions}>
-                  <Button variant="outline" onClick={() => goToStep(3)}>
+                  <Button type="button" variant="outline" onClick={() => goToStep(3)}>
                     Back
                   </Button>
-                  <Button onClick={submitForReview} disabled={!skillLink.trim() || busy}>
+                  <Button type="submit" disabled={busy}>
                     Submit for review
                   </Button>
                 </div>
-              </motion.div>
+              </motion.form>
             )}
 
             {verification.step === 5 && (
@@ -334,7 +402,8 @@ export function VerificationWizard() {
                       <h2 className={styles.statusTitle}>{s.label}</h2>
                       {verification.status === "pending_review" && (
                         <p className={styles.statusPendingText}>
-                          We&apos;re reviewing your submission…
+                          We&apos;re reviewing your submission. Projects, deliveries, earnings, and
+                          messages unlock once you&apos;re approved.
                         </p>
                       )}
                       {verification.status === "approved" && (
@@ -347,6 +416,12 @@ export function VerificationWizard() {
                             <Button>Go to dashboard</Button>
                           </Link>
                         </>
+                      )}
+                      {verification.status === "rejected" && (
+                        <p className={styles.statusPendingText}>
+                          Your submission was not approved. Update your portfolio or skill test and
+                          resubmit from step 4.
+                        </p>
                       )}
                     </>
                   );

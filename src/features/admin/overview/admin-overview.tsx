@@ -1,14 +1,14 @@
 "use client";
 
 import { Card } from "@/components/ui/card";
-import { getAdminStats } from "@/lib/storage/admin";
+import { useAdminStatsQuery } from "@/features/admin/hooks/use-admin";
 import { motion } from "framer-motion";
 import {
   AlertTriangle,
   FolderKanban,
   IndianRupee,
+  Loader2,
   ShieldCheck,
-  TrendingUp,
   Users,
 } from "lucide-react";
 import Link from "next/link";
@@ -30,10 +30,7 @@ function KpiCard({
   index: number;
 }) {
   const content = (
-    <Card
-      hover={!!href}
-      className={styles.kpiCard}
-    >
+    <Card hover={!!href} className={styles.kpiCard}>
       <Icon className={styles.kpiIcon} size={20} />
       <p className={styles.kpiTitle}>{title}</p>
       <p className={styles.kpiValue}>{value}</p>
@@ -53,7 +50,27 @@ function KpiCard({
 }
 
 export function AdminOverview() {
-  const s = getAdminStats();
+  const { data: stats, isLoading, isError } = useAdminStatsQuery();
+
+  if (isLoading) {
+    return (
+      <div className={styles.loading}>
+        <Loader2 className={styles.spinner} size={28} />
+        <p>Loading dashboard…</p>
+      </div>
+    );
+  }
+
+  if (isError || !stats) {
+    return (
+      <Card glass className={styles.errorCard}>
+        <p className={styles.errorTitle}>Could not load dashboard</p>
+        <p className={styles.errorText}>
+          Make sure the backend is running and you are signed in as an admin.
+        </p>
+      </Card>
+    );
+  }
 
   return (
     <div className={styles.page}>
@@ -61,38 +78,38 @@ export function AdminOverview() {
         <KpiCard
           index={0}
           title="Total Users"
-          value={String(s.totalUsers)}
-          sub={`${s.creators} creators · ${s.editors} editors`}
+          value={String(stats.totalUsers)}
+          sub={`${stats.creators} creators · ${stats.editors} editors`}
           icon={Users}
-          href="/admin/users"
+          href="/admin/creators"
         />
         <KpiCard
           index={1}
           title="Verified Editors"
-          value={String(s.verifiedEditors)}
-          sub={`Across ${s.editors} editors`}
+          value={String(stats.verifiedEditors)}
+          sub={`Across ${stats.editors} editors`}
           icon={ShieldCheck}
-          href="/admin/verifications"
+          href="/admin/editors"
         />
         <KpiCard
           index={2}
           title="Projects"
-          value={String(s.projects)}
-          sub="Live on platform"
+          value={String(stats.projects)}
+          sub={`${stats.activeProjects} active · ${stats.completedProjects} completed`}
           icon={FolderKanban}
           href="/admin/projects"
         />
         <KpiCard
           index={3}
           title="Revenue (15%)"
-          value={`₹${s.revenue.toLocaleString("en-IN")}`}
+          value={`₹${stats.revenue.toLocaleString("en-IN")}`}
           sub="From completed jobs"
           icon={IndianRupee}
         />
         <KpiCard
           index={4}
           title="Pending Reviews"
-          value={String(s.pendingReviews)}
+          value={String(stats.pendingReviews)}
           sub="Verification queue"
           icon={ShieldCheck}
           href="/admin/verifications"
@@ -100,7 +117,7 @@ export function AdminOverview() {
         <KpiCard
           index={5}
           title="Open Disputes"
-          value={String(s.openDisputes)}
+          value={String(stats.openDisputes)}
           sub="Awaiting resolution"
           icon={AlertTriangle}
           href="/admin/disputes"
@@ -108,61 +125,38 @@ export function AdminOverview() {
         <KpiCard
           index={6}
           title="Creators"
-          value={String(s.creators)}
+          value={String(stats.creators)}
           icon={Users}
-          href="/admin/users"
+          href="/admin/creators"
         />
         <KpiCard
           index={7}
           title="Editors"
-          value={String(s.editors)}
+          value={String(stats.editors)}
           icon={Users}
-          href="/admin/users"
+          href="/admin/editors"
         />
       </div>
 
-      <div className={styles.chartsGrid}>
-        <Card glass>
-          <div className={styles.chartHeader}>
+      {stats.pendingReviews > 0 && (
+        <Card glass className={styles.alertCard}>
+          <div className={styles.alertContent}>
+            <ShieldCheck className={styles.alertIcon} size={22} />
             <div>
-              <p className={styles.chartTitle}>User growth</p>
-              <p className={styles.chartSubtitle}>Last 12 weeks</p>
+              <p className={styles.alertTitle}>
+                {stats.pendingReviews} editor
+                {stats.pendingReviews === 1 ? "" : "s"} awaiting verification
+              </p>
+              <p className={styles.alertText}>
+                Review portfolios and skill tests to unlock their workspace.
+              </p>
             </div>
-            <span className={styles.growthBadge}>
-              <TrendingUp size={14} /> +{s.userGrowth}%
-            </span>
           </div>
-          <div className={styles.chartBars}>
-            {[40, 55, 45, 60, 50, 70, 65, 80, 75, 90, 85, 100].map((h, i) => (
-              <div
-                key={i}
-                className={styles.chartBarViolet}
-                style={{ height: `${h}%` }}
-              />
-            ))}
-          </div>
+          <Link href="/admin/verifications" className={styles.alertLink}>
+            Review queue →
+          </Link>
         </Card>
-        <Card glass>
-          <div className={styles.chartHeader}>
-            <div>
-              <p className={styles.chartTitle}>Projects created</p>
-              <p className={styles.chartSubtitle}>Last 12 weeks</p>
-            </div>
-            <span className={styles.growthBadge}>
-              <TrendingUp size={14} /> +{s.projectGrowth}%
-            </span>
-          </div>
-          <div className={styles.chartBars}>
-            {[30, 45, 50, 48, 62, 58, 72, 68, 78, 82, 88, 95].map((h, i) => (
-              <div
-                key={i}
-                className={styles.chartBarIndigo}
-                style={{ height: `${h}%` }}
-              />
-            ))}
-          </div>
-        </Card>
-      </div>
+      )}
     </div>
   );
 }

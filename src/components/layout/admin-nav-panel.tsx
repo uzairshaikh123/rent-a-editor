@@ -1,11 +1,11 @@
 "use client";
 
 import { BrandLogo } from "@/components/brand/brand-logo";
+import { useAdminStatsQuery } from "@/features/admin/hooks/use-admin";
 import { cn } from "@/lib/utils/cn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ADMIN_NAV } from "./admin-nav-config";
-import { getAdminStats } from "@/lib/storage/admin";
 import styles from "./admin-nav-panel.module.scss";
 
 interface AdminNavPanelProps {
@@ -15,7 +15,8 @@ interface AdminNavPanelProps {
 
 export function AdminNavPanel({ onNavigate, showBrand = true }: AdminNavPanelProps) {
   const pathname = usePathname();
-  const pending = getAdminStats().pendingReviews;
+  const { data: stats } = useAdminStatsQuery();
+  const pending = stats?.pendingReviews ?? 0;
 
   return (
     <div className={styles.root}>

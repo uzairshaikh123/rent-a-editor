@@ -2,17 +2,19 @@
 
 import { editorApi } from "@/features/editor/api/editor.api";
 import { editorQueryKeys } from "@/features/editor/constants/query-keys";
+import { useAuth } from "@/providers/auth-provider";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-export function useEditorOnboardingQuery(enabled = true) {
+export function useEditorOnboardingQuery(enabled?: boolean) {
+  const { user } = useAuth();
+  const isEditor = user?.role === "editor";
+  const shouldFetch = enabled ?? isEditor;
+
   return useQuery({
     queryKey: editorQueryKeys.onboarding(),
     queryFn: () => editorApi.getOnboarding(),
-    enabled,
-    refetchInterval: (query) => {
-      const status = query.state.data?.verification.status;
-      return status === "pending_review" ? 2000 : false;
-    },
+    enabled: shouldFetch && isEditor,
+    staleTime: 60_000,
   });
 }
 
@@ -40,6 +42,16 @@ export function useRemovePortfolioItemMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: editorApi.removePortfolioItem,
+    onSuccess: (data) => {
+      queryClient.setQueryData(editorQueryKeys.onboarding(), data);
+    },
+  });
+}
+
+export function useSyncPortfolioBatchMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: editorApi.syncPortfolioBatch,
     onSuccess: (data) => {
       queryClient.setQueryData(editorQueryKeys.onboarding(), data);
     },

@@ -1,53 +1,157 @@
 @reference "../../../styles/tailwind-reference.scss";
 
-.filterRow {
-  @apply mb-6 flex flex-wrap gap-2;
+.page {
+  @apply space-y-3;
 }
 
-.filterBtn {
-  @apply rounded-xl px-4 py-2 text-sm font-medium capitalize;
+.toolbar {
+  @apply flex flex-col gap-2 sm:flex-row sm:items-center;
 }
 
-.filterBtnActive {
-  @apply bg-violet-500/20 text-violet-200;
+.searchForm {
+  @apply relative min-w-0 flex-1;
 }
 
-.filterBtnInactive {
-  @apply text-zinc-500 hover:bg-white/5;
+.searchIcon {
+  @apply pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500;
 }
 
-.grid {
-  @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-3;
+.searchInput {
+  @apply w-full rounded-lg border border-white/10 bg-zinc-900/60 py-2 pl-8 pr-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30;
 }
 
-.userRow {
-  @apply flex items-start gap-3;
+.select {
+  @apply rounded-lg border border-white/10 bg-zinc-900/60 px-2.5 py-2 text-xs sm:text-sm text-zinc-300;
 }
 
-.avatar {
-  @apply flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 text-sm font-bold;
+.loading {
+  @apply flex flex-col items-center gap-2 py-12 text-zinc-500 text-sm;
 }
 
-.userInfo {
+.spinner {
+  @apply animate-spin text-violet-400;
+}
+
+.emptyCard {
+  @apply p-8 text-center text-zinc-500 text-sm;
+}
+
+.emptyTitle {
+  @apply font-semibold text-zinc-200;
+}
+
+.emptyText {
+  @apply mt-1 text-xs sm:text-sm;
+}
+
+.tableWrapper {
+  @apply rounded-xl border border-white/10 overflow-hidden;
+}
+
+.table {
+  @apply w-full table-fixed text-xs sm:text-sm;
+}
+
+.theadRow {
+  @apply border-b border-white/10 bg-white/[0.03] text-left text-[10px] sm:text-xs uppercase tracking-wide text-zinc-500;
+}
+
+.th {
+  @apply px-2 py-2 sm:px-3 sm:py-2.5;
+  width: 26%;
+}
+
+.thEmail {
+  @apply px-2 py-2 sm:px-3 sm:py-2.5;
+  width: 24%;
+}
+
+.thStatus {
+  @apply px-2 py-2 sm:px-3 sm:py-2.5;
+  width: 12%;
+}
+
+.thJoined {
+  @apply px-2 py-2 sm:px-3 sm:py-2.5;
+  width: 14%;
+}
+
+.thNum {
+  @apply px-2 py-2 sm:px-3 w-[8%] text-center;
+}
+
+.thAction {
+  @apply px-2 py-2 sm:px-3 w-[14%] text-right;
+}
+
+.sortBtn {
+  @apply inline-flex max-w-full items-center gap-0.5 font-semibold uppercase tracking-wide text-zinc-500 hover:text-zinc-300;
+}
+
+.sortLabel {
+  @apply truncate;
+}
+
+.tbodyRow {
+  @apply border-b border-white/5 hover:bg-white/[0.02];
+}
+
+.td {
+  @apply px-2 py-2 sm:px-3 sm:py-2.5 align-middle;
+}
+
+.tdEmail {
+  @apply px-2 py-2 sm:px-3 truncate text-zinc-500 align-middle;
+}
+
+.tdNum {
+  @apply px-2 py-2 sm:px-3 text-center tabular-nums align-middle;
+}
+
+.tdDate {
+  @apply px-2 py-2 sm:px-3 text-zinc-500 whitespace-nowrap align-middle;
+}
+
+.tdAction {
+  @apply px-2 py-2 sm:px-3 text-right align-middle;
+}
+
+.userCell {
+  @apply flex min-w-0 items-center gap-2;
+}
+
+.userMeta {
   @apply min-w-0 flex-1;
 }
 
+.userNameRow {
+  @apply flex min-w-0 items-center gap-1;
+}
+
+.avatar {
+  @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 text-[10px] font-bold sm:h-8 sm:w-8 sm:text-xs;
+}
+
 .userName {
-  @apply font-semibold truncate;
+  @apply truncate font-medium;
 }
 
-.userEmail {
-  @apply text-xs text-zinc-500 truncate;
+.userId {
+  @apply block truncate text-[10px] text-zinc-600 sm:text-xs;
 }
 
-.badges {
-  @apply mt-2 flex flex-wrap gap-1;
+.actionBtn {
+  @apply h-7 px-2 text-[11px] sm:h-8 sm:px-2.5 sm:text-xs;
 }
 
-.stats {
-  @apply mt-3 text-xs text-zinc-500;
+.pagination {
+  @apply flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between;
 }
 
-.suspendBtn {
-  @apply mt-3 w-full;
+.pageInfo {
+  @apply text-xs text-zinc-500 sm:text-sm;
+}
+
+.pageActions {
+  @apply flex gap-2;
 }

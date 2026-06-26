@@ -1,0 +1,5 @@
+@reference "../../../styles/tailwind-reference.scss";
+
+.root {
+  @apply inline-flex shrink-0 items-center justify-center rounded-full border border-emerald-500/35 bg-emerald-500/15 p-0.5 text-emerald-400;
+}

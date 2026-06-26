@@ -115,6 +115,7 @@ export interface VerificationData {
   };
   niches?: string[];
   portfolioUploaded?: boolean;
+  portfolioLinks?: { title: string; url: string }[];
   skillTestSubmitted?: boolean;
   submittedAt?: string;
 }
@@ -137,6 +138,8 @@ export interface Project {
   proposedBudget?: number;
   /** Final agreed rate after both parties sign */
   agreedBudget?: number;
+  /** Label for negotiated amount — from API */
+  pricingLabel?: string;
   deadline: string;
   editingStyle: string;
   platform: string;
@@ -206,6 +209,8 @@ export type EscrowStatus =
   | "held"
   | "released";
 
+export type ContractStatus = "pending_signatures" | "signed";
+
 export interface BudgetProposal {
   id: string;
   projectId: string;
@@ -215,6 +220,7 @@ export interface BudgetProposal {
   message?: string;
   editorConfirmed: boolean;
   creatorConfirmed: boolean;
+  lastOfferBy: "creator" | "editor";
   status: BudgetProposalStatus;
   createdAt: string;
   updatedAt: string;
@@ -234,8 +240,9 @@ export interface ProjectContract {
   creatorEmail: string;
   editorName: string;
   editorEmail: string;
-  creatorSignedAt: string;
-  editorSignedAt: string;
+  creatorSignedAt: string | null;
+  editorSignedAt: string | null;
+  contractStatus: ContractStatus;
   escrowStatus: EscrowStatus;
   heldAmount: number;
   fundsHeldAt?: string;
@@ -243,9 +250,60 @@ export interface ProjectContract {
   createdAt: string;
 }
 
+export interface DealAction {
+  id: "propose" | "accept" | "counter" | "editor_counter" | "reject" | "sign" | "block_funds";
+  label: string;
+  requiresAmount?: boolean;
+  requiresMessage?: boolean;
+  minAmount?: number;
+  amount?: number;
+}
+
+export type DealPhase =
+  | "hidden"
+  | "propose"
+  | "negotiate"
+  | "negotiate_waiting"
+  | "sign_contract"
+  | "await_signature"
+  | "block_funds"
+  | "await_payment"
+  | "escrow_held"
+  | "escrow_released"
+  | "rejected";
+
+export interface DealViewState {
+  phase: DealPhase;
+  title: string;
+  description?: string;
+  postedBudget: number;
+  currentOfferAmount?: number;
+  currentOfferLabel?: string;
+  proposalMessage?: string;
+  guidelines?: string[];
+  minBudget: number;
+  defaultAmount?: number;
+  amountLabel?: string;
+  actions: DealAction[];
+  infoMessage?: string;
+  showBudgetCompare: boolean;
+  confirmationStatus?: {
+    editor: "confirmed" | "pending";
+    creator: "confirmed" | "pending";
+  };
+}
+
+export interface DealContext {
+  postedBudget: number;
+  projectStatus: string;
+  minBudget: number;
+}
+
 export interface ProjectDeal {
   proposal: BudgetProposal | null;
   contract: ProjectContract | null;
+  view: DealViewState;
+  context: DealContext;
 }
 
 export interface Notification {

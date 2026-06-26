@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Input, Textarea } from "@/components/ui/input";
 import {
   postProjectSchema,
@@ -11,6 +12,7 @@ import {
 import { useCreateProjectMutation } from "@/features/projects/hooks/use-projects";
 import { cn } from "@/lib/utils/cn";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { format, isValid, parseISO } from "date-fns";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -129,7 +131,7 @@ export function PostProjectForm() {
     setStep((s) => Math.max(1, s - 1));
   };
 
-  const onSubmit = handleSubmit((data) => {
+  const publishProject = handleSubmit((data) => {
     setSubmitError(null);
     createProject.mutate(
       {
@@ -164,8 +166,32 @@ export function PostProjectForm() {
     );
   });
 
+  const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (step !== TOTAL_STEPS) return;
+    void publishProject();
+  };
+
+  const handleFormKeyDown = (event: React.KeyboardEvent<HTMLFormElement>) => {
+    if (event.key !== "Enter" || step === TOTAL_STEPS) return;
+    const target = event.target as HTMLElement;
+    if (target.tagName === "TEXTAREA") return;
+    event.preventDefault();
+  };
+
+  const deadlineDisplay = (() => {
+    if (!values.deadline) return "7 days from today (default)";
+    const parsed = parseISO(values.deadline);
+    return isValid(parsed) ? format(parsed, "PPP") : values.deadline;
+  })();
+
   return (
-    <form onSubmit={onSubmit} noValidate className={styles.wrapper}>
+    <form
+      onSubmit={handleFormSubmit}
+      onKeyDown={handleFormKeyDown}
+      noValidate
+      className={styles.wrapper}
+    >
       <div className={styles.hero}>
         <h2 className={styles.heroTitle}>Post a new project</h2>
         <p className={styles.description}>
@@ -247,11 +273,18 @@ export function PostProjectForm() {
                     error={errors.budget?.message}
                     {...register("budget", { valueAsNumber: true })}
                   />
-                  <Input
-                    label="Deadline"
-                    type="date"
-                    error={errors.deadline?.message}
-                    {...register("deadline")}
+                  <Controller
+                    name="deadline"
+                    control={control}
+                    render={({ field }) => (
+                      <DatePicker
+                        label="Deadline"
+                        value={field.value}
+                        onChange={field.onChange}
+                        error={errors.deadline?.message}
+                        placeholder="Select deadline"
+                      />
+                    )}
                   />
                 </div>
               </div>
@@ -564,10 +597,7 @@ export function PostProjectForm() {
                     label="Budget"
                     value={values.budget ? `₹${values.budget}` : "—"}
                   />
-                  <ReviewRow
-                    label="Deadline"
-                    value={values.deadline || "7 days from today"}
-                  />
+                  <ReviewRow label="Deadline" value={deadlineDisplay} />
                   <ReviewRow label="Videos" value={values.videoCount} />
                   <ReviewRow label="Revisions" value={revisionLabel} />
                   <ReviewRow label="Clip length" value={values.clipDuration} />
@@ -608,7 +638,12 @@ export function PostProjectForm() {
             <ArrowRight size={16} />
           </Button>
         ) : (
-          <Button type="submit" size="lg" disabled={createProject.isPending}>
+          <Button
+            type="button"
+            size="lg"
+            disabled={createProject.isPending}
+            onClick={() => void publishProject()}
+          >
             {createProject.isPending ? (
               <>
                 <Loader2 size={18} className={styles.spinner} />
